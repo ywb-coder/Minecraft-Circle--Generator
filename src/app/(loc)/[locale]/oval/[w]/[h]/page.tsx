@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ShapePage, { shapePageMetadata } from "@/app/_seo/shape-page";
 import { defaultLocale, isLocale, subpathLocales } from "@/lib/i18n/locales";
-import { OVAL_PAIRS } from "@/lib/seo";
+import { indexableOvalPairs } from "@/lib/seo";
 
 export function generateStaticParams() {
   return subpathLocales.flatMap((locale) =>
-    OVAL_PAIRS.map(([w, h]) => ({ locale, w: String(w), h: String(h) }))
+    indexableOvalPairs.map(([w, h]) => ({ locale, w: String(w), h: String(h) }))
   );
 }
 

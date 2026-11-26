@@ -106,6 +106,11 @@
     "factBlocks": "Blocks",
     "factLayers": "Layers",
     "factHeight": "Height",
+    "rowsTitle": "Row-by-row block counts",
+    "row": "Row",
+    "span": "Columns",
+    "compareTitle": "Compared with nearby sizes",
+    "difference": "Difference",
     "definition": "A {d}-block Minecraft {shape} uses {blocks} blocks.",
     "howToTitle": "How to build it",
     "usageTitle": "What to build with it",
@@ -217,5 +222,9 @@
   "meta": {
     "title": "Minecraft Circle Generator — Free Block Blueprints",
     "description": "Generate pixel-perfect Minecraft circles, ovals, spheres and domes block by block. Pick 5–256 blocks, preview in 3D, download PNG. Free, no account."
+  },
+  "hub": {
+    "allSizes": "all sizes",
+    "intro": "Every size on this site with its exact block count. Open one for the row-by-row chart, the materials list and a PNG you can download."
   }
 }

@@ -85,6 +85,30 @@ for (const locale of HREFLANG_LOCALES) {
   }
 }
 
+/** Shape hubs (/circle/, /sphere/, ...) — one per locale, listed above the sizes. */
+const HUB_SHAPES = [
+  "circle",
+  "sphere",
+  "dome",
+  "oval",
+  "torus",
+  "ellipsoid",
+] as const;
+
+const hubEntries: MetadataRoute.Sitemap = [];
+
+for (const locale of HREFLANG_LOCALES) {
+  for (const shape of HUB_SHAPES) {
+    const path = `/${shape}`;
+    hubEntries.push({
+      url: localizedUrl(path, locale),
+      changeFrequency: "monthly",
+      priority: 0.9,
+      alternates: { languages: hreflangMap(path) },
+    });
+  }
+}
+
 const trustEntries: MetadataRoute.Sitemap = [
   "about",
   "contact",
@@ -173,6 +197,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     ...homeEntries,
     ...shapeEntries,
+    ...hubEntries,
     ...trustEntries,
     ...enBlogEntries,
     ...esBlogEntries,

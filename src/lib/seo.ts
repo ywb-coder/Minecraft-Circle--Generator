@@ -64,6 +64,54 @@ export function isIndexableShapePath(path: string): boolean {
   return INDEXABLE_SHAPE_PATHS.has(normalized);
 }
 
+/**
+ * Indexable shape paths grouped by shape, derived from the allowlist above so
+ * the routes, the sitemap and the internal links can never disagree.
+ * Every consumer must use these instead of the full diameters/combo arrays —
+ * generating a page that is not in the allowlist only wastes crawl budget.
+ */
+function indexableSegments(prefix: string): number[][] {
+  return [...INDEXABLE_SHAPE_PATHS]
+    .filter((p) => p.startsWith(`/${prefix}/`))
+    .map((p) => p.slice(1).split("/").slice(1).map(Number))
+    .filter((parts) => parts.every((n) => Number.isFinite(n)))
+    .sort((a, b) => a[0] - b[0] || a[1] - b[1]);
+}
+
+export const indexableCircleDiameters: number[] = indexableSegments("circle").map(
+  ([d]) => d
+);
+
+export const indexableSphereDiameters: number[] =
+  indexableSegments("sphere").map(([d]) => d);
+
+export const indexableDomeDiameters: number[] =
+  indexableSegments("dome").map(([d]) => d);
+
+export const indexableOvalPairs: readonly (readonly [number, number])[] =
+  indexableSegments("oval").map(([w, h]) => [w, h] as const);
+
+export const indexableTorusCombos: readonly (readonly [number, number])[] =
+  indexableSegments("torus").map(([d, t]) => [d, t] as const);
+
+export const indexableEllipsoidCombos: readonly (
+  | readonly [number, number, number]
+)[] = indexableSegments("ellipsoid").map(
+  ([w, h, dp]) => [w, h, dp] as const
+);
+
+/** Smallest indexable size at or above `d`, used to keep links on-list. */
+export function nearestIndexableDiameter(
+  list: readonly number[],
+  d: number,
+  count = 4
+): number[] {
+  return [...list]
+    .filter((v) => v !== d)
+    .sort((a, b) => Math.abs(a - d) - Math.abs(b - d))
+    .slice(0, count);
+}
+
 export function parsePositiveInt(value: string | undefined): number | null {
   if (value === undefined || !/^\d+$/.test(value)) return null;
   const n = Number.parseInt(value, 10);

@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import ShapePage, { shapePageMetadata } from "@/app/_seo/shape-page";
 import { defaultLocale } from "@/lib/i18n/locales";
-import { OVAL_PAIRS } from "@/lib/seo";
+import { indexableOvalPairs } from "@/lib/seo";
 
 export function generateStaticParams() {
-  return OVAL_PAIRS.map(([w, h]) => ({ w: String(w), h: String(h) }));
+  return indexableOvalPairs.map(([w, h]) => ({ w: String(w), h: String(h) }));
 }
 
 export async function generateMetadata({

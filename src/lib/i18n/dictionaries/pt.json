@@ -106,6 +106,11 @@
     "factBlocks": "Blocos",
     "factLayers": "Camadas",
     "factHeight": "Altura",
+    "rowsTitle": "Blocos linha por linha",
+    "row": "Linha",
+    "span": "Colunas",
+    "compareTitle": "Comparado com tamanhos próximos",
+    "difference": "Diferença",
     "definition": "Um {shape} de Minecraft com {d} blocos usa {blocks} blocos.",
     "howToTitle": "Como construir",
     "usageTitle": "O que construir com ele",
@@ -217,5 +222,9 @@
   "meta": {
     "title": "Gerador de Círculos Minecraft — Planos Gratuitos",
     "description": "Gere círculos, ovais, esferas e cúpulas de Minecraft bloco a bloco. Escolha de 5 a 256 blocos e baixe o plano em PNG. Grátis e sem cadastro."
+  },
+  "hub": {
+    "allSizes": "todos os tamanhos",
+    "intro": "Todos os tamanhos deste site com o número exato de blocos. Abra um para ver o padrão linha por linha, os materiais e o PNG."
   }
 }

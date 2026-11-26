@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import ShapePage, { shapePageMetadata } from "@/app/_seo/shape-page";
 import { defaultLocale } from "@/lib/i18n/locales";
-import { circleDiameters } from "@/lib/seo";
+import { indexableCircleDiameters } from "@/lib/seo";
 
 export function generateStaticParams() {
-  return circleDiameters.map((d) => ({ d: String(d) }));
+  return indexableCircleDiameters.map((d) => ({ d: String(d) }));
 }
 
 export async function generateMetadata({

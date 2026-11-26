@@ -1,6 +1,10 @@
 import type { Locale } from "./locales";
 
 export interface Dictionary {
+  hub: {
+    allSizes: string;
+    intro: string;
+  };
   siteName: string;
   tagline: string;
   nav: {
@@ -94,6 +98,11 @@ export interface Dictionary {
     factBlocks: string;
     factLayers: string;
     factHeight: string;
+    rowsTitle: string;
+    row: string;
+    span: string;
+    compareTitle: string;
+    difference: string;
     definition: string;
     howToTitle: string;
     stepsByShape: {

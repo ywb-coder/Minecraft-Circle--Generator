@@ -3,7 +3,14 @@ import sitemap from "../app/sitemap";
 import {
   hreflangMap,
   INDEXABLE_SHAPE_PATHS,
+  indexableCircleDiameters,
+  indexableDomeDiameters,
+  indexableEllipsoidCombos,
+  indexableOvalPairs,
+  indexableSphereDiameters,
+  indexableTorusCombos,
   isIndexableShapePath,
+  nearestIndexableDiameter,
 } from "./seo";
 import { HREFLANG_LOCALES, SITE_URL } from "./config";
 import {
@@ -23,9 +30,12 @@ const SHAPE_PREFIXES = [
   "/ellipsoid/",
 ];
 
+/** A size page (`/circle/15/`), not a shape hub (`/circle/`). */
 function isShapeUrl(url: string): boolean {
   const pathname = new URL(url).pathname;
-  return SHAPE_PREFIXES.some((prefix) => pathname.includes(prefix));
+  return SHAPE_PREFIXES.some((prefix) =>
+    new RegExp(`${prefix.replace(/\//g, "\\/")}[^/]+/`).test(pathname)
+  );
 }
 
 function stripLocaleAndSlash(pathname: string): string {
@@ -80,8 +90,8 @@ describe("sitemap", () => {
     );
   });
 
-  it("has 376 entries", () => {
-    expect(entries).toHaveLength(376);
+  it("has 442 entries", () => {
+    expect(entries).toHaveLength(442);
     expect(shapeUrls).toHaveLength(INDEXABLE_SHAPE_PATHS.size * HREFLANG_LOCALES.length);
     expect(entries.every((entry) => entry.url.startsWith(SITE_URL))).toBe(true);
 
@@ -183,6 +193,76 @@ describe("blog localization", () => {
     for (const slug of BLOG_SLUGS) {
       for (const locale of ["en", "es", "de", "fr", "pt", "ru"] as const) {
         expect(paths.has(blogPath(locale, slug))).toBe(true);
+      }
+    }
+  });
+});
+
+describe("indexable shape lists", () => {
+  it("derives every list from the allowlist, not the full range", () => {
+    const total =
+      indexableCircleDiameters.length +
+      indexableSphereDiameters.length +
+      indexableDomeDiameters.length +
+      indexableOvalPairs.length +
+      indexableTorusCombos.length +
+      indexableEllipsoidCombos.length;
+    expect(total).toBe(INDEXABLE_SHAPE_PATHS.size);
+    expect(indexableCircleDiameters).toHaveLength(13);
+    expect(indexableSphereDiameters).toEqual([15, 21, 31, 51, 101]);
+    expect(indexableDomeDiameters).toEqual([15, 21, 31]);
+  });
+
+  it("never contains a size that the allowlist rejects", () => {
+    for (const d of indexableCircleDiameters) {
+      expect(isIndexableShapePath(`/circle/${d}`)).toBe(true);
+    }
+    for (const [w, h] of indexableOvalPairs) {
+      expect(isIndexableShapePath(`/oval/${w}/${h}`)).toBe(true);
+    }
+    for (const [w, h, dp] of indexableEllipsoidCombos) {
+      expect(isIndexableShapePath(`/ellipsoid/${w}/${h}/${dp}`)).toBe(true);
+    }
+  });
+
+  it("keeps the neighbour picker on indexable sizes only", () => {
+    for (const d of indexableCircleDiameters) {
+      for (const n of nearestIndexableDiameter(indexableCircleDiameters, d)) {
+        expect(isIndexableShapePath(`/circle/${n}`)).toBe(true);
+      }
+    }
+  });
+});
+
+describe("shape hubs", () => {
+  const entries = sitemap();
+  const hubPaths = [
+    "/circle/",
+    "/sphere/",
+    "/dome/",
+    "/oval/",
+    "/torus/",
+    "/ellipsoid/",
+  ];
+
+  it("lists six hubs for every locale", () => {
+    for (const locale of HREFLANG_LOCALES) {
+      for (const path of hubPaths) {
+        const url = `${SITE_URL}${locale === "en" ? "" : `/${locale}`}${path}`;
+        expect(entries.some((e) => e.url === url)).toBe(true);
+      }
+    }
+  });
+
+  it("points every hub hreflang at a URL that exists in the sitemap", () => {
+    const paths = new Set(entries.map((entry) => new URL(entry.url).pathname));
+    for (const entry of entries) {
+      const alternates = (entry.alternates?.languages ?? {}) as Record<
+        string,
+        string
+      >;
+      for (const url of Object.values(alternates)) {
+        expect(paths.has(new URL(url).pathname)).toBe(true);
       }
     }
   });

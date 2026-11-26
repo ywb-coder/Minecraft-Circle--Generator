@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ShapePage, { shapePageMetadata } from "@/app/_seo/shape-page";
 import { defaultLocale, isLocale, subpathLocales } from "@/lib/i18n/locales";
-import { circleDiameters } from "@/lib/seo";
+import { indexableCircleDiameters } from "@/lib/seo";
 
 export function generateStaticParams() {
   return subpathLocales.flatMap((locale) =>
-    circleDiameters.map((d) => ({ locale, d: String(d) }))
+    indexableCircleDiameters.map((d) => ({ locale, d: String(d) }))
   );
 }
 

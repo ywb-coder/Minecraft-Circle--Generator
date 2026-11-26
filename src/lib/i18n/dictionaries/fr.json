@@ -106,6 +106,11 @@
     "factBlocks": "Blocs",
     "factLayers": "Couches",
     "factHeight": "Hauteur",
+    "rowsTitle": "Blocs rangée par rangée",
+    "row": "Rangée",
+    "span": "Colonnes",
+    "compareTitle": "Comparaison avec les tailles voisines",
+    "difference": "Différence",
     "definition": "Un {shape} Minecraft de {d} blocs utilise {blocks} blocs.",
     "howToTitle": "Comment le construire",
     "usageTitle": "Que construire avec",
@@ -217,5 +222,9 @@
   "meta": {
     "title": "Générateur de Cercles Minecraft — Plans Gratuits",
     "description": "Générateur gratuit de cercles Minecraft avec des plans bloc par bloc pour cercles, ovales, sphères, dômes et arcs. Pour Java et Bedrock."
+  },
+  "hub": {
+    "allSizes": "toutes les tailles",
+    "intro": "Toutes les tailles du site avec leur nombre exact de blocs. Ouvrez-en une pour le schéma rangée par rangée, les matériaux et le PNG."
   }
 }

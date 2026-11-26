@@ -1,10 +1,10 @@
 import type { Metadata } from "next";
 import ShapePage, { shapePageMetadata } from "@/app/_seo/shape-page";
 import { defaultLocale } from "@/lib/i18n/locales";
-import { ELLIPSOID_COMBOS } from "@/lib/seo";
+import { indexableEllipsoidCombos } from "@/lib/seo";
 
 export function generateStaticParams() {
-  return ELLIPSOID_COMBOS.map(([w, h, dp]) => ({
+  return indexableEllipsoidCombos.map(([w, h, dp]) => ({
     w: String(w),
     h: String(h),
     dp: String(dp),

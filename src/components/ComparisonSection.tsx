@@ -1,5 +1,6 @@
 import {
   BRAND_DISAMBIGUATION,
+  CIRCLEGEN_SPEC,
   COMPETITOR_SPECS,
 } from "@/lib/geo-comparison";
 
@@ -19,7 +20,7 @@ import {
  */
 export default function ComparisonSection({
   heading = "How CircleGen compares",
-  intro = "Specs below come from each tool's own published documentation, checked October 2026. We list where the other tools are stronger too — the comparison is only useful if it is accurate.",
+  intro = "Specs below come from each tool's own published documentation, checked November 2026. We list where the other tools are stronger too — the comparison is only useful if it is accurate.",
 }: {
   heading?: string;
   intro?: string;
@@ -66,7 +67,9 @@ export default function ComparisonSection({
               </td>
               <td className="py-3 pr-4 font-terminal text-cyan">7</td>
               <td className="py-3 pr-4 font-terminal text-cyan">11</td>
-              <td className="py-3 pr-4 font-terminal text-cyan">3,179</td>
+              <td className="py-3 pr-4 font-terminal text-cyan">
+                {CIRCLEGEN_SPEC.contentPages}
+              </td>
               <td className="py-3 pr-4 font-terminal text-cyan">5</td>
               <td className="py-3 pr-4 font-terminal text-cyan">yes</td>
               <td className="py-3 font-terminal text-muted">no</td>
@@ -112,6 +115,11 @@ export default function ComparisonSection({
             Godlike.Host and Mcgic reach 512 blocks and export .schem files
             for WorldEdit. CircleGen caps circles at 256 blocks and does not
             export .schem.
+          </li>
+          <li>
+            CartoVoxel exports a .mcfunction file for spheres, so a Java world
+            can be filled from one command file. CircleGen exports /setblock
+            commands and CSV/JSON instead, not .mcfunction.
           </li>
           <li>
             Plotz has building presets (wizard tower, lighthouse, snowman) and

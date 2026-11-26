@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ShapePage, { shapePageMetadata } from "@/app/_seo/shape-page";
 import { defaultLocale, isLocale, subpathLocales } from "@/lib/i18n/locales";
-import { sphereDiameters } from "@/lib/seo";
+import { indexableSphereDiameters } from "@/lib/seo";
 
 export function generateStaticParams() {
   return subpathLocales.flatMap((locale) =>
-    sphereDiameters.map((d) => ({ locale, d: String(d) }))
+    indexableSphereDiameters.map((d) => ({ locale, d: String(d) }))
   );
 }
 

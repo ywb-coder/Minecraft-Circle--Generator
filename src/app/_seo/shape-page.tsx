@@ -14,20 +14,20 @@ import {
 import { generateShape } from "@/lib/shapes";
 import { getShapeNote } from "@/lib/shape-notes";
 import {
-  circleDiameters,
-  domeDiameters,
-  ELLIPSOID_COMBOS,
   hreflangMap,
+  indexableCircleDiameters,
+  indexableDomeDiameters,
+  indexableEllipsoidCombos,
+  indexableOvalPairs,
+  indexableSphereDiameters,
+  indexableTorusCombos,
   isEllipsoidCombo,
   isIndexableShapePath,
   isOvalPair,
   isTorusCombo,
   localizePath,
-  nearestOvalPair,
-  OVAL_PAIRS,
+  nearestIndexableDiameter,
   parsePositiveInt,
-  sphereDiameters,
-  TORUS_COMBOS,
 } from "@/lib/seo";
 import SeoShell from "./shell";
 import { BlueprintGrid, LayerGrid } from "./blueprint";
@@ -241,83 +241,56 @@ function arcToolHref(locale: Locale, d: number): string {
   return `${base}?t=arc&d=${d}`;
 }
 
+function neighbourPair<T>(list: readonly T[], index: number): T[] {
+  const out: T[] = [];
+  if (index > 0) out.push(list[index - 1]);
+  if (index >= 0 && index < list.length - 1) out.push(list[index + 1]);
+  return out;
+}
+
+/**
+ * Neighbour links for the current size.
+ *
+ * Only indexable sizes are linked: pointing at a noindex page sends the crawler
+ * to a URL that will never be indexed, which is exactly the waste this site is
+ * trying to remove. The lists come from the allowlist in `seo.ts`.
+ */
 function relatedLinks(
   locale: Locale,
   type: RouteShape,
   d: number
 ): { href: string; label: string }[] {
-  if (type === "circle") {
-    return circleDiameters
-      .filter((v) => Math.abs(v - d) === 2 || Math.abs(v - d) === 4)
-      .map((v) => ({
-        href: localizePath(`/circle/${v}`, locale),
-        label: String(v),
-      }));
+  if (type === "circle" || type === "sphere" || type === "dome") {
+    const list =
+      type === "circle"
+        ? indexableCircleDiameters
+        : type === "sphere"
+          ? indexableSphereDiameters
+          : indexableDomeDiameters;
+    return nearestIndexableDiameter(list, d, 4).map((v) => ({
+      href: localizePath(`/${type}/${v}`, locale),
+      label: String(v),
+    }));
   }
-  if (type === "sphere" || type === "dome") {
-    const diameters = type === "sphere" ? sphereDiameters : domeDiameters;
-    return diameters
-      .filter((v) => Math.abs(v - d) === 2)
-      .map((v) => ({
-        href: localizePath(`/${type}/${v}`, locale),
-        label: String(v),
-      }));
+  if (type === "oval") {
+    const index = indexableOvalPairs.findIndex(([w]) => w === d);
+    return neighbourPair(indexableOvalPairs, index).map(([w, h]) => ({
+      href: localizePath(`/oval/${w}/${h}`, locale),
+      label: `${w}×${h}`,
+    }));
   }
   if (type === "torus") {
-    const index = TORUS_COMBOS.findIndex(([pd]) => pd === d);
-    const links: { href: string; label: string }[] = [];
-    if (index > 0) {
-      const [pd, pt] = TORUS_COMBOS[index - 1];
-      links.push({
-        href: localizePath(`/torus/${pd}/${pt}`, locale),
-        label: `${pd}×${pt}`,
-      });
-    }
-    if (index >= 0 && index < TORUS_COMBOS.length - 1) {
-      const [pd, pt] = TORUS_COMBOS[index + 1];
-      links.push({
-        href: localizePath(`/torus/${pd}/${pt}`, locale),
-        label: `${pd}×${pt}`,
-      });
-    }
-    return links;
+    const index = indexableTorusCombos.findIndex(([pd]) => pd === d);
+    return neighbourPair(indexableTorusCombos, index).map(([td, tt]) => ({
+      href: localizePath(`/torus/${td}/${tt}`, locale),
+      label: `${td}×${tt}`,
+    }));
   }
-  if (type === "ellipsoid") {
-    const index = ELLIPSOID_COMBOS.findIndex(([pw]) => pw === d);
-    const links: { href: string; label: string }[] = [];
-    if (index > 0) {
-      const [pw, ph, pd] = ELLIPSOID_COMBOS[index - 1];
-      links.push({
-        href: localizePath(`/ellipsoid/${pw}/${ph}/${pd}`, locale),
-        label: `${pw}×${ph}×${pd}`,
-      });
-    }
-    if (index >= 0 && index < ELLIPSOID_COMBOS.length - 1) {
-      const [pw, ph, pd] = ELLIPSOID_COMBOS[index + 1];
-      links.push({
-        href: localizePath(`/ellipsoid/${pw}/${ph}/${pd}`, locale),
-        label: `${pw}×${ph}×${pd}`,
-      });
-    }
-    return links;
-  }
-  const index = OVAL_PAIRS.findIndex(([pw]) => pw === d);
-  const links: { href: string; label: string }[] = [];
-  if (index > 0) {
-    const [pw, ph] = OVAL_PAIRS[index - 1];
-    links.push({
-      href: localizePath(`/oval/${pw}/${ph}`, locale),
-      label: `${pw}×${ph}`,
-    });
-  }
-  if (index >= 0 && index < OVAL_PAIRS.length - 1) {
-    const [pw, ph] = OVAL_PAIRS[index + 1];
-    links.push({
-      href: localizePath(`/oval/${pw}/${ph}`, locale),
-      label: `${pw}×${ph}`,
-    });
-  }
-  return links;
+  const index = indexableEllipsoidCombos.findIndex(([w]) => w === d);
+  return neighbourPair(indexableEllipsoidCombos, index).map(([w, h, dp]) => ({
+    href: localizePath(`/ellipsoid/${w}/${h}/${dp}`, locale),
+    label: `${w}×${h}×${dp}`,
+  }));
 }
 
 function guideLinks(
@@ -369,53 +342,40 @@ function guideLinks(
   }));
 }
 
-function nearestTorusCombo(d: number): readonly [number, number] {
-  let best = TORUS_COMBOS[0];
-  let bestDiff = Infinity;
-  for (const combo of TORUS_COMBOS) {
-    const diff = Math.abs(combo[0] - d);
-    if (diff < bestDiff) {
-      bestDiff = diff;
-      best = combo;
-    }
-  }
-  return best;
+function nearestByFirst<T extends readonly number[]>(
+  list: readonly T[],
+  d: number
+): T {
+  return [...list].sort((a, b) => Math.abs(a[0] - d) - Math.abs(b[0] - d))[0];
 }
 
-function nearestEllipsoidCombo(d: number): readonly [number, number, number] {
-  let best = ELLIPSOID_COMBOS[0];
-  let bestDiff = Infinity;
-  for (const combo of ELLIPSOID_COMBOS) {
-    const diff = Math.abs(combo[0] - d);
-    if (diff < bestDiff) {
-      bestDiff = diff;
-      best = combo;
-    }
-  }
-  return best;
-}
-
+/**
+ * Cross-links to the other shapes. Targets are the nearest *indexable* size in
+ * each shape, so a link never lands on a noindex page.
+ */
 function otherShapeLinks(
   locale: Locale,
   type: RouteShape,
   d: number
 ): { href: string; labelKey: keyof Dictionary["tool"] }[] {
   const links: { href: string; labelKey: keyof Dictionary["tool"] }[] = [];
+  const nearest = (list: readonly number[]) =>
+    nearestIndexableDiameter(list, d, 1)[0] ?? list[0];
   if (type !== "circle") {
     links.push({
-      href: localizePath(`/circle/${d}`, locale),
+      href: localizePath(`/circle/${nearest(indexableCircleDiameters)}`, locale),
       labelKey: "circle",
     });
   }
-  if (type !== "sphere" && d <= RANGES.sphere.max) {
+  if (type !== "sphere") {
     links.push({
-      href: localizePath(`/sphere/${d}`, locale),
+      href: localizePath(`/sphere/${nearest(indexableSphereDiameters)}`, locale),
       labelKey: "sphere",
     });
   }
-  if (type !== "dome" && d <= RANGES.dome.max) {
+  if (type !== "dome") {
     links.push({
-      href: localizePath(`/dome/${d}`, locale),
+      href: localizePath(`/dome/${nearest(indexableDomeDiameters)}`, locale),
       labelKey: "dome",
     });
   }
@@ -423,27 +383,179 @@ function otherShapeLinks(
     links.push({ href: arcToolHref(locale, d), labelKey: "arc" });
   }
   if (type !== "oval") {
-    const [w, h] = nearestOvalPair(d);
+    const [w, h] = nearestByFirst(indexableOvalPairs, d);
     links.push({
       href: localizePath(`/oval/${w}/${h}`, locale),
       labelKey: "oval",
     });
   }
   if (type !== "torus") {
-    const [td, tt] = nearestTorusCombo(d);
+    const [td, tt] = nearestByFirst(indexableTorusCombos, d);
     links.push({
       href: localizePath(`/torus/${td}/${tt}`, locale),
       labelKey: "torus",
     });
   }
   if (type !== "ellipsoid") {
-    const [ew, eh, edp] = nearestEllipsoidCombo(d);
+    const [ew, eh, edp] = nearestByFirst(indexableEllipsoidCombos, d);
     links.push({
       href: localizePath(`/ellipsoid/${ew}/${eh}/${edp}`, locale),
       labelKey: "ellipsoid",
     });
   }
   return links;
+}
+
+/** One row of a 2D shape: how many blocks it needs and which columns it spans. */
+function rowRuns(points: { x: number; y: number }[]) {
+  const byRow = new Map<number, number[]>();
+  for (const p of points) {
+    const list = byRow.get(p.y);
+    if (list) list.push(p.x);
+    else byRow.set(p.y, [p.x]);
+  }
+  return [...byRow.entries()]
+    .sort((a, b) => a[0] - b[0])
+    .map(([, xs], index) => {
+      xs.sort((a, b) => a - b);
+      return {
+        row: index + 1,
+        blocks: xs.length,
+        from: xs[0],
+        to: xs[xs.length - 1],
+      };
+    });
+}
+
+/**
+ * Row-by-row block counts.
+ *
+ * This is the section that makes each size page different: the run lengths come
+ * from the generated geometry, so a 15x15 page and a 21x21 page share no numbers
+ * beyond the template. Builders use it to count blocks while placing them.
+ */
+function RowChart({
+  points,
+  dict,
+}: {
+  points: { x: number; y: number }[];
+  dict: Dictionary;
+}) {
+  const rows = rowRuns(points);
+  if (rows.length === 0) return null;
+  const compact = rows.length > 24;
+  const body = (
+    <table className="mt-3 w-full text-left">
+      <thead>
+        <tr className="border-b border-mc-border">
+          <th className="pb-2 pr-3 font-pixel text-[10px] uppercase tracking-wide text-cyan">
+            {dict.perSize.row}
+          </th>
+          <th className="pb-2 pr-3 font-pixel text-[10px] uppercase tracking-wide text-cyan">
+            {dict.perSize.factBlocks}
+          </th>
+          <th className="pb-2 font-pixel text-[10px] uppercase tracking-wide text-cyan">
+            {dict.perSize.span}
+          </th>
+        </tr>
+      </thead>
+      <tbody>
+        {rows.map((r) => (
+          <tr key={r.row} className="border-b border-mc-border/40">
+            <td className="py-1 pr-3 font-terminal text-sm text-muted">{r.row}</td>
+            <td className="py-1 pr-3 font-terminal text-sm text-accent">{r.blocks}</td>
+            <td className="py-1 font-terminal text-sm text-cyan">
+              {r.from}&ndash;{r.to}
+            </td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+  );
+  return (
+    <section className="mt-10">
+      <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
+        {dict.perSize.rowsTitle}
+      </h2>
+      {compact ? (
+        <details className="mt-3">
+          <summary className="cursor-pointer text-sm text-muted">
+            {rows.length} {dict.perSize.row}
+          </summary>
+          <div className="max-h-80 overflow-y-auto">{body}</div>
+        </details>
+      ) : (
+        body
+      )}
+    </section>
+  );
+}
+
+/**
+ * Comparison with the neighbouring indexable sizes. The delta is the real block
+ * difference, which is what people actually ask ("is 21 worth it over 15?").
+ */
+function CompareTable({
+  entries,
+  current,
+  dict,
+}: {
+  entries: { label: string; href: string; blocks: number }[];
+  current: { label: string; blocks: number };
+  dict: Dictionary;
+}) {
+  if (entries.length === 0) return null;
+  return (
+    <section className="mt-10">
+      <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
+        {dict.perSize.compareTitle}
+      </h2>
+      <table className="mt-3 w-full text-left">
+        <thead>
+          <tr className="border-b border-mc-border">
+            <th className="pb-2 pr-3 font-pixel text-[10px] uppercase tracking-wide text-cyan">
+              {dict.perSize.factDiameter}
+            </th>
+            <th className="pb-2 pr-3 font-pixel text-[10px] uppercase tracking-wide text-cyan">
+              {dict.perSize.factBlocks}
+            </th>
+            <th className="pb-2 font-pixel text-[10px] uppercase tracking-wide text-cyan">
+              {dict.perSize.difference}
+            </th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr className="border-b border-mc-border/40">
+            <td className="py-1 pr-3 font-terminal text-sm text-accent">
+              {current.label}
+            </td>
+            <td className="py-1 pr-3 font-terminal text-sm text-accent">
+              {current.blocks}
+            </td>
+            <td className="py-1 font-terminal text-sm text-muted">&mdash;</td>
+          </tr>
+          {entries.map((entry) => {
+            const diff = entry.blocks - current.blocks;
+            return (
+              <tr key={entry.href} className="border-b border-mc-border/40">
+                <td className="py-1 pr-3 font-terminal text-sm">
+                  <Link href={entry.href} className="pixel-link">
+                    {entry.label}
+                  </Link>
+                </td>
+                <td className="py-1 pr-3 font-terminal text-sm text-cyan">
+                  {entry.blocks}
+                </td>
+                <td className="py-1 font-terminal text-sm text-muted">
+                  {diff > 0 ? `+${diff}` : diff}
+                </td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+    </section>
+  );
 }
 
 export default async function ShapePage(
@@ -495,6 +607,40 @@ export default async function ShapePage(
   const time = Math.max(1, Math.ceil(blocks / 240));
   const pngName = resolved.path.slice(1).replace(/\//g, "-") + ".webp";
   const pngSrc = "/shape-pngs/" + pngName;
+  const flatType =
+    resolved.type === "circle" ||
+    resolved.type === "sphere" ||
+    resolved.type === "dome"
+      ? resolved.type
+      : null;
+  const compareList =
+    flatType === "circle"
+      ? indexableCircleDiameters
+      : flatType === "sphere"
+        ? indexableSphereDiameters
+        : flatType === "dome"
+          ? indexableDomeDiameters
+          : [];
+  const compareIndex = flatType ? compareList.indexOf(d) : -1;
+  const compareEntries = flatType
+    ? [compareList[compareIndex - 1], compareList[compareIndex + 1]]
+        .filter((v): v is number => typeof v === "number")
+        .map((v) => {
+          const neighbour = generateShape({
+            type: flatType,
+            d: v,
+            style: "outline",
+          });
+          return {
+            label: `${v}×${v}`,
+            href: localizePath(`/${flatType}/${v}`, locale),
+            blocks:
+              flatType === "circle"
+                ? neighbour.blockCount
+                : neighbour.totalBlockCount,
+          };
+        })
+    : [];
   return (
     <SeoShell dict={dict} locale={locale}>
       <div className="mx-auto max-w-3xl">
@@ -572,6 +718,18 @@ export default async function ShapePage(
             </div>
           )}
         </section>
+
+        {(resolved.type === "circle" || resolved.type === "oval") && (
+          <RowChart points={shape.points} dict={dict} />
+        )}
+
+        {compareEntries.length > 0 && (
+          <CompareTable
+            entries={compareEntries}
+            current={{ label: `${d}×${d}`, blocks }}
+            dict={dict}
+          />
+        )}
 
         <p className="mt-10 text-ink">{interpolate(dict.perSize.definition, vars)}</p>
 

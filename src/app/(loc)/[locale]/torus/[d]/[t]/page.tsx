@@ -2,11 +2,11 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import ShapePage, { shapePageMetadata } from "@/app/_seo/shape-page";
 import { defaultLocale, isLocale, subpathLocales } from "@/lib/i18n/locales";
-import { TORUS_COMBOS } from "@/lib/seo";
+import { indexableTorusCombos } from "@/lib/seo";
 
 export function generateStaticParams() {
   return subpathLocales.flatMap((locale) =>
-    TORUS_COMBOS.map(([d, t]) => ({ locale, d: String(d), t: String(t) }))
+    indexableTorusCombos.map(([d, t]) => ({ locale, d: String(d), t: String(t) }))
   );
 }
 

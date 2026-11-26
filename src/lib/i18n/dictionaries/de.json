@@ -106,6 +106,11 @@
     "factBlocks": "Blöcke",
     "factLayers": "Ebenen",
     "factHeight": "Höhe",
+    "rowsTitle": "Blöcke Zeile für Zeile",
+    "row": "Zeile",
+    "span": "Spalten",
+    "compareTitle": "Vergleich mit benachbarten Größen",
+    "difference": "Unterschied",
     "definition": "Ein {shape} aus {d} Blöcken in Minecraft benötigt {blocks} Blöcke.",
     "howToTitle": "So baust du es",
     "usageTitle": "Was du damit bauen kannst",
@@ -217,5 +222,9 @@
   "meta": {
     "title": "Minecraft Kreisgenerator — Kostenlose Block-Vorlagen",
     "description": "Kostenloser Minecraft Kreisgenerator mit Block-für-Block-Bauplänen für Kreise, Ovale, Kugeln, Kuppeln und Bögen. Für Java und Bedrock."
+  },
+  "hub": {
+    "allSizes": "alle Größen",
+    "intro": "Jede Größe auf dieser Seite mit der genauen Blockanzahl. Öffne eine Größe für das Zeilenmuster, die Materialliste und ein PNG zum Herunterladen."
   }
 }
