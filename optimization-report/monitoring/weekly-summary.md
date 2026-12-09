@@ -1,6 +1,6 @@
 # Weekly SEO Summary
 
-Generated: 2026-12-09T15:44:36.801Z
+Generated: 2026-12-09T15:53:05.628Z
 
 Data status: BASELINE_ONLY
 

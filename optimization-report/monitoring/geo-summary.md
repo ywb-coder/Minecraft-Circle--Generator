@@ -1,6 +1,6 @@
 # GEO Visibility Summary
 
-Generated: 2026-12-09T15:44:37.596Z
+Generated: 2026-12-09T15:53:06.233Z
 
 Status: BLOCKED
 Prompts: 29
