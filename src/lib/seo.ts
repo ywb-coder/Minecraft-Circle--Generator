@@ -63,9 +63,48 @@ export const INDEXABLE_SHAPE_PATH_COUNT = INDEXABLE_SHAPE_PATHS.size;
 export const INDEXABLE_SHAPE_PAGE_COUNT =
   INDEXABLE_SHAPE_PATH_COUNT * HREFLANG_LOCALES.length;
 
+export const HUB_SHAPES = [
+  "circle",
+  "sphere",
+  "dome",
+  "oval",
+  "torus",
+  "ellipsoid",
+] as const;
+
+export type HubShape = (typeof HUB_SHAPES)[number];
+
 export function isIndexableShapePath(path: string): boolean {
   const normalized = `/${path.replace(/^\/+/, "").replace(/\/+$/, "")}`;
   return INDEXABLE_SHAPE_PATHS.has(normalized);
+}
+
+export interface StaticShapeSelection {
+  type: string;
+  d: number;
+  w: number;
+  h: number;
+  t: number;
+  dp: number;
+  style: string;
+}
+
+/** Canonical static path for an allowlisted generator state, or null. */
+export function staticShapePathFor(
+  state: StaticShapeSelection
+): string | null {
+  if (state.style !== "outline") return null;
+  const candidate =
+    state.type === "oval"
+      ? `/oval/${state.w}/${state.h}`
+      : state.type === "torus"
+        ? `/torus/${state.d}/${state.t}`
+        : state.type === "ellipsoid"
+          ? `/ellipsoid/${state.w}/${state.h}/${state.dp}`
+          : ["circle", "sphere", "dome"].includes(state.type)
+            ? `/${state.type}/${state.d}`
+            : null;
+  return candidate && isIndexableShapePath(candidate) ? candidate : null;
 }
 
 /**

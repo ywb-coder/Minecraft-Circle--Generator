@@ -4,12 +4,21 @@ import SeoShell from "@/app/_seo/shell";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale } from "@/lib/i18n/locales";
 import { GITHUB_URL, SITE_EMAIL, SITE_URL } from "@/lib/config";
+import { pageSocialMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Contact – Minecraft Circle Generator",
   description:
     "Contact CircleGen by email or GitHub Issues for bug reports, corrections, feature requests and questions about the free Minecraft circle generator.",
   alternates: { canonical: `${SITE_URL}/contact/` },
+  ...pageSocialMetadata({
+    title: "Contact – Minecraft Circle Generator",
+    description:
+      "Contact CircleGen by email or GitHub Issues for bug reports, corrections, feature requests and questions about the free Minecraft circle generator.",
+    path: "/contact/",
+    locale: defaultLocale,
+    image: "/android-chrome-512x512.png",
+  }),
 };
 
 export default async function ContactPage() {

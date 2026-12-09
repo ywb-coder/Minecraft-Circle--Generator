@@ -1,4 +1,5 @@
 import type { Point, ShapeResult } from "@/lib/shapes";
+import { subpathLocales } from "@/lib/i18n/locales";
 
 export function toSVG(points: Point[], color: string, cell = 24): string {
   const xs = points.map((p) => p.x);
@@ -66,10 +67,19 @@ export interface ShareState {
   d?: number;
   w?: number;
   h?: number;
+  dp?: number;
+  tb?: number;
   s?: string;
   b?: string;
   a?: number;
   g?: number;
+  tk?: number;
+  in?: number;
+  cx?: number;
+  cy?: number;
+  cz?: number;
+  z?: number;
+  ly?: number;
 }
 
 export function buildShareUrl(state: ShareState): string {
@@ -79,11 +89,24 @@ export function buildShareUrl(state: ShareState): string {
   if (state.d !== undefined) params.set("d", String(state.d));
   if (state.w !== undefined) params.set("w", String(state.w));
   if (state.h !== undefined) params.set("h", String(state.h));
+  if (state.dp !== undefined) params.set("dp", String(state.dp));
+  if (state.tb !== undefined) params.set("tb", String(state.tb));
   if (state.s) params.set("s", state.s);
   if (state.b) params.set("b", state.b);
   if (state.a !== undefined) params.set("a", String(state.a));
   if (state.g !== undefined) params.set("g", String(state.g));
-  const url = new URL(window.location.pathname, window.location.origin);
+  if (state.tk !== undefined) params.set("tk", String(state.tk));
+  if (state.in !== undefined) params.set("in", String(state.in));
+  if (state.cx !== undefined) params.set("cx", String(state.cx));
+  if (state.cy !== undefined) params.set("cy", String(state.cy));
+  if (state.cz !== undefined) params.set("cz", String(state.cz));
+  if (state.z !== undefined) params.set("z", String(state.z));
+  if (state.ly !== undefined) params.set("ly", String(state.ly));
+  const first = window.location.pathname.split("/")[1] ?? "";
+  const localePrefix = (subpathLocales as readonly string[]).includes(first)
+    ? `/${first}`
+    : "";
+  const url = new URL(`${localePrefix}/`, window.location.origin);
   url.search = params.toString();
   return url.toString();
 }

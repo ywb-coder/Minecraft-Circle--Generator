@@ -94,11 +94,11 @@ module.exports = async function main() {
   await page.getByRole("button", { name: "Copy link" }).click();
   await page.waitForTimeout(300);
   const link = await page.evaluate(() => navigator.clipboard.readText().catch(() => ""));
-  check("02 Copy link 含参数", link.includes("?t=sphere&d=25"), link.slice(-40));
-  await page.getByRole("button", { name: "Copy permanent link" }).click();
-  await page.waitForTimeout(300);
-  const perm = await page.evaluate(() => navigator.clipboard.readText().catch(() => ""));
-  check("02 永久链接指向 /sphere/25/", perm.endsWith("/sphere/25/"), perm);
+  check(
+    "02 Copy link 含完整参数",
+    link.includes("?t=sphere&d=25") && link.includes("&tk=1") && link.includes("&ly="),
+    link.slice(-100)
+  );
 
   // 6. permLink 显示规则
   await open(page, "/?t=circle&d=15");
@@ -111,10 +111,47 @@ module.exports = async function main() {
   check("02 arc 无 permLink", (await page.getByRole("button", { name: "Copy permanent link" }).count()) === 0);
   await open(page, "/?t=torus&d=40&tb=5");
   check("02 torus 非组合无 permLink", (await page.getByRole("button", { name: "Copy permanent link" }).count()) === 0);
-  await open(page, "/?t=torus&d=41&tb=8");
+  await open(page, "/?t=torus&d=21&tb=4");
   check("02 torus 组合有 permLink", (await page.getByRole("button", { name: "Copy permanent link" }).count()) > 0);
+  await open(page, "/?t=sphere&d=25");
+  check("02 sphere 25 无 permLink", (await page.getByRole("button", { name: "Copy permanent link" }).count()) === 0);
 
-  // 7. URL 初始化(7 形状;清空存储保证 layerIndex=0)
+  // 7. Share URL restores the complete generator state.
+  await page.evaluate(() => localStorage.clear());
+  await open(
+    page,
+    "/?t=torus&d=33&tb=6&s=outline&b=stone&tk=3&in=0&cx=12&cy=70&cz=-4&z=32&ly=1"
+  );
+  await page.getByRole("button", { name: "Copy link" }).click();
+  await page.waitForTimeout(300);
+  const fullShare1 = await page.evaluate(() =>
+    navigator.clipboard.readText().catch(() => "")
+  );
+  const share1 = new URL(fullShare1);
+  for (const key of ["tb", "dp", "tk", "in", "cx", "cy", "cz", "z", "ly"]) {
+    check(`02 share 参数 ${key}`, share1.searchParams.has(key), fullShare1);
+  }
+  await page.goto(fullShare1, { waitUntil: "networkidle" });
+  await page.waitForTimeout(900);
+  await page.getByRole("button", { name: "Copy link" }).click();
+  await page.waitForTimeout(300);
+  const fullShare2 = await page.evaluate(() =>
+    navigator.clipboard.readText().catch(() => "")
+  );
+  check(
+    "02 share 重开后状态一致",
+    new URL(fullShare2).search === share1.search,
+    fullShare2.slice(-100)
+  );
+  await open(page, "/fr/?t=circle&d=15");
+  await page.getByRole("button", { name: "Copier le lien", exact: true }).click();
+  await page.waitForTimeout(300);
+  const localeShare = await page.evaluate(() =>
+    navigator.clipboard.readText().catch(() => "")
+  );
+  check("02 share 保持 locale", new URL(localeShare).pathname === "/fr/", localeShare);
+
+  // 8. URL 初始化(7 形状;清空存储保证 layerIndex=0)
   await page.evaluate(() => localStorage.clear());
   await page.reload({ waitUntil: "networkidle" });
   await page.waitForTimeout(1000);
@@ -135,7 +172,7 @@ module.exports = async function main() {
     check(`02 URL ${url.split("?")[1]}:显示块数=${expected}`, total === expected, "got=" + total);
   }
 
-  // 8. localStorage 保存与 URL 优先
+  // 9. localStorage 保存与 URL 优先
   await open(page, "/?t=circle&d=25");
   const dInput = page.locator('input[type="number"]').first();
   await dInput.fill("33");
@@ -148,7 +185,7 @@ module.exports = async function main() {
   d = await dInput.inputValue();
   check("02 URL 优先于存储 d=15", d === "15", "d=" + d);
 
-  // 9. URL 厚度/挖空
+  // 10. URL 厚度/挖空
   const toolN = async () => {
     const t = await page.locator("p.font-terminal.text-3xl").first().textContent().catch(() => "");
     return t ? parseInt(t) : -1;
@@ -162,7 +199,7 @@ module.exports = async function main() {
   n = await toolN();
   check("02 挖空11 方块数=392", n === 392, "got=" + n);
 
-  // 10. 世界坐标 + setblock 偏移
+  // 11. 世界坐标 + setblock 偏移
   await open(page, "/?t=circle&d=15");
   await page.locator('label:has-text("Center X") input[type="number"]').first().fill("100");
   await page.getByRole("button", { name: "Copy /setblock" }).click();

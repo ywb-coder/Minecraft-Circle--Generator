@@ -8,6 +8,8 @@ import {
   subpathLocales,
 } from "@/lib/i18n/locales";
 import { SITE_URL } from "@/lib/config";
+import { metadataOverride } from "@/lib/metadata-overrides";
+import { pageSocialMetadata } from "@/lib/metadata";
 import { hreflangMap, localizePath } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -20,15 +22,25 @@ export async function generateMetadata({
   const { locale } = await params;
   if (!isLocale(locale)) return {};
   const dict = await getDictionary(locale);
+  const override = metadataOverride(locale, "/");
+  const title = override?.title ?? dict.meta.title;
+  const description = override?.description ?? dict.meta.description;
   return {
     // absolute: bypass the root layout's "%s | CircleGen" template so the
     // localized homepage gets the full ~60-char SERP title budget.
-    title: { absolute: dict.meta.title },
-    description: dict.meta.description,
+    title: { absolute: title },
+    description,
     alternates: {
       canonical: SITE_URL + localizePath("/", locale),
       languages: hreflangMap("/"),
     },
+    ...pageSocialMetadata({
+      title,
+      description,
+      path: localizePath("/", locale),
+      locale,
+      image: "/og-image.webp",
+    }),
   };
 }
 

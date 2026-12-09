@@ -3,12 +3,13 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale, type Locale } from "@/lib/i18n/locales";
 import {
   CONTENT_UPDATED,
-  GITHUB_URL,
-  HREFLANG_MAP,
   LAUNCH_DATE,
   SITE_URL,
   SOURCES,
 } from "@/lib/config";
+import { HREFLANG_MAP } from "@/lib/config";
+import { HUB_SHAPES } from "@/lib/seo";
+import { SCHEMA_IDS, organizationSchema, websiteSchema } from "@/lib/schema-entities";
 import LangSync from "./LangSync";
 import LangSwitcher from "./LangSwitcher";
 import CircleTool from "./tool/CircleTool";
@@ -33,6 +34,7 @@ export default function HomePage({
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${SITE_URL}${langPath}#faq`,
     mainEntity: dict.faq.items.map((item) => ({
       "@type": "Question",
       name: item.q,
@@ -45,10 +47,8 @@ export default function HomePage({
 
   const webSiteJsonLd = {
     "@context": "https://schema.org",
-    "@type": "WebSite",
-    name: dict.siteName,
-    alternateName: ["PixelCircle", "pixelcircle.online"],
-    url: SITE_URL,
+    ...websiteSchema(),
+    publisher: { "@id": SCHEMA_IDS.organization },
     inLanguage,
   };
 
@@ -62,6 +62,8 @@ export default function HomePage({
     operatingSystem: "Web Browser",
     image: [`${SITE_URL}/og-image.webp`],
     screenshot: `${SITE_URL}/og-image.webp`,
+    "@id": SCHEMA_IDS.application,
+    publisher: { "@id": SCHEMA_IDS.organization },
     inLanguage,
     datePublished: LAUNCH_DATE,
     dateModified: CONTENT_UPDATED,
@@ -69,11 +71,7 @@ export default function HomePage({
 
   const organizationJsonLd = {
     "@context": "https://schema.org",
-    "@type": "Organization",
-    name: dict.siteName,
-    url: SITE_URL,
-    logo: `${SITE_URL}/android-chrome-512x512.png`,
-    sameAs: [GITHUB_URL],
+    ...organizationSchema(),
     contactPoint: {
       "@type": "ContactPoint",
       url: SITE_URL + "/contact/",
@@ -124,6 +122,31 @@ export default function HomePage({
             {dict.hero.subtitle}
           </p>
           <div className="mx-auto mt-8 h-1 w-full bg-accent" />
+        </section>
+
+        <section className="mx-auto max-w-5xl px-4 pb-12">
+          <h2 className="font-pixel text-sm text-ink pixel-shadow">
+            {dict.tool.shape}
+          </h2>
+          <nav aria-label={dict.tool.shape} className="mt-4 flex flex-wrap gap-2">
+            {HUB_SHAPES.map((shapeType) => {
+              const shape = dict.tool[shapeType];
+              const href =
+                locale === "en" ? `/${shapeType}/` : `/${locale}/${shapeType}/`;
+              return (
+                <Link
+                  key={shapeType}
+                  href={href}
+                  className="mc-btn px-3! py-1!"
+                >
+                  <span className="font-pixel text-[10px]">{shape}</span>
+                  <span className="ml-2 font-terminal text-xs text-muted">
+                    {dict.hub.allSizes}
+                  </span>
+                </Link>
+              );
+            })}
+          </nav>
         </section>
 
         

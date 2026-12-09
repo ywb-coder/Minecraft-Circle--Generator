@@ -1,0 +1,536 @@
+{
+  "generatedAt": "2026-12-09T15:12:52.653Z",
+  "pages": 444,
+  "hubs": [
+    {
+      "route": "/circle/",
+      "locale": "en",
+      "shape": "circle",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/sphere/",
+      "locale": "en",
+      "shape": "sphere",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/dome/",
+      "locale": "en",
+      "shape": "dome",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/oval/",
+      "locale": "en",
+      "shape": "oval",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/torus/",
+      "locale": "en",
+      "shape": "torus",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/ellipsoid/",
+      "locale": "en",
+      "shape": "ellipsoid",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/de/circle/",
+      "locale": "de",
+      "shape": "circle",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/de/sphere/",
+      "locale": "de",
+      "shape": "sphere",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/de/dome/",
+      "locale": "de",
+      "shape": "dome",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/de/oval/",
+      "locale": "de",
+      "shape": "oval",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/de/torus/",
+      "locale": "de",
+      "shape": "torus",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/de/ellipsoid/",
+      "locale": "de",
+      "shape": "ellipsoid",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/es/circle/",
+      "locale": "es",
+      "shape": "circle",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/es/sphere/",
+      "locale": "es",
+      "shape": "sphere",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/es/dome/",
+      "locale": "es",
+      "shape": "dome",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/es/oval/",
+      "locale": "es",
+      "shape": "oval",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/es/torus/",
+      "locale": "es",
+      "shape": "torus",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/es/ellipsoid/",
+      "locale": "es",
+      "shape": "ellipsoid",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/fr/circle/",
+      "locale": "fr",
+      "shape": "circle",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/fr/sphere/",
+      "locale": "fr",
+      "shape": "sphere",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/fr/dome/",
+      "locale": "fr",
+      "shape": "dome",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/fr/oval/",
+      "locale": "fr",
+      "shape": "oval",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/fr/torus/",
+      "locale": "fr",
+      "shape": "torus",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/fr/ellipsoid/",
+      "locale": "fr",
+      "shape": "ellipsoid",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/pt/circle/",
+      "locale": "pt",
+      "shape": "circle",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/pt/sphere/",
+      "locale": "pt",
+      "shape": "sphere",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/pt/dome/",
+      "locale": "pt",
+      "shape": "dome",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/pt/oval/",
+      "locale": "pt",
+      "shape": "oval",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/pt/torus/",
+      "locale": "pt",
+      "shape": "torus",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/pt/ellipsoid/",
+      "locale": "pt",
+      "shape": "ellipsoid",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/tr/circle/",
+      "locale": "tr",
+      "shape": "circle",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/tr/sphere/",
+      "locale": "tr",
+      "shape": "sphere",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/tr/dome/",
+      "locale": "tr",
+      "shape": "dome",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/tr/oval/",
+      "locale": "tr",
+      "shape": "oval",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/tr/torus/",
+      "locale": "tr",
+      "shape": "torus",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/tr/ellipsoid/",
+      "locale": "tr",
+      "shape": "ellipsoid",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/it/circle/",
+      "locale": "it",
+      "shape": "circle",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/it/sphere/",
+      "locale": "it",
+      "shape": "sphere",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/it/dome/",
+      "locale": "it",
+      "shape": "dome",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/it/oval/",
+      "locale": "it",
+      "shape": "oval",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/it/torus/",
+      "locale": "it",
+      "shape": "torus",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/it/ellipsoid/",
+      "locale": "it",
+      "shape": "ellipsoid",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/ru/circle/",
+      "locale": "ru",
+      "shape": "circle",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/ru/sphere/",
+      "locale": "ru",
+      "shape": "sphere",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/ru/dome/",
+      "locale": "ru",
+      "shape": "dome",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/ru/oval/",
+      "locale": "ru",
+      "shape": "oval",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/ru/torus/",
+      "locale": "ru",
+      "shape": "torus",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/ru/ellipsoid/",
+      "locale": "ru",
+      "shape": "ellipsoid",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/pl/circle/",
+      "locale": "pl",
+      "shape": "circle",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/pl/sphere/",
+      "locale": "pl",
+      "shape": "sphere",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/pl/dome/",
+      "locale": "pl",
+      "shape": "dome",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/pl/oval/",
+      "locale": "pl",
+      "shape": "oval",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/pl/torus/",
+      "locale": "pl",
+      "shape": "torus",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/pl/ellipsoid/",
+      "locale": "pl",
+      "shape": "ellipsoid",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/id/circle/",
+      "locale": "id",
+      "shape": "circle",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/id/sphere/",
+      "locale": "id",
+      "shape": "sphere",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/id/dome/",
+      "locale": "id",
+      "shape": "dome",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/id/oval/",
+      "locale": "id",
+      "shape": "oval",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/id/torus/",
+      "locale": "id",
+      "shape": "torus",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/id/ellipsoid/",
+      "locale": "id",
+      "shape": "ellipsoid",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/zh/circle/",
+      "locale": "zh",
+      "shape": "circle",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/zh/sphere/",
+      "locale": "zh",
+      "shape": "sphere",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/zh/dome/",
+      "locale": "zh",
+      "shape": "dome",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/zh/oval/",
+      "locale": "zh",
+      "shape": "oval",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/zh/torus/",
+      "locale": "zh",
+      "shape": "torus",
+      "inboundCount": 0,
+      "sources": []
+    },
+    {
+      "route": "/zh/ellipsoid/",
+      "locale": "zh",
+      "shape": "ellipsoid",
+      "inboundCount": 0,
+      "sources": []
+    }
+  ],
+  "orphanHubs": [
+    "/circle/",
+    "/sphere/",
+    "/dome/",
+    "/oval/",
+    "/torus/",
+    "/ellipsoid/",
+    "/de/circle/",
+    "/de/sphere/",
+    "/de/dome/",
+    "/de/oval/",
+    "/de/torus/",
+    "/de/ellipsoid/",
+    "/es/circle/",
+    "/es/sphere/",
+    "/es/dome/",
+    "/es/oval/",
+    "/es/torus/",
+    "/es/ellipsoid/",
+    "/fr/circle/",
+    "/fr/sphere/",
+    "/fr/dome/",
+    "/fr/oval/",
+    "/fr/torus/",
+    "/fr/ellipsoid/",
+    "/pt/circle/",
+    "/pt/sphere/",
+    "/pt/dome/",
+    "/pt/oval/",
+    "/pt/torus/",
+    "/pt/ellipsoid/",
+    "/tr/circle/",
+    "/tr/sphere/",
+    "/tr/dome/",
+    "/tr/oval/",
+    "/tr/torus/",
+    "/tr/ellipsoid/",
+    "/it/circle/",
+    "/it/sphere/",
+    "/it/dome/",
+    "/it/oval/",
+    "/it/torus/",
+    "/it/ellipsoid/",
+    "/ru/circle/",
+    "/ru/sphere/",
+    "/ru/dome/",
+    "/ru/oval/",
+    "/ru/torus/",
+    "/ru/ellipsoid/",
+    "/pl/circle/",
+    "/pl/sphere/",
+    "/pl/dome/",
+    "/pl/oval/",
+    "/pl/torus/",
+    "/pl/ellipsoid/",
+    "/id/circle/",
+    "/id/sphere/",
+    "/id/dome/",
+    "/id/oval/",
+    "/id/torus/",
+    "/id/ellipsoid/",
+    "/zh/circle/",
+    "/zh/sphere/",
+    "/zh/dome/",
+    "/zh/oval/",
+    "/zh/torus/",
+    "/zh/ellipsoid/"
+  ]
+}

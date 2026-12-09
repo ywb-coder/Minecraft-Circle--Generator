@@ -4,6 +4,7 @@ import SeoShell from "@/app/_seo/shell";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n/locales";
 import { SITE_URL } from "@/lib/config";
+import { pageSocialMetadata } from "@/lib/metadata";
 import {
   BLOG_CONTENT,
   BLOG_SLUGS,
@@ -49,6 +50,13 @@ export async function generateMetadata({
       canonical: `${SITE_URL}/${loc}/blog/`,
       languages,
     },
+    ...pageSocialMetadata({
+      title: meta.title,
+      description: meta.description,
+      path: `/${loc}/blog/`,
+      locale: loc,
+      image: "/og-image.webp",
+    }),
   };
 }
 

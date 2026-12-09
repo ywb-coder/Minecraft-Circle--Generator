@@ -6,9 +6,15 @@ import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale, type Locale } from "@/lib/i18n/locales";
 import { interpolate } from "@/lib/i18n/format";
 import { SITE_URL, HREFLANG_MAP } from "@/lib/config";
+import { pageSocialMetadata } from "@/lib/metadata";
+import { metadataOverride } from "@/lib/metadata-overrides";
+import {
+  SCHEMA_IDS,
+} from "@/lib/schema-entities";
 import {
   blogPath,
   guideLabel,
+  hasBlog,
   type BlogSlug,
 } from "@/lib/blog-content";
 import { generateShape } from "@/lib/shapes";
@@ -181,27 +187,24 @@ export async function shapePageMetadata(
     d: dimensions,
     blocks,
   });
+  const override = metadataOverride(input.locale, resolved.path);
+  const metaTitle = override?.title ?? title;
+  const metaDescription = override?.description ?? description;
   const canonicalUrl = `${SITE_URL}${localizePath(resolved.path, input.locale)}`;
   const shapeImg = `${SITE_URL}/shape-pngs/${resolved.path
     .slice(1)
     .replace(/\//g, "-")}.webp`;
+  const social = pageSocialMetadata({
+    title: metaTitle,
+    description: metaDescription,
+    path: localizePath(resolved.path, input.locale),
+    locale: input.locale,
+    image: shapeImg,
+  });
   return {
-    title,
-    description,
-    openGraph: {
-      type: "website",
-      url: canonicalUrl,
-      title,
-      description,
-      siteName: dict.siteName,
-      images: [{ url: shapeImg, width: 449, height: 449 }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description,
-      images: [shapeImg],
-    },
+    title: metaTitle,
+    description: metaDescription,
+    ...social,
     ...(isIndexableShapePath(resolved.path)
       ? {
           alternates: {
@@ -311,6 +314,7 @@ function guideLinks(
   locale: Locale,
   type: RouteShape
 ): { href: string; label: string }[] {
+  if (!hasBlog(locale)) return [];
   const defs: { slug: BlogSlug; label: string }[] =
     type === "circle"
       ? [
@@ -663,6 +667,14 @@ export default async function ShapePage(
       answer: interpolate(dict.perSize.faqA3, vars),
     },
   ];
+  const pagePath = localizePath(path, locale);
+  const homeHref = locale === defaultLocale ? "/" : `/${locale}/`;
+  const hubHref = localizePath(`/${resolved.type}`, locale);
+  const breadcrumbItems = [
+    { name: dict.siteName, item: `${SITE_URL}${homeHref}` },
+    { name: shapeName, item: `${SITE_URL}${hubHref}` },
+    { name: `${shapeName} ${dimensions}`, item: `${SITE_URL}${pagePath}` },
+  ];
   const datasetVariables = [
     {
       "@type": "PropertyValue",
@@ -756,6 +768,20 @@ export default async function ShapePage(
   return (
     <SeoShell dict={dict} locale={locale}>
       <div className="mx-auto max-w-3xl">
+        <nav
+          aria-label="Breadcrumb"
+          className="mb-4 font-terminal text-xs text-muted"
+        >
+          <Link href={homeHref} className="pixel-link">
+            {dict.siteName}
+          </Link>
+          <span aria-hidden="true"> / </span>
+          <Link href={hubHref} className="pixel-link">
+            {shapeName}
+          </Link>
+          <span aria-hidden="true"> / </span>
+          <span>{dimensions}</span>
+        </nav>
         <h1 className="pixel-shadow font-pixel text-lg text-ink sm:text-xl">
           {title}
         </h1>
@@ -1084,6 +1110,7 @@ export default async function ShapePage(
           title={title}
           description={description}
           image={`${SITE_URL}/shape-pngs/${pngName}`}
+          breadcrumbItems={breadcrumbItems}
         />
 
         <script
@@ -1092,6 +1119,7 @@ export default async function ShapePage(
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
+              "@id": `${SITE_URL}${pagePath}#faq`,
               mainEntity: faqItems.map((item) => ({
                 "@type": "Question",
                 name: item.question,
@@ -1110,6 +1138,7 @@ export default async function ShapePage(
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
+              "@id": SCHEMA_IDS.application,
               name: dict.siteName,
               description,
               url: `${SITE_URL}${localizePath(path, locale)}`,
@@ -1122,11 +1151,7 @@ export default async function ShapePage(
                 price: "0",
                 priceCurrency: "USD",
               },
-              publisher: {
-                "@type": "Organization",
-                name: "CircleGen",
-                url: SITE_URL,
-              },
+              publisher: { "@id": SCHEMA_IDS.organization },
             }).replace(/</g, "\\u003c"),
           }}
         />
@@ -1144,14 +1169,11 @@ export default async function ShapePage(
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Dataset",
+              "@id": `${SITE_URL}${pagePath}#dataset`,
               name: `${shapeName} ${dimensions} — block count and blueprint`,
               description: `Exact block counts for a ${shapeName.toLowerCase()} with dimensions ${dimensions}, computed by the CircleGen geometry engine.`,
               url: `${SITE_URL}${localizePath(path, locale)}`,
-              creator: {
-                "@type": "Organization",
-                name: "CircleGen",
-                url: SITE_URL,
-              },
+              creator: { "@id": SCHEMA_IDS.organization },
               isAccessibleForFree: true,
               license: "https://opensource.org/licenses/MIT",
               variableMeasured: datasetVariables,

@@ -17,11 +17,7 @@ import {
 } from "@/lib/export";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { subpathLocales } from "@/lib/i18n/locales";
-import {
-  isEllipsoidCombo,
-  isTorusCombo,
-  OVAL_PAIRS,
-} from "@/lib/seo";
+import { staticShapePathFor } from "@/lib/seo";
 import {
   generateShape,
   outlineCircle,
@@ -78,6 +74,7 @@ function stateFromUrl(): ToolState {
   next.t = clamp(toInt(params.get("tb"), next.t), 1, 64);
   next.dp = clamp(toInt(params.get("dp"), next.dp), 5, 256);
   next.zoom = clamp(toInt(params.get("z"), next.zoom), 8, 48);
+  next.layerIndex = clamp(toInt(params.get("ly"), next.layerIndex), 0, 127);
   return next;
 }
 
@@ -98,6 +95,7 @@ function mergeSaved(saved: Partial<ToolState> | null, next: ToolState): ToolStat
     "start",
     "span",
     "zoom",
+    "layerIndex",
     "centerX",
     "centerY",
     "centerZ",
@@ -161,6 +159,7 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
       params.set("tb", String(state.t));
       params.set("dp", String(state.dp));
       params.set("z", String(state.zoom));
+      params.set("ly", String(state.layerIndex));
       window.history.replaceState(
         null,
         "",
@@ -452,44 +451,38 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
         d: state.d,
         w: state.w,
         h: state.h,
+        dp: state.dp,
+        tb: state.t,
         s: state.style,
         b: state.block,
         a: state.start,
         g: state.span,
+        tk: state.thickness,
+        in: state.inner,
+        cx: state.centerX,
+        cy: state.centerY,
+        cz: state.centerZ,
+        z: state.zoom,
+        ly: state.layerIndex,
       }),
       "copy_link"
     );
 
   const handlePermLink = () => {
-    if (state.type === "arc") return;
+    const staticPath = staticShapePathFor(state);
+    if (!staticPath) return;
     const seg = window.location.pathname.split("/")[1] ?? "";
     const prefix = (subpathLocales as readonly string[]).includes(seg)
       ? `/${seg}/`
       : "/";
-    const path =
-      state.type === "oval"
-        ? `oval/${state.w}/${state.h}/`
-        : state.type === "torus"
-          ? `torus/${state.d}/${state.t}/`
-          : state.type === "ellipsoid"
-            ? `ellipsoid/${state.w}/${state.h}/${state.dp}/`
-            : `${state.type}/${state.d}/`;
     copyToClipboard(
-      `${window.location.origin}${prefix}${path}`,
+      `${window.location.origin}${prefix}${staticPath.slice(1)}/`,
       "copy_permlink",
       { shape: state.type }
     );
   };
 
-  const hasStaticPage =
-    (state.type === "circle" && state.style === "outline" && state.d % 2 === 1) ||
-    (state.type === "oval" &&
-      OVAL_PAIRS.some(([pw, ph]) => pw === state.w && ph === state.h)) ||
-    (state.type === "sphere" && state.d % 2 === 1) ||
-    (state.type === "dome" && state.d % 2 === 1) ||
-    (state.type === "torus" && isTorusCombo(state.d, state.t)) ||
-    (state.type === "ellipsoid" &&
-      isEllipsoidCombo(state.w, state.h, state.dp));
+  const hasStaticPage = staticShapePathFor(state) !== null;
 
   const placed = state.placed;
   const placedSet = useMemo(() => new Set(placed), [placed]);

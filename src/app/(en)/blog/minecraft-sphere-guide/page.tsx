@@ -6,6 +6,7 @@ import ArticleJsonLd from "@/app/_seo/article-jsonld";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale } from "@/lib/i18n/locales";
 import { SITE_URL } from "@/lib/config";
+import { pageSocialMetadata } from "@/lib/metadata";
 import { blogHreflang } from "@/lib/blog-content";
 
 const TITLE =
@@ -21,6 +22,14 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}${PATH}`,
     languages: blogHreflang("minecraft-sphere-guide"),
   },
+  ...pageSocialMetadata({
+    title: TITLE,
+    description: DESCRIPTION,
+    path: PATH,
+    locale: defaultLocale,
+    image: "/shape-pngs/circle-21.webp",
+    type: "article",
+  }),
 };
 
 const faqJsonLd = {

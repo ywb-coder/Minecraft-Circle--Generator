@@ -2,7 +2,7 @@ import Link from "@/components/StaticLink";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/locales";
 import { CONTENT_UPDATED, SITE_EMAIL } from "@/lib/config";
-import { blogIndexPath } from "@/lib/blog-content";
+import { blogIndexPath, hasBlog } from "@/lib/blog-content";
 
 export default function SiteFooter({
   dict,
@@ -28,9 +28,11 @@ export default function SiteFooter({
           <Link href="/terms/" className="pixel-link text-sm">
             {dict.footer.terms}
           </Link>
-          <Link href={blogIndexPath(locale)} className="pixel-link text-sm">
-            {dict.footer.blog}
-          </Link>
+          {hasBlog(locale) && (
+            <Link href={blogIndexPath(locale)} className="pixel-link text-sm">
+              {dict.footer.blog}
+            </Link>
+          )}
         </nav>
         <p className="font-pixel text-[10px] text-ink">
           © {new Date().getFullYear()} {dict.siteName}

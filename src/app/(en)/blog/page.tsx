@@ -6,6 +6,7 @@ import { getDictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale } from "@/lib/i18n/locales";
 import { SITE_URL } from "@/lib/config";
 import { blogIndexHreflang } from "@/lib/blog-content";
+import { pageSocialMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Blog: Minecraft Building Guides & Tips",
@@ -15,6 +16,14 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/blog/`,
     languages: blogIndexHreflang(),
   },
+  ...pageSocialMetadata({
+    title: "Blog: Minecraft Building Guides & Tips",
+    description:
+      "Guides and tips for building better structures in Minecraft. Circle sizes, towers, ovals, spheres, and more.",
+    path: "/blog/",
+    locale: defaultLocale,
+    image: "/og-image.webp",
+  }),
 };
 
 export default async function BlogPage() {

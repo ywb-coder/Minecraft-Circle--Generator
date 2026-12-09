@@ -6,7 +6,16 @@ import { defaultLocale, type Locale } from "@/lib/i18n/locales";
 import { SITE_URL } from "@/lib/config";
 import { getShapeFacts, type ShapeFactInput } from "@/lib/shape-facts";
 import {
+  blogPath,
+  guideLabel,
+  hasBlog,
+  type BlogSlug,
+} from "@/lib/blog-content";
+import { pageSocialMetadata } from "@/lib/metadata";
+import { breadcrumbSchemaId } from "@/lib/schema-entities";
+import {
   hreflangMap,
+  HUB_SHAPES,
   indexableCircleDiameters,
   indexableDomeDiameters,
   indexableEllipsoidCombos,
@@ -17,7 +26,30 @@ import {
 } from "@/lib/seo";
 import SeoShell from "./shell";
 
-export type HubShape = "circle" | "sphere" | "dome" | "oval" | "torus" | "ellipsoid";
+export type HubShape = (typeof HUB_SHAPES)[number];
+
+const HUB_GUIDES: Record<HubShape, { slug: BlogSlug; label: string }[]> = {
+  circle: [
+    { slug: "minecraft-circle-guide", label: "Minecraft circle guide" },
+    { slug: "minecraft-circle-sizes", label: "Circle size chart" },
+  ],
+  sphere: [{ slug: "minecraft-sphere-guide", label: "Minecraft sphere guide" }],
+  dome: [{ slug: "minecraft-dome-guide", label: "Minecraft dome guide" }],
+  oval: [{ slug: "minecraft-oval-guide", label: "Minecraft oval guide" }],
+  torus: [{ slug: "minecraft-circle-guide", label: "Minecraft circle guide" }],
+  ellipsoid: [
+    { slug: "minecraft-sphere-guide", label: "Minecraft sphere guide" },
+  ],
+};
+
+const SHAPE_IMAGES: Record<HubShape, string> = {
+  circle: "/shape-pngs/circle-33.webp",
+  sphere: "/shape-pngs/sphere-21.webp",
+  dome: "/shape-pngs/dome-21.webp",
+  oval: "/shape-pngs/oval-21-9.webp",
+  torus: "/shape-pngs/torus-21-4.webp",
+  ellipsoid: "/shape-pngs/ellipsoid-15-11-7.webp",
+};
 
 const SHAPE_KEYS: Record<HubShape, keyof Dictionary["tool"]> = {
   circle: "circle",
@@ -110,29 +142,24 @@ export async function shapeHubMetadata({
 }): Promise<Metadata> {
   const dict = await getDictionary(locale);
   const shape = dict.tool[SHAPE_KEYS[type]];
-  const title = `${shape} — ${dict.hub.allSizes}`;
+  const title = `Minecraft ${shape} — ${dict.hub.allSizes}`;
+  const description = `${shape}: ${dict.hub.intro}`;
   const canonicalUrl = `${SITE_URL}${localizePath(`/${type}`, locale)}`;
+  const social = pageSocialMetadata({
+    title,
+    description,
+    path: localizePath(`/${type}`, locale),
+    locale,
+    image: SHAPE_IMAGES[type],
+  });
   return {
     title,
-    description: dict.hub.intro,
+    description,
     alternates: {
       canonical: canonicalUrl,
       languages: hreflangMap(`/${type}`),
     },
-    openGraph: {
-      type: "website",
-      url: canonicalUrl,
-      title,
-      description: dict.hub.intro,
-      siteName: dict.siteName,
-      images: [{ url: "/og-image.webp", width: 1200, height: 630 }],
-    },
-    twitter: {
-      card: "summary_large_image",
-      title,
-      description: dict.hub.intro,
-      images: ["/og-image.webp"],
-    },
+    ...social,
   };
 }
 
@@ -145,12 +172,17 @@ export default async function ShapeHub({
 }): Promise<ReactNode> {
   const dict = await getDictionary(locale);
   const shape = dict.tool[SHAPE_KEYS[type]];
+  const title = `Minecraft ${shape} — ${dict.hub.allSizes}`;
   const rows = entries(type, locale);
   const toolHref = locale === defaultLocale ? "/" : `/${locale}/`;
+  const hubPath = localizePath(`/${type}`, locale);
+  const homeHref = locale === defaultLocale ? "/" : `/${locale}/`;
+  const relatedGuides = hasBlog(locale) ? HUB_GUIDES[type] : [];
   const listJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    name: `${shape} — ${dict.hub.allSizes}`,
+    "@id": `${SITE_URL}${hubPath}#item-list`,
+    name: title,
     numberOfItems: rows.length,
     itemListElement: rows.map((row, index) => ({
       "@type": "ListItem",
@@ -159,12 +191,26 @@ export default async function ShapeHub({
       url: `${SITE_URL}${row.href}`,
     })),
   };
+  const breadcrumbJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "BreadcrumbList",
+    "@id": breadcrumbSchemaId(hubPath),
+    itemListElement: [
+      { "@type": "ListItem", position: 1, name: dict.siteName, item: `${SITE_URL}${homeHref}` },
+      { "@type": "ListItem", position: 2, name: title, item: `${SITE_URL}${hubPath}` },
+    ],
+  };
 
   return (
     <SeoShell dict={dict} locale={locale}>
       <div className="mx-auto max-w-3xl">
+        <nav aria-label="Breadcrumb" className="mb-4 font-terminal text-xs text-muted">
+          <Link href={homeHref} className="pixel-link">{dict.siteName}</Link>
+          <span aria-hidden="true"> / </span>
+          <span>{title}</span>
+        </nav>
         <h1 className="pixel-shadow font-pixel text-lg text-ink sm:text-xl">
-          {shape} — {dict.hub.allSizes}
+          {title}
         </h1>
         <p className="mt-4 text-base leading-7 text-muted">{dict.hub.intro}</p>
         <div className="mt-6">
@@ -208,9 +254,33 @@ export default async function ShapeHub({
           </table>
         </section>
 
+        {relatedGuides.length > 0 && (
+          <section className="mt-8">
+            <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
+              {dict.footer.blog}
+            </h2>
+            <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2">
+              {relatedGuides.map((guide) => (
+                <li key={guide.slug}>
+                  <Link
+                    href={blogPath(locale, guide.slug)}
+                    className="pixel-link text-sm"
+                  >
+                    {guideLabel(locale, guide.slug, guide.label)}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(listJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
         />
       </div>
     </SeoShell>

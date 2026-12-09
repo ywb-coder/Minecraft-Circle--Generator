@@ -5,6 +5,7 @@ import SeoShell from "@/app/_seo/shell";
 import ArticleJsonLd from "@/app/_seo/article-jsonld";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { SITE_URL } from "@/lib/config";
+import { pageSocialMetadata } from "@/lib/metadata";
 import { blogHreflang } from "@/lib/blog-content";
 
 export const metadata: Metadata = {
@@ -15,6 +16,15 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/es/blog/como-hacer-esfera-minecraft/`,
     languages: blogHreflang("minecraft-sphere-guide"),
   },
+  ...pageSocialMetadata({
+    title: "Cómo Hacer una Esfera en Minecraft: Guía por Capas",
+    description:
+      "Construye una esfera en Minecraft por capas: ecuador primero, diámetros impares, versión hueca o maciza y errores comunes al apilar círculos.",
+    path: "/es/blog/como-hacer-esfera-minecraft/",
+    locale: "es",
+    image: "/shape-pngs/circle-21.webp",
+    type: "article",
+  }),
 };
 
 const faqJsonLd = {

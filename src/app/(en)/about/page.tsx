@@ -5,12 +5,21 @@ import ComparisonSection from "@/components/ComparisonSection";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale } from "@/lib/i18n/locales";
 import { GITHUB_URL, SITE_EMAIL, SOURCES, SITE_URL, CONTENT_UPDATED, LAUNCH_DATE } from "@/lib/config";
+import { pageSocialMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "About – Minecraft Circle Generator",
   description:
     "About CircleGen, the free Minecraft circle generator: how the block-by-block blueprint algorithm works, our editorial standards, and the independent developer behind it.",
   alternates: { canonical: `${SITE_URL}/about/` },
+  ...pageSocialMetadata({
+    title: "About – Minecraft Circle Generator",
+    description:
+      "About CircleGen, the free Minecraft circle generator: how the block-by-block blueprint algorithm works, our editorial standards, and the independent developer behind it.",
+    path: "/about/",
+    locale: defaultLocale,
+    image: "/android-chrome-512x512.png",
+  }),
 };
 
 export default async function AboutPage() {

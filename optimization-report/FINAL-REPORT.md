@@ -43,6 +43,49 @@
 
 注意：下文保留第一轮审计原始问题清单，用于历史对照；P0 数据的当前关闭状态以本节和 12–14 号报告为准。
 
+## 0.1 第三阶段 P1 结构与搜索表现状态（2026-12-09）
+
+第三阶段已在分支 `seo-p1-structure-growth` 完成。
+
+已关闭：
+
+- 66 / 66 个形状中心页不再孤立，最低 3 个 contextual inbound。
+- 首页新增 6 个本地化形状中心入口。
+- 319 个尺寸页新增 Home / Shape hub / size breadcrumb。
+- Copy link 保存完整生成器状态。
+- Permanent link 严格遵循静态 allowlist，Sphere 25 等不再显示虚假永久链接。
+- 可索引页面 Open Graph 完整覆盖 442 / 442。
+- 首页、法语首页、Circle 21/33、法语 Circle 33 完成基于真实数据的 title/description 调整。
+- Organization、WebSite、SoftwareApplication、WebPage、Breadcrumb、FAQ、Dataset 和 BlogPosting 使用稳定 `@id` 关联。
+- 隐私政策日期与站点内容日期分离。
+- 无本地博客的 tr/it/pl/id/zh 不再显示英文博客回退链接。
+
+最终验证：
+
+- Unit tests：102 / 102。
+- TypeScript：PASS。
+- Production build：PASS。
+- Internal links：0 broken，66 / 66 hubs non-orphan。
+- OG：6 个核心字段均为 442 / 442。
+- JSON-LD：1,880 blocks，0 syntax error。
+- Playwright E2E：271 / 271。
+
+详细记录：
+
+- `optimization-report/15-internal-linking.md`
+- `optimization-report/16-permalink-and-share-state.md`
+- `optimization-report/17-title-description-optimization.md`
+- `optimization-report/18-open-graph-audit.md`
+- `optimization-report/19-geo-entity-governance.md`
+- `optimization-report/20-p1-test-report.md`
+
+仍需后续处理：
+
+- de/fr/pt/ru 本地化内容仍需母语者审核。
+- Hub 正文可继续补充真实尺寸选择建议。
+- Title/description 改动后的 CTR 需要新的 GSC 窗口验证。
+- 个人作者、逐页更新时间和 sitemap `lastModified` 需要可靠数据源后再启用。
+
 ## 1. 执行结果
 
 已完成：

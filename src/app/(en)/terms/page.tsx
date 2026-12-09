@@ -4,12 +4,21 @@ import SeoShell from "@/app/_seo/shell";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale } from "@/lib/i18n/locales";
 import { SITE_URL } from "@/lib/config";
+import { pageSocialMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Terms of Use – Minecraft Circle Generator",
   description:
     "Terms of use for the free Minecraft circle generator. Free to use, provided as-is, not affiliated with Mojang or Microsoft.",
   alternates: { canonical: `${SITE_URL}/terms/` },
+  ...pageSocialMetadata({
+    title: "Terms of Use – Minecraft Circle Generator",
+    description:
+      "Terms of use for the free Minecraft circle generator. Free to use, provided as-is, not affiliated with Mojang or Microsoft.",
+    path: "/terms/",
+    locale: defaultLocale,
+    image: "/android-chrome-512x512.png",
+  }),
 };
 
 export default async function TermsPage() {

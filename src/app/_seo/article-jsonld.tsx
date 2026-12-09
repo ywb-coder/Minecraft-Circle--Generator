@@ -1,5 +1,10 @@
-import { GITHUB_URL, SITE_URL } from "@/lib/config";
+import { SITE_URL } from "@/lib/config";
 import { blogIndexPath } from "@/lib/blog-content";
+import {
+  SCHEMA_IDS,
+  breadcrumbSchemaId,
+  pageSchemaId,
+} from "@/lib/schema-entities";
 import type { Locale } from "@/lib/i18n/locales";
 
 function absoluteImage(image: string): string {
@@ -31,34 +36,20 @@ export default function ArticleJsonLd({
   const url = `${SITE_URL}${path.startsWith("/") ? path : `/${path}`}`;
   const homeUrl = `${SITE_URL}${locale === "en" ? "/" : `/${locale}/`}`;
   const blogUrl = `${SITE_URL}${blogIndexPath(locale)}`;
-  const authorUrl = `${SITE_URL}/about/`;
-
   const article = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${url}#article`,
     headline: title,
     description,
     image: images.map(absoluteImage),
     datePublished: published,
     dateModified: updated,
-    author: {
-      "@type": "Organization",
-      name: "CircleGen",
-      url: authorUrl,
-      sameAs: [GITHUB_URL],
-    },
-    publisher: {
-      "@type": "Organization",
-      name: "CircleGen",
-      url: SITE_URL,
-      logo: {
-        "@type": "ImageObject",
-        url: `${SITE_URL}/android-chrome-512x512.png`,
-      },
-    },
+    author: { "@id": SCHEMA_IDS.organization },
+    publisher: { "@id": SCHEMA_IDS.organization },
     mainEntityOfPage: {
       "@type": "WebPage",
-      "@id": url,
+      "@id": pageSchemaId(path),
     },
     inLanguage: locale,
   };
@@ -66,6 +57,7 @@ export default function ArticleJsonLd({
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
+    "@id": breadcrumbSchemaId(path),
     itemListElement: [
       {
         "@type": "ListItem",

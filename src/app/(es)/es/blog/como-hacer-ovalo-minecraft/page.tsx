@@ -5,6 +5,7 @@ import SeoShell from "@/app/_seo/shell";
 import ArticleJsonLd from "@/app/_seo/article-jsonld";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { SITE_URL } from "@/lib/config";
+import { pageSocialMetadata } from "@/lib/metadata";
 import { blogHreflang } from "@/lib/blog-content";
 
 const TITLE = "Cómo Hacer un Óvalo en Minecraft: Guía Paso a Paso";
@@ -19,6 +20,14 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}${PATH}`,
     languages: blogHreflang("minecraft-oval-guide"),
   },
+  ...pageSocialMetadata({
+    title: TITLE,
+    description: DESCRIPTION,
+    path: PATH,
+    locale: "es",
+    image: "/shape-pngs/oval-21-9.webp",
+    type: "article",
+  }),
 };
 
 const ovalSizes = [

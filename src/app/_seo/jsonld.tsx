@@ -1,12 +1,17 @@
 import {
-  CONTENT_UPDATED,
   HREFLANG_MAP,
-  LAUNCH_DATE,
   SITE_URL,
 } from "@/lib/config";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import type { Locale } from "@/lib/i18n/locales";
 import { localizePath } from "@/lib/seo";
+import {
+  SCHEMA_IDS,
+  breadcrumbSchemaId,
+  pageSchemaId,
+} from "@/lib/schema-entities";
+
+type BreadcrumbItem = { name: string; item: string };
 
 export default function SeoJsonLd({
   dict,
@@ -15,6 +20,7 @@ export default function SeoJsonLd({
   title,
   description,
   image,
+  breadcrumbItems,
 }: {
   dict: Dictionary;
   locale: Locale;
@@ -22,6 +28,7 @@ export default function SeoJsonLd({
   title: string;
   description: string;
   image?: string;
+  breadcrumbItems?: BreadcrumbItem[];
 }) {
   const url = `${SITE_URL}${localizePath(path, locale)}`;
   const imageUrl = image ?? `${SITE_URL}/og-image.webp`;
@@ -29,14 +36,23 @@ export default function SeoJsonLd({
   const breadcrumb = {
     "@context": "https://schema.org",
     "@type": "BreadcrumbList",
-    itemListElement: [
-      { "@type": "ListItem", position: 1, name: dict.siteName, item: homeUrl },
-      { "@type": "ListItem", position: 2, name: title, item: url },
-    ],
+    "@id": breadcrumbSchemaId(localizePath(path, locale)),
+    itemListElement: (
+      breadcrumbItems ?? [
+        { name: dict.siteName, item: homeUrl },
+        { name: title, item: url },
+      ]
+    ).map((item, index) => ({
+      "@type": "ListItem",
+      position: index + 1,
+      name: item.name,
+      item: item.item,
+    })),
   };
   const webpage = {
     "@context": "https://schema.org",
     "@type": "WebPage",
+    "@id": pageSchemaId(localizePath(path, locale)),
     name: title,
     description,
     url,
@@ -46,13 +62,7 @@ export default function SeoJsonLd({
       url: imageUrl,
     },
     inLanguage: HREFLANG_MAP[locale],
-    datePublished: LAUNCH_DATE,
-    dateModified: CONTENT_UPDATED,
-    publisher: {
-      "@type": "Organization",
-      name: "CircleGen",
-      url: SITE_URL,
-    },
+    publisher: { "@id": SCHEMA_IDS.organization },
   };
   return (
     <>

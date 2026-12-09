@@ -4,6 +4,7 @@ import ArticleMeta from "@/components/ArticleMeta";
 import SeoShell from "@/app/_seo/shell";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { SITE_URL } from "@/lib/config";
+import { pageSocialMetadata } from "@/lib/metadata";
 import { blogIndexHreflang } from "@/lib/blog-content";
 
 export const metadata: Metadata = {
@@ -14,6 +15,14 @@ export const metadata: Metadata = {
     canonical: `${SITE_URL}/es/blog/`,
     languages: blogIndexHreflang(),
   },
+  ...pageSocialMetadata({
+    title: "Blog: Guías y Consejos para Construir en Minecraft",
+    description:
+      "Guías y consejos para construir mejor en Minecraft: círculos perfectos, óvalos, esferas, cúpulas y tamaños de bloques explicados paso a paso.",
+    path: "/es/blog/",
+    locale: "es",
+    image: "/og-image.webp",
+  }),
 };
 
 export default async function BlogEsPage() {

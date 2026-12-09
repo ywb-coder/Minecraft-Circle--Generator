@@ -3,13 +3,22 @@ import Link from "@/components/StaticLink";
 import SeoShell from "@/app/_seo/shell";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale } from "@/lib/i18n/locales";
-import { CONTENT_UPDATED, SITE_EMAIL, SITE_URL } from "@/lib/config";
+import { PRIVACY_UPDATED, SITE_EMAIL, SITE_URL } from "@/lib/config";
+import { pageSocialMetadata } from "@/lib/metadata";
 
 export const metadata: Metadata = {
   title: "Privacy Policy – Minecraft Circle Generator",
   description:
     "CircleGen privacy policy: the generator runs in your browser, Google Analytics measures aggregate site usage, and you can block cookies anytime in your browser.",
   alternates: { canonical: `${SITE_URL}/privacy/` },
+  ...pageSocialMetadata({
+    title: "Privacy Policy – Minecraft Circle Generator",
+    description:
+      "CircleGen privacy policy: the generator runs in your browser, Google Analytics measures aggregate site usage, and you can block cookies anytime in your browser.",
+    path: "/privacy/",
+    locale: defaultLocale,
+    image: "/android-chrome-512x512.png",
+  }),
 };
 
 export default async function PrivacyPage() {
@@ -21,7 +30,7 @@ export default async function PrivacyPage() {
           Privacy Policy
         </h1>
         <p className="mt-3 text-sm text-muted">
-          Last updated: {CONTENT_UPDATED}
+          Last updated: {PRIVACY_UPDATED}
         </p>
 
         <section className="mc-panel pixel-corners mt-8 p-5">

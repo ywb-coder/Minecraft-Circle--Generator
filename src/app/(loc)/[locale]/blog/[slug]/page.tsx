@@ -6,6 +6,7 @@ import ArticleJsonLd from "@/app/_seo/article-jsonld";
 import { getDictionary } from "@/lib/i18n/dictionaries";
 import { isLocale, type Locale } from "@/lib/i18n/locales";
 import { SITE_URL } from "@/lib/config";
+import { pageSocialMetadata } from "@/lib/metadata";
 import {
   BLOG_CONTENT,
   BLOG_SLUGS,
@@ -42,6 +43,14 @@ export async function generateMetadata({
       canonical: `${SITE_URL}${blogPath(loc, slug as BlogSlug)}`,
       languages,
     },
+    ...pageSocialMetadata({
+      title: post.title,
+      description: post.description,
+      path: blogPath(loc, slug as BlogSlug),
+      locale: loc,
+      image: post.image,
+      type: "article",
+    }),
   };
 }
 
@@ -60,6 +69,7 @@ export default async function LocaleBlogPostPage({
   const faqJsonLd = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
+    "@id": `${SITE_URL}/${loc}/blog/${slug}/#faq`,
     mainEntity: post.faqs.map((f) => ({
       "@type": "Question",
       name: f.q,
