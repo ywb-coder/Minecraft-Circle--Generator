@@ -1,0 +1,8 @@
+locale,page_group,string_key,current_text,issue_type,confidence,suggested_action,reviewer,status
+de,hub,perSize.stepsByShape.sphere[1],"Baue die untere Hälfte Ebene für Ebene und verkleinere dabei jeden Ring bis zum unteren Abschluss.",style,medium,Review imperative consistency with the surrounding du-form copy.,,needs_review
+de,hub,perSize.stepsByShape.dome[1],"Staple jede nächste Ebene mit einem kleineren Ring und behalte denselben Mittelpunkt bei.",grammar_style,high,Replace or approve the imperative "Staple" with a natural German instruction.,,needs_review
+de,hub,perSize.stepsByShape.ellipsoid[2],"Staple Ebenen nach oben und unten und verkleinere den Ring dabei jedes Mal.",grammar_style,high,Replace or approve the imperative "Staple" with a natural German instruction.,,needs_review
+fr,blog,all 6 guide slugs,"Blog content is explicitly marked machine-translated in src/lib/blog-content.ts.",native_review,high,Native review of terminology and sentence rhythm is required before calling it professionally localized.,,blocked
+pt,blog,all 6 guide slugs,"Blog content is explicitly marked machine-translated in src/lib/blog-content.ts.",native_review,high,Native review of terminology and sentence rhythm is required before calling it professionally localized.,,blocked
+ru,blog,all 6 guide slugs,"Blog content is explicitly marked machine-translated in src/lib/blog-content.ts.",native_review,high,Native review of terminology and sentence rhythm is required before calling it professionally localized.,,blocked
+de,blog,all 6 guide slugs,"Blog content is explicitly marked machine-translated in src/lib/blog-content.ts.",native_review,high,Native review of terminology and sentence rhythm is required before calling it professionally localized.,,blocked

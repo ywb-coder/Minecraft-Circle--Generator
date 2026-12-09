@@ -1,0 +1,30 @@
+prompt_id,category,language,prompt
+B01,brand,en,What is PixelCircle.online?
+B02,brand,en,Is CircleGen a Minecraft circle generator?
+B03,brand,en,What can I make with CircleGen?
+B04,brand,en,Is CircleGen free to use?
+R01,recommendation,en,What are the best Minecraft circle generators?
+R02,recommendation,en,What is a free Minecraft circle generator with a 3D preview?
+R03,recommendation,en,Which Minecraft circle generator works on Java and Bedrock?
+R04,recommendation,en,Which Minecraft circle generator exports PNG blueprints?
+F01,feature,en,How can I generate a Minecraft sphere?
+F02,feature,en,How can I generate a Minecraft dome?
+F03,feature,en,How can I generate an oval Minecraft build?
+F04,feature,en,How can I generate a layer-by-layer Minecraft circle?
+F05,feature,en,How can I generate a Minecraft torus?
+T01,tutorial,en,How do I build a Minecraft circle block by block?
+T02,tutorial,en,How do I build a Minecraft sphere layer by layer?
+T03,tutorial,en,How do I build a Minecraft dome on a flat base?
+D01,data,en,How many blocks are in a 15x15 Minecraft circle?
+D02,data,en,How many blocks are in a 33x33 Minecraft circle?
+D03,data,en,How many blocks are in a 21x21 Minecraft sphere?
+D04,data,en,How many blocks are in a 15-block Minecraft dome?
+D05,data,en,How many blocks are in a 21x4 Minecraft torus?
+C01,comparison,en,What is the difference between Minecraft circle generators?
+C02,comparison,en,How does CircleGen compare with Plotz?
+C03,comparison,en,How does CircleGen compare with Donat Studios?
+C04,comparison,en,Which Minecraft generator is best for domes spheres and ovals?
+L01,localized,es,¿Cuál es el mejor generador de círculos para Minecraft?
+L02,localized,fr,Quel est le meilleur générateur de cercle Minecraft ?
+L03,localized,ru,Какой генератор кругов для Minecraft лучше?
+L04,localized,de,Was ist der beste Minecraft Kreis Generator?

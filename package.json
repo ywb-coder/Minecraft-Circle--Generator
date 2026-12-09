@@ -11,6 +11,9 @@
     "test:content": "node scripts/check-content-facts.mjs",
     "test:p1": "node scripts/p1-site-audit.mjs",
     "test:link-graph": "node scripts/internal-link-graph.mjs",
+    "audit:hubs": "node scripts/shape-hub-content-audit.mjs",
+    "monitor:seo": "node scripts/seo-monitor.mjs",
+    "monitor:geo": "node scripts/geo-visibility.mjs",
     "test:e2e": "node scripts/e2e/run.js",
     "serp": "node scripts/e2e/06-serp-check.js",
     "render-pngs": "node scripts/render-shape-pngs.mjs"

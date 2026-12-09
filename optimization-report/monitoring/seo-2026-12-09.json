@@ -1,0 +1,488 @@
+{
+  "generatedAt": "2026-12-09T15:44:36.801Z",
+  "dataStatus": "BASELINE_ONLY",
+  "dataScope": "Selected observed GSC landing/query rows from the user-provided 2026-11-09 to 2026-12-06 export.",
+  "files": [
+    "monitoring\\seo\\baseline\\2026-12-06-observed.csv"
+  ],
+  "blocked": [
+    "Search Console API credentials are not available.",
+    "Bing Webmaster Tools API/export is not available.",
+    "CrUX field data is not available."
+  ],
+  "totals": {
+    "clicks": 51,
+    "impressions": 3345,
+    "ctr": 0.015246636771300448,
+    "averagePosition": 11.970466367713005,
+    "sessions": 0,
+    "engagementRate": null,
+    "averageEngagementSeconds": null
+  },
+  "brandSplit": [
+    {
+      "segment": "Brand",
+      "key": "brand",
+      "clicks": 0,
+      "impressions": 0,
+      "weightedPosition": 0,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": null,
+      "averagePosition": null,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "segment": "Non-brand",
+      "clicks": 51,
+      "impressions": 3345
+    }
+  ],
+  "queries": [
+    {
+      "key": "circle generator",
+      "clicks": 0,
+      "impressions": 570,
+      "weightedPosition": 4953.299999999999,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 8.69,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "cercle minecraft",
+      "clicks": 0,
+      "impressions": 57,
+      "weightedPosition": 79.8,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 1.4,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "pixel circle",
+      "clicks": 1,
+      "impressions": 25,
+      "weightedPosition": 630,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.04,
+      "averagePosition": 25.2,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "круг майнкрафт",
+      "clicks": 0,
+      "impressions": 24,
+      "weightedPosition": 261.12,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 10.88,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "minecraft circle",
+      "clicks": 0,
+      "impressions": 21,
+      "weightedPosition": 892.0799999999999,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 42.48,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "pixel circle generator",
+      "clicks": 0,
+      "impressions": 21,
+      "weightedPosition": 992.0400000000001,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 47.24,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "minecraft circle generator",
+      "clicks": 0,
+      "impressions": 17,
+      "weightedPosition": 894.0300000000001,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 52.59,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "generador de circulos minecraft",
+      "clicks": 0,
+      "impressions": 15,
+      "weightedPosition": 327,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 21.8,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "how to make perfect circle minecraft",
+      "clicks": 0,
+      "impressions": 14,
+      "weightedPosition": 142.94,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 10.209999999999999,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "21x21 circle minecraft",
+      "clicks": 0,
+      "impressions": 13,
+      "weightedPosition": 80.99000000000001,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 6.23,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "33 diameter circle minecraft",
+      "clicks": 0,
+      "impressions": 11,
+      "weightedPosition": 70.95,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 6.45,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    }
+  ],
+  "pages": [
+    {
+      "key": "/",
+      "clicks": 7,
+      "impressions": 984,
+      "weightedPosition": 12083.519999999999,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.007113821138211382,
+      "averagePosition": 12.28,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "/es/",
+      "clicks": 11,
+      "impressions": 384,
+      "weightedPosition": 8820.48,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.028645833333333332,
+      "averagePosition": 22.97,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "/ru/",
+      "clicks": 13,
+      "impressions": 360,
+      "weightedPosition": 4021.2,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.03611111111111111,
+      "averagePosition": 11.17,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "/circle/33/",
+      "clicks": 4,
+      "impressions": 233,
+      "weightedPosition": 1670.61,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.017167381974248927,
+      "averagePosition": 7.17,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "/fr/circle/33/",
+      "clicks": 3,
+      "impressions": 164,
+      "weightedPosition": 400.15999999999997,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.018292682926829267,
+      "averagePosition": 2.44,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "/blog/minecraft-circle-guide/",
+      "clicks": 1,
+      "impressions": 127,
+      "weightedPosition": 1579.8799999999999,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.007874015748031496,
+      "averagePosition": 12.44,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "/circle/41/",
+      "clicks": 4,
+      "impressions": 116,
+      "weightedPosition": 816.64,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.034482758620689655,
+      "averagePosition": 7.04,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "/circle/15/",
+      "clicks": 3,
+      "impressions": 107,
+      "weightedPosition": 987.61,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.028037383177570093,
+      "averagePosition": 9.23,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "/it/circle/33/",
+      "clicks": 2,
+      "impressions": 44,
+      "weightedPosition": 110,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.045454545454545456,
+      "averagePosition": 2.5,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "/ru/circle/15/",
+      "clicks": 2,
+      "impressions": 38,
+      "weightedPosition": 226.85999999999999,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.05263157894736842,
+      "averagePosition": 5.97,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    }
+  ],
+  "weeks": [
+    {
+      "key": "2026-11-30",
+      "clicks": 51,
+      "impressions": 3345,
+      "weightedPosition": 40041.21,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.015246636771300448,
+      "averagePosition": 11.970466367713005,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    }
+  ],
+  "countries": [],
+  "languages": [
+    {
+      "key": "en",
+      "clicks": 1,
+      "impressions": 692,
+      "weightedPosition": 8656.33,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0.001445086705202312,
+      "averagePosition": 12.50914739884393,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "fr",
+      "clicks": 0,
+      "impressions": 57,
+      "weightedPosition": 79.8,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 1.4,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "ru",
+      "clicks": 0,
+      "impressions": 24,
+      "weightedPosition": 261.12,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 10.88,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    },
+    {
+      "key": "es",
+      "clicks": 0,
+      "impressions": 15,
+      "weightedPosition": 327,
+      "sessions": 0,
+      "engagedSessions": 0,
+      "engagementTime": 0,
+      "ctr": 0,
+      "averagePosition": 21.8,
+      "engagementRate": null,
+      "averageEngagementSeconds": null
+    }
+  ],
+  "ctrChanges": {
+    "queries": [],
+    "pages": [],
+    "status": "INSUFFICIENT_HISTORY"
+  },
+  "observations": [
+    {
+      "group": "title-targets",
+      "phase": "P1",
+      "key": "/",
+      "clicks": 7,
+      "impressions": 984
+    },
+    {
+      "group": "shape-facts",
+      "phase": "P0",
+      "key": "/circle/33/",
+      "clicks": 4,
+      "impressions": 233
+    },
+    {
+      "group": "title-targets",
+      "phase": "P1",
+      "key": "/circle/33/",
+      "clicks": 4,
+      "impressions": 233
+    },
+    {
+      "group": "size-breadcrumbs",
+      "phase": "P1",
+      "key": "/circle/33/",
+      "clicks": 4,
+      "impressions": 233
+    },
+    {
+      "group": "shape-facts",
+      "phase": "P0",
+      "key": "/circle/41/",
+      "clicks": 4,
+      "impressions": 116
+    },
+    {
+      "group": "size-breadcrumbs",
+      "phase": "P1",
+      "key": "/circle/41/",
+      "clicks": 4,
+      "impressions": 116
+    },
+    {
+      "group": "shape-facts",
+      "phase": "P0",
+      "key": "/circle/15/",
+      "clicks": 3,
+      "impressions": 107
+    },
+    {
+      "group": "size-breadcrumbs",
+      "phase": "P1",
+      "key": "/circle/15/",
+      "clicks": 3,
+      "impressions": 107
+    },
+    {
+      "group": "title-targets",
+      "phase": "P1",
+      "key": "/fr/circle/33/",
+      "clicks": 3,
+      "impressions": 164
+    },
+    {
+      "group": "size-breadcrumbs",
+      "phase": "P1",
+      "key": "/fr/circle/33/",
+      "clicks": 3,
+      "impressions": 164
+    },
+    {
+      "group": "size-breadcrumbs",
+      "phase": "P1",
+      "key": "/it/circle/33/",
+      "clicks": 2,
+      "impressions": 44
+    },
+    {
+      "group": "shape-facts",
+      "phase": "P0",
+      "key": "/ru/circle/15/",
+      "clicks": 2,
+      "impressions": 38
+    },
+    {
+      "group": "size-breadcrumbs",
+      "phase": "P1",
+      "key": "/ru/circle/15/",
+      "clicks": 2,
+      "impressions": 38
+    }
+  ]
+}

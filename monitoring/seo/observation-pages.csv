@@ -1,0 +1,6 @@
+phase,date,group,route_pattern,change
+P0,2026-12-09,shape-facts,^/(?:de|fr|pt|ru/)?(?:circle|sphere|dome|oval|torus|ellipsoid)/[^/]+(?:/[^/]+)?/$,fact and metadata consistency
+P0,2026-12-09,localized-blog,^/(de|fr|pt|ru)/blog/(minecraft-circle-sizes|minecraft-sphere-guide|minecraft-dome-guide)/$,localized block count correction
+P1,2026-12-09,shape-hubs,^/(?:(?:de|es|fr|pt|tr|it|ru|pl|id|zh)/)?(circle|sphere|dome|oval|torus|ellipsoid)/$,hub incoming links and content
+P1,2026-12-09,title-targets,^/(|fr/|circle/21/|circle/33/|fr/circle/33/)$,title and description review
+P1,2026-12-09,size-breadcrumbs,^/(?:(?:de|es|fr|pt|tr|it|ru|pl|id|zh)/)?(circle|sphere|dome|oval|torus|ellipsoid)/.+/$,hub breadcrumbs

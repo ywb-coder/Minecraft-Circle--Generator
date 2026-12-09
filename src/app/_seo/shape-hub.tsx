@@ -3,6 +3,7 @@ import type { ReactNode } from "react";
 import Link from "@/components/StaticLink";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale, type Locale } from "@/lib/i18n/locales";
+import { interpolate } from "@/lib/i18n/format";
 import { SITE_URL } from "@/lib/config";
 import { getShapeFacts, type ShapeFactInput } from "@/lib/shape-facts";
 import {
@@ -58,6 +59,15 @@ const SHAPE_KEYS: Record<HubShape, keyof Dictionary["tool"]> = {
   oval: "oval",
   torus: "torus",
   ellipsoid: "ellipsoid",
+};
+
+const SAMPLE_INPUTS: Record<HubShape, ShapeFactInput> = {
+  circle: { type: "circle", d: 21 },
+  sphere: { type: "sphere", d: 21 },
+  dome: { type: "dome", d: 21 },
+  oval: { type: "oval", w: 21, h: 9 },
+  torus: { type: "torus", d: 21, t: 4 },
+  ellipsoid: { type: "ellipsoid", w: 15, h: 11, dp: 7 },
 };
 
 type Entry = {
@@ -174,6 +184,14 @@ export default async function ShapeHub({
   const shape = dict.tool[SHAPE_KEYS[type]];
   const title = `Minecraft ${shape} — ${dict.hub.allSizes}`;
   const rows = entries(type, locale);
+  const sample = getShapeFacts(SAMPLE_INPUTS[type]);
+  const sampleVars = {
+    shape,
+    d: sample.dimensions.text,
+    dimensions: sample.dimensions.text,
+    blocks: sample.blockCount,
+    use: dict.sizeGuide.entries[1]?.use ?? "",
+  };
   const toolHref = locale === defaultLocale ? "/" : `/${locale}/`;
   const hubPath = localizePath(`/${type}`, locale);
   const homeHref = locale === defaultLocale ? "/" : `/${locale}/`;
@@ -252,6 +270,43 @@ export default async function ShapeHub({
               ))}
             </tbody>
           </table>
+        </section>
+
+        <section className="mc-panel pixel-corners mt-8 p-5">
+          <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
+            {dict.perSize.keyFacts}
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-ink">
+            {interpolate(dict.perSize.definition, sampleVars)}
+          </p>
+          <p className="mt-2 text-sm leading-7 text-muted">
+            {interpolate(dict.perSize.materials.note[type], sampleVars)}
+          </p>
+        </section>
+
+        <section className="mt-8">
+          <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
+            {dict.perSize.howToTitle}
+          </h2>
+          <ol className="mt-3 list-decimal space-y-2 pl-5">
+            {dict.perSize.stepsByShape[type].map((step) => (
+              <li
+                key={step}
+                className="font-pixel text-[10px] leading-relaxed text-ink"
+              >
+                {step}
+              </li>
+            ))}
+          </ol>
+        </section>
+
+        <section className="mt-8">
+          <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
+            {dict.perSize.usageTitle}
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-muted">
+            {interpolate(dict.perSize.usageIntro, sampleVars)}
+          </p>
         </section>
 
         {relatedGuides.length > 0 && (

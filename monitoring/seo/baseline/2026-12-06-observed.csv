@@ -1,0 +1,22 @@
+report,date,query,page,country,language,device,clicks,impressions,ctr,position,basis,source
+page,2026-12-06,,/ru/,,,,13,360,,11.17,provided_gsc_landing_page,optimization-report/analytics/measurement-plan.md
+page,2026-12-06,,/es/,,,,11,384,,22.97,provided_gsc_landing_page,optimization-report/analytics/measurement-plan.md
+page,2026-12-06,,/,,,,7,984,,12.28,provided_gsc_landing_page,optimization-report/analytics/measurement-plan.md
+page,2026-12-06,,/circle/33/,,,,4,233,,7.17,provided_gsc_landing_page,optimization-report/analytics/measurement-plan.md
+page,2026-12-06,,/circle/41/,,,,4,116,,7.04,provided_gsc_landing_page,optimization-report/analytics/measurement-plan.md
+page,2026-12-06,,/circle/15/,,,,3,107,,9.23,provided_gsc_landing_page,optimization-report/analytics/measurement-plan.md
+page,2026-12-06,,/fr/circle/33/,,,,3,164,,2.44,provided_gsc_landing_page,optimization-report/analytics/measurement-plan.md
+page,2026-12-06,,/it/circle/33/,,,,2,44,,2.50,provided_gsc_landing_page,optimization-report/analytics/measurement-plan.md
+page,2026-12-06,,/ru/circle/15/,,,,2,38,,5.97,provided_gsc_landing_page,optimization-report/analytics/measurement-plan.md
+page,2026-12-06,,/blog/minecraft-circle-guide/,,,,1,127,,12.44,provided_gsc_landing_page,optimization-report/analytics/measurement-plan.md
+query,2026-12-06,circle generator,,,en,,0,570,,8.69,provided_gsc_query,optimization-report/analytics/measurement-plan.md
+query,2026-12-06,cercle minecraft,,,fr,,0,57,,1.40,provided_gsc_query,optimization-report/analytics/measurement-plan.md
+query,2026-12-06,pixel circle,,,en,,1,25,,25.20,provided_gsc_query,optimization-report/analytics/measurement-plan.md
+query,2026-12-06,круг майнкрафт,,,ru,,0,24,,10.88,provided_gsc_query,optimization-report/analytics/measurement-plan.md
+query,2026-12-06,minecraft circle,,,en,,0,21,,42.48,provided_gsc_query,optimization-report/analytics/measurement-plan.md
+query,2026-12-06,pixel circle generator,,,en,,0,21,,47.24,provided_gsc_query,optimization-report/analytics/measurement-plan.md
+query,2026-12-06,minecraft circle generator,,,en,,0,17,,52.59,provided_gsc_query,optimization-report/analytics/measurement-plan.md
+query,2026-12-06,generador de circulos minecraft,,,es,,0,15,,21.80,provided_gsc_query,optimization-report/analytics/measurement-plan.md
+query,2026-12-06,how to make perfect circle minecraft,,,en,,0,14,,10.21,provided_gsc_query,optimization-report/analytics/measurement-plan.md
+query,2026-12-06,21x21 circle minecraft,,,en,,0,13,,6.23,provided_gsc_query,optimization-report/analytics/measurement-plan.md
+query,2026-12-06,33 diameter circle minecraft,,,en,,0,11,,6.45,provided_gsc_query,optimization-report/analytics/measurement-plan.md

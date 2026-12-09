@@ -1,0 +1,669 @@
+{
+  "generatedAt": "2026-12-09T15:44:38.542Z",
+  "pages": 66,
+  "averageVisibleChars": 1264,
+  "minimumVisibleChars": 568,
+  "maximumVisibleChars": 1633,
+  "rows": [
+    {
+      "route": "/circle/",
+      "locale": "en",
+      "shape": "circle",
+      "visibleChars": 1312,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 20
+    },
+    {
+      "route": "/sphere/",
+      "locale": "en",
+      "shape": "sphere",
+      "visibleChars": 1250,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 12
+    },
+    {
+      "route": "/dome/",
+      "locale": "en",
+      "shape": "dome",
+      "visibleChars": 1187,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 10
+    },
+    {
+      "route": "/oval/",
+      "locale": "en",
+      "shape": "oval",
+      "visibleChars": 1140,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 11
+    },
+    {
+      "route": "/torus/",
+      "locale": "en",
+      "shape": "torus",
+      "visibleChars": 1104,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 9
+    },
+    {
+      "route": "/ellipsoid/",
+      "locale": "en",
+      "shape": "ellipsoid",
+      "visibleChars": 1170,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 9
+    },
+    {
+      "route": "/de/circle/",
+      "locale": "de",
+      "shape": "circle",
+      "visibleChars": 1595,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 7,
+      "internalLinks": 23
+    },
+    {
+      "route": "/de/sphere/",
+      "locale": "de",
+      "shape": "sphere",
+      "visibleChars": 1471,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 14
+    },
+    {
+      "route": "/de/dome/",
+      "locale": "de",
+      "shape": "dome",
+      "visibleChars": 1441,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 12
+    },
+    {
+      "route": "/de/oval/",
+      "locale": "de",
+      "shape": "oval",
+      "visibleChars": 1357,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 13
+    },
+    {
+      "route": "/de/torus/",
+      "locale": "de",
+      "shape": "torus",
+      "visibleChars": 1278,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 11
+    },
+    {
+      "route": "/de/ellipsoid/",
+      "locale": "de",
+      "shape": "ellipsoid",
+      "visibleChars": 1377,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 11
+    },
+    {
+      "route": "/es/circle/",
+      "locale": "es",
+      "shape": "circle",
+      "visibleChars": 1599,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 7,
+      "internalLinks": 23
+    },
+    {
+      "route": "/es/sphere/",
+      "locale": "es",
+      "shape": "sphere",
+      "visibleChars": 1453,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 14
+    },
+    {
+      "route": "/es/dome/",
+      "locale": "es",
+      "shape": "dome",
+      "visibleChars": 1448,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 12
+    },
+    {
+      "route": "/es/oval/",
+      "locale": "es",
+      "shape": "oval",
+      "visibleChars": 1345,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 13
+    },
+    {
+      "route": "/es/torus/",
+      "locale": "es",
+      "shape": "torus",
+      "visibleChars": 1304,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 11
+    },
+    {
+      "route": "/es/ellipsoid/",
+      "locale": "es",
+      "shape": "ellipsoid",
+      "visibleChars": 1378,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 11
+    },
+    {
+      "route": "/fr/circle/",
+      "locale": "fr",
+      "shape": "circle",
+      "visibleChars": 1633,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 7,
+      "internalLinks": 23
+    },
+    {
+      "route": "/fr/sphere/",
+      "locale": "fr",
+      "shape": "sphere",
+      "visibleChars": 1522,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 14
+    },
+    {
+      "route": "/fr/dome/",
+      "locale": "fr",
+      "shape": "dome",
+      "visibleChars": 1451,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 12
+    },
+    {
+      "route": "/fr/oval/",
+      "locale": "fr",
+      "shape": "oval",
+      "visibleChars": 1404,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 13
+    },
+    {
+      "route": "/fr/torus/",
+      "locale": "fr",
+      "shape": "torus",
+      "visibleChars": 1310,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 11
+    },
+    {
+      "route": "/fr/ellipsoid/",
+      "locale": "fr",
+      "shape": "ellipsoid",
+      "visibleChars": 1448,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 11
+    },
+    {
+      "route": "/pt/circle/",
+      "locale": "pt",
+      "shape": "circle",
+      "visibleChars": 1576,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 7,
+      "internalLinks": 23
+    },
+    {
+      "route": "/pt/sphere/",
+      "locale": "pt",
+      "shape": "sphere",
+      "visibleChars": 1443,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 14
+    },
+    {
+      "route": "/pt/dome/",
+      "locale": "pt",
+      "shape": "dome",
+      "visibleChars": 1356,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 12
+    },
+    {
+      "route": "/pt/oval/",
+      "locale": "pt",
+      "shape": "oval",
+      "visibleChars": 1323,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 13
+    },
+    {
+      "route": "/pt/torus/",
+      "locale": "pt",
+      "shape": "torus",
+      "visibleChars": 1249,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 11
+    },
+    {
+      "route": "/pt/ellipsoid/",
+      "locale": "pt",
+      "shape": "ellipsoid",
+      "visibleChars": 1346,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 11
+    },
+    {
+      "route": "/tr/circle/",
+      "locale": "tr",
+      "shape": "circle",
+      "visibleChars": 1339,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 20
+    },
+    {
+      "route": "/tr/sphere/",
+      "locale": "tr",
+      "shape": "sphere",
+      "visibleChars": 1230,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 12
+    },
+    {
+      "route": "/tr/dome/",
+      "locale": "tr",
+      "shape": "dome",
+      "visibleChars": 1198,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 10
+    },
+    {
+      "route": "/tr/oval/",
+      "locale": "tr",
+      "shape": "oval",
+      "visibleChars": 1155,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 11
+    },
+    {
+      "route": "/tr/torus/",
+      "locale": "tr",
+      "shape": "torus",
+      "visibleChars": 1075,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 9
+    },
+    {
+      "route": "/tr/ellipsoid/",
+      "locale": "tr",
+      "shape": "ellipsoid",
+      "visibleChars": 1189,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 9
+    },
+    {
+      "route": "/it/circle/",
+      "locale": "it",
+      "shape": "circle",
+      "visibleChars": 1445,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 20
+    },
+    {
+      "route": "/it/sphere/",
+      "locale": "it",
+      "shape": "sphere",
+      "visibleChars": 1388,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 12
+    },
+    {
+      "route": "/it/dome/",
+      "locale": "it",
+      "shape": "dome",
+      "visibleChars": 1338,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 10
+    },
+    {
+      "route": "/it/oval/",
+      "locale": "it",
+      "shape": "oval",
+      "visibleChars": 1273,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 11
+    },
+    {
+      "route": "/it/torus/",
+      "locale": "it",
+      "shape": "torus",
+      "visibleChars": 1193,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 9
+    },
+    {
+      "route": "/it/ellipsoid/",
+      "locale": "it",
+      "shape": "ellipsoid",
+      "visibleChars": 1291,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 9
+    },
+    {
+      "route": "/ru/circle/",
+      "locale": "ru",
+      "shape": "circle",
+      "visibleChars": 1524,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 7,
+      "internalLinks": 23
+    },
+    {
+      "route": "/ru/sphere/",
+      "locale": "ru",
+      "shape": "sphere",
+      "visibleChars": 1355,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 14
+    },
+    {
+      "route": "/ru/dome/",
+      "locale": "ru",
+      "shape": "dome",
+      "visibleChars": 1337,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 12
+    },
+    {
+      "route": "/ru/oval/",
+      "locale": "ru",
+      "shape": "oval",
+      "visibleChars": 1277,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 13
+    },
+    {
+      "route": "/ru/torus/",
+      "locale": "ru",
+      "shape": "torus",
+      "visibleChars": 1213,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 11
+    },
+    {
+      "route": "/ru/ellipsoid/",
+      "locale": "ru",
+      "shape": "ellipsoid",
+      "visibleChars": 1243,
+      "h2Count": 4,
+      "tableCount": 1,
+      "listItemCount": 6,
+      "internalLinks": 11
+    },
+    {
+      "route": "/pl/circle/",
+      "locale": "pl",
+      "shape": "circle",
+      "visibleChars": 1446,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 20
+    },
+    {
+      "route": "/pl/sphere/",
+      "locale": "pl",
+      "shape": "sphere",
+      "visibleChars": 1334,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 12
+    },
+    {
+      "route": "/pl/dome/",
+      "locale": "pl",
+      "shape": "dome",
+      "visibleChars": 1329,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 10
+    },
+    {
+      "route": "/pl/oval/",
+      "locale": "pl",
+      "shape": "oval",
+      "visibleChars": 1225,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 11
+    },
+    {
+      "route": "/pl/torus/",
+      "locale": "pl",
+      "shape": "torus",
+      "visibleChars": 1146,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 9
+    },
+    {
+      "route": "/pl/ellipsoid/",
+      "locale": "pl",
+      "shape": "ellipsoid",
+      "visibleChars": 1279,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 9
+    },
+    {
+      "route": "/id/circle/",
+      "locale": "id",
+      "shape": "circle",
+      "visibleChars": 1402,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 20
+    },
+    {
+      "route": "/id/sphere/",
+      "locale": "id",
+      "shape": "sphere",
+      "visibleChars": 1306,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 12
+    },
+    {
+      "route": "/id/dome/",
+      "locale": "id",
+      "shape": "dome",
+      "visibleChars": 1291,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 10
+    },
+    {
+      "route": "/id/oval/",
+      "locale": "id",
+      "shape": "oval",
+      "visibleChars": 1232,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 11
+    },
+    {
+      "route": "/id/torus/",
+      "locale": "id",
+      "shape": "torus",
+      "visibleChars": 1130,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 9
+    },
+    {
+      "route": "/id/ellipsoid/",
+      "locale": "id",
+      "shape": "ellipsoid",
+      "visibleChars": 1225,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 9
+    },
+    {
+      "route": "/zh/circle/",
+      "locale": "zh",
+      "shape": "circle",
+      "visibleChars": 726,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 20
+    },
+    {
+      "route": "/zh/sphere/",
+      "locale": "zh",
+      "shape": "sphere",
+      "visibleChars": 642,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 12
+    },
+    {
+      "route": "/zh/dome/",
+      "locale": "zh",
+      "shape": "dome",
+      "visibleChars": 601,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 10
+    },
+    {
+      "route": "/zh/oval/",
+      "locale": "zh",
+      "shape": "oval",
+      "visibleChars": 594,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 11
+    },
+    {
+      "route": "/zh/torus/",
+      "locale": "zh",
+      "shape": "torus",
+      "visibleChars": 568,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 9
+    },
+    {
+      "route": "/zh/ellipsoid/",
+      "locale": "zh",
+      "shape": "ellipsoid",
+      "visibleChars": 582,
+      "h2Count": 3,
+      "tableCount": 1,
+      "listItemCount": 5,
+      "internalLinks": 9
+    }
+  ]
+}

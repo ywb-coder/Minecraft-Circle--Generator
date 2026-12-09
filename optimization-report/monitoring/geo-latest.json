@@ -1,0 +1,16 @@
+{
+  "generatedAt": "2026-12-09T15:44:37.596Z",
+  "status": "BLOCKED",
+  "blocked": [
+    "No ChatGPT, Gemini, Perplexity or Copilot result files are present.",
+    "No authenticated platform API or connector is available in this workspace."
+  ],
+  "promptCount": 29,
+  "resultFiles": [],
+  "samples": 0,
+  "factualErrors": 0,
+  "byPlatform": [],
+  "byCategory": [],
+  "competitors": [],
+  "citedUrls": []
+}

@@ -86,6 +86,46 @@
 - Title/description 改动后的 CTR 需要新的 GSC 窗口验证。
 - 个人作者、逐页更新时间和 sitemap `lastModified` 需要可靠数据源后再启用。
 
+## 0.2 第四阶段持续增长状态（2026-12-09）
+
+已建立：
+
+- GSC/GA4 标准 CSV 导入和周报脚本。
+- 修改前 2026-12-06 观察组基线。
+- 每周一 09:00 Codex 监测 automation。
+- ChatGPT、Gemini、Perplexity、Copilot 的 29 条固定 GEO Prompt。
+- GEO 人工结果 CSV 和汇总脚本。
+- 66 个 hub 的内容增强，平均可见字符从 682 提升到 1,264。
+- de/fr/pt/ru 多语言问题清单和母语审核队列。
+- 六个增长方向的公开 SERP 探针和功能机会分级。
+
+当前 BLOCKED：
+
+- Search Console、GA4、Bing Webmaster API。
+- CrUX 字段数据。
+- 四平台 AI 自动采样。
+- 付费关键词/外链数据。
+
+当前没有虚构搜索量、流量、排名或 AI 引用率。
+
+最终验证：
+
+- Unit tests：102 / 102。
+- Playwright E2E：292 / 292。
+- Production build：PASS。
+- 66 hub 内容审计：平均 682 → 1,264 visible characters。
+- SEO monitor：BASELINE_ONLY，21 条选定基线行。
+- GEO monitor：BLOCKED，29 prompts，0 samples。
+
+详细报告：
+
+- `optimization-report/21-seo-monitoring-system.md`
+- `optimization-report/22-geo-visibility-baseline.md`
+- `optimization-report/23-shape-hub-content-audit.md`
+- `optimization-report/24-multilingual-quality-audit.md`
+- `optimization-report/25-growth-opportunity-research.md`
+- `optimization-report/26-phase4-roadmap.md`
+
 ## 1. 执行结果
 
 已完成：

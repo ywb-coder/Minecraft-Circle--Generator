@@ -55,6 +55,32 @@ module.exports = async function main() {
       if (i % 3 === 2) await shot(page, `05-seo-${i + 1}`);
     }
 
+    const HUBS = ["/circle/", "/fr/sphere/", "/es/dome/", "/zh/ellipsoid/"];
+    for (const path of HUBS) {
+      const before = errAt();
+      const resp = await page.goto(BASE + path, { waitUntil: "networkidle" });
+      check(
+        `05 hub status ${path}`,
+        !!resp && resp.status() === 200,
+        resp ? String(resp.status()) : "no resp"
+      );
+      check(`05 hub h1 ${path}`, (await page.locator("h1").count()) === 1);
+      check(`05 hub size table ${path}`, (await page.locator("table").count()) >= 1);
+      check(
+        `05 hub build steps ${path}`,
+        (await page.locator("ol li").count()) >= 4
+      );
+      check(`05 hub no errors ${path}`, errAt() === before);
+    }
+    const zhHub = await page.goto(BASE + "/zh/circle/", {
+      waitUntil: "networkidle",
+    });
+    const zhHubContent = await page.content();
+    check(
+      "05 zh hub has no English blog fallback",
+      !!zhHub && !zhHubContent.includes('href="/blog/')
+    );
+
     await page.goto(BASE + "/this-page-does-not-exist/", { waitUntil: "networkidle" });
     check("05 404 status", page.url().length > 0, "goto ok");
     await page.goto(BASE + "/404.html", { waitUntil: "networkidle" });
