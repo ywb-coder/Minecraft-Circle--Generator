@@ -126,6 +126,32 @@
 - `optimization-report/25-growth-opportunity-research.md`
 - `optimization-report/26-phase4-roadmap.md`
 
+## 0.3 最终发布审查状态（2026-12-09）
+
+发布候选：
+
+- `b7bd8d4a34ef210c2f395a6bac3a1c286bc3fbed`
+
+本地发布门禁：
+
+- Unit tests：102 / 102。
+- Playwright E2E：292 / 292。
+- Build：PASS。
+- 444 HTML、442 sitemap URLs。
+- 66 / 66 hubs 非孤岛。
+- Content fact、OG、JSON-LD、canonical、hreflang、llms 全部通过。
+
+生产状态：
+
+- `https://pixelcircle.online/` 可由 Vercel 提供，HTTP 200。
+- P0/P1/P4 尚未上线。
+- 生产仍显示 P0 之前的 Oval/Torus title 和旧 llms 文件。
+- Vercel CLI 未登录，GitHub/Vercel 网络连接失败，无法安全执行 push 或正式部署。
+
+详细发布审查：
+
+- `optimization-report/27-production-release-report.md`
+
 ## 1. 执行结果
 
 已完成：
