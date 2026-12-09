@@ -126,11 +126,14 @@
 - `optimization-report/25-growth-opportunity-research.md`
 - `optimization-report/26-phase4-roadmap.md`
 
-## 0.3 最终发布审查状态（2026-12-09）
+## 0.3 最终生产发布状态（2026-12-10）
 
-发布候选：
+实际部署：
 
-- `b7bd8d4a34ef210c2f395a6bac3a1c286bc3fbed`
+- Branch：`main`
+- Commit：`ce15e846bd7ae4cd0e4c0ba5a0b86bac7e485ab7`
+- Vercel Deployment：SUCCESS
+- Production：https://pixelcircle.online/
 
 本地发布门禁：
 
@@ -143,10 +146,12 @@
 
 生产状态：
 
-- `https://pixelcircle.online/` 可由 Vercel 提供，HTTP 200。
-- P0/P1/P4 尚未上线。
-- 生产仍显示 P0 之前的 Oval/Torus title 和旧 llms 文件。
-- Vercel CLI 未登录，GitHub/Vercel 网络连接失败，无法安全执行 push 或正式部署。
+- P0、P1、P4 均已上线。
+- Oval 15x7、Torus 21x4、Ellipsoid 15x11x7 生产 title 正确。
+- llms 旧 404 和 every-size 声明已清除。
+- 444 HTML、442 sitemap URLs、5,046 hreflang 保持一致。
+- 11 语言首页、66 hub 代表页、尺寸页和博客生产返回正常。
+- 390px 移动端无横向溢出，生成器功能正常。
 
 详细发布审查：
 

@@ -1,298 +1,213 @@
 # 27 Production Release Report
 
-日期：2026-12-09  
-审查对象：P0、P1、P4  
-当前分支：`seo-p1-structure-growth`  
-发布候选：`b7bd8d4a34ef210c2f395a6bac3a1c286bc3fbed`
+日期：2026-12-10  
+生产分支：`main`  
+实际部署 commit：`ce15e846bd7ae4cd0e4c0ba5a0b86bac7e485ab7`  
+发布状态：SUCCESS
 
-## 1. Git 状态
+## 1. Git 发布结果
 
-已确认三个提交均存在，且线性继承：
+三个优化阶段已线性包含在生产 commit：
 
 ```text
+ce15e84 chore: refresh monitoring snapshots
+5703828 docs: add production release review
 b7bd8d4 feat(seo): establish phase4 growth monitoring
 0f19a03 feat(seo): improve P1 structure and search metadata
 97c5799 fix(seo): establish P0 fact and data consistency
 611ca41 feat(seo): cut crawl surface to the indexed set and add shape hubs
 ```
 
-关系：
+已确认：
 
 - P0 `97c5799` 是 P1 的祖先。
 - P1 `0f19a03` 是 P4 的祖先。
-- 当前分支比 `origin/main@611ca41` 多 3 个提交。
-- 当前工作区在测试和审查阶段保持干净。
+- P4 `b7bd8d4` 包含发布候选代码。
+- `5703828` 和 `ce15e84` 只增加发布审查文档和监测快照。
+- `main` 从 `611ca41` fast-forward 到 `ce15e84`。
+- 远端 `origin/main` 已更新到 `ce15e84`。
+- 发布时把 P1/P4 分支也推送到了 `origin/seo-p1-structure-growth`。
+- 没有 force push，没有 rewrite history，没有修改分支保护。
 
-远端分支：
+## 2. Vercel 部署状态
 
-- `origin/main`：`611ca41`
-- `origin/1.0`：`af9a675`，提交日期为 2026-08-13，明显不是当前主生产候选。
+- Production Branch：`main`
+- 自动部署触发：成功
+- GitHub Vercel status：`success`
+- 状态描述：`Deployment has completed`
+- Production domain：https://pixelcircle.online/
+- Deployment URL：
+  https://minecraft-circle-generator-ijxnpcjrf-galaxys-projects-3a71cd66.vercel.app
+- Vercel dashboard：
+  https://vercel.com/galaxys-projects-3a71cd66/minecraft-circle-generator/5veLtX3GwH9cByy3gWqyFxkoHA2J
+- GitHub deployment ID：`8415043107`
 
-没有 force push，没有改写历史，没有修改分支保护。
+生产域名返回 HTTP 200，并正确带有 Vercel 响应头及生产 CSP/redirect 配置。
 
-## 2. Vercel 状态
+## 3. P0、P1、P4 上线确认
 
-生产域名：
+| Phase | 状态 | 生产证据 |
+|---|---|---|
+| P0 facts | 已上线 | Oval/Torus/Ellipsoid 维度正确，llms 旧事实已消失 |
+| P1 structure | 已上线 | Hub 标题唯一化，首页 title 已更新，allowlist 永久链接生效 |
+| P4 monitoring/content | 已上线 | Hub 含 Key facts、建造步骤和 P4 内容 |
 
-- https://pixelcircle.online/
-- HTTP 200
-- `Server: Vercel`
+关键生产标记：
 
-查询结果：
-
-- 本机没有 `.vercel/project.json`。
-- `npx vercel whoami` 返回 `Logged out`。
-- `vercel project ls` 和 `vercel ls` 因无凭据进入登录流程，随后因当前网络代理报 `fetch failed`。
-- GitHub 直连也曾出现 `Failed to connect to github.com port 443 via 127.0.0.1`。
-
-因此：
-
-- 无法通过 Vercel 控制台/API确认 Production Branch 和部署 commit。
-- 无法执行正式部署。
-- 无法取得本次部署 ID、部署 URL 或构建日志。
-
-可核对证据表明线上内容仍对应 P0 之前版本：
-
-- `/oval/15/7/` 线上 title 仍是 `Minecraft 15x15 Oval Blueprint — 42 Blocks PNG`。
-- `/torus/21/4/` 线上 title 仍是 `Minecraft 21x21 Torus Blueprint — 848 Blocks PNG`。
-- 线上 `/llms.txt` 仍包含 `/torus/41/8/`、`/ellipsoid/25/17/11/` 和 `every size from 5 to 256`。
-- 线上 `/circle/` 仍是 `Circle — all sizes`，没有 P1 的唯一化标题。
-- 线上 hub 没有 P4 的建造步骤和示例事实。
-
-这些是确定性内容标记，比缓存时间戳更可靠。
-
-## 3. P0、P1、P4 上线状态
-
-| Phase | 本地状态 | 生产状态 | 证据 |
-|---|---|---|---|
-| P0 facts | 已提交 | 未上线 | Oval/Torus 线上 title 仍错误，llms 旧事实仍存在 |
-| P1 structure | 已提交 | 未上线 | Hub 标题仍是旧版，首页没有 P1 的唯一 title 覆盖 |
-| P4 monitoring/content | 已提交 | 未上线 | 线上 hub 内容仍是旧版，没有 P4 建造步骤 |
-
-结论：
-
-- P0、P1、P4 均未上线。
-- 当前生产更接近 `origin/main@611ca41`，但不能把它当作 Vercel 官方 commit 证据。
+- `/oval/15/7/` title：`Minecraft 15x7 Oval Blueprint — 42 Blocks PNG | CircleGen`
+- `/torus/21/4/` title：`Minecraft 21x4 Torus Blueprint — 848 Blocks PNG | CircleGen`
+- `/ellipsoid/15/11/7/` title：`Minecraft 15x11x7 Ellipsoid Blueprint — 184 Blocks PNG | CircleGen`
+- `/circle/` title：`Minecraft Circle — all sizes | CircleGen`
+- `/llms.txt` 不再包含 `/torus/41/8/`。
+- `/llms.txt` 不再包含 `/ellipsoid/25/17/11/`。
+- `/llms.txt` 不再包含 `every size from 5 to 256`。
+- `/llms.txt` 包含真实示例 `/torus/21/4/` 和 `/ellipsoid/15/11/7/`。
 
 ## 4. 本地发布测试
 
-### Unit tests
+发布候选 commit：`ce15e84`
+
+| Test | Result |
+|---|---|
+| Unit tests | 102 / 102 PASS |
+| TypeScript | PASS |
+| ESLint | 0 errors, 37 existing warnings |
+| Production build | PASS |
+| HTML pages | 444 |
+| Sitemap URLs | 442 |
+| Playwright E2E | 292 / 292 PASS |
+| Content fact check | PASS |
+| Internal links | 0 broken |
+| Shape hubs | 66 / 66 non-orphan |
+| JSON-LD | 1,880 blocks, valid |
+| Open Graph | 442 / 442 for all six checked fields |
+
+## 5. 生产环境验证
+
+### 首页和语言版本
+
+以下页面全部返回 HTTP 200：
+
+- `/`
+- `/de/`
+- `/es/`
+- `/fr/`
+- `/pt/`
+- `/tr/`
+- `/it/`
+- `/ru/`
+- `/pl/`
+- `/id/`
+- `/zh/`
+
+### Shape hubs
+
+以下 hub 全部返回 HTTP 200：
+
+- `/circle/`
+- `/sphere/`
+- `/dome/`
+- `/oval/`
+- `/torus/`
+- `/ellipsoid/`
+
+`/circle/` 已确认包含：
+
+- Key facts。
+- 尺寸表。
+- 建造步骤。
+- 35 个内部链接。
+
+### 代表尺寸页
+
+以下页面全部返回 HTTP 200：
+
+- `/circle/15/`
+- `/sphere/15/`
+- `/dome/15/`
+- `/oval/15/7/`
+- `/torus/21/4/`
+- `/ellipsoid/15/11/7/`
+
+生产 `/circle/15/`：
+
+- canonical 自指。
+- 12 个 hreflang。
+- 10 个 JSON-LD block。
+- FAQPage 存在。
+
+### 博客
+
+- `/blog/`
+- `/blog/minecraft-circle-guide/`
+- `/es/blog/`
+
+均为 HTTP 200。
+
+### Sitemap / robots / llms
+
+- `/sitemap.xml`：200，442 `<loc>`，5,046 hreflang links。
+- `/robots.txt`：200，包含 sitemap 和 AI crawler allow 规则。
+- `/llms.txt`：200，旧错误已清除。
+- `/llms-full.txt`：200。
+
+### 分享和永久链接
+
+- `/sphere/25/`：HTTP 404。
+- `/?t=torus&d=33&tb=6`：HTTP 200。
+- 生产 query-state 可恢复 torus tube、坐标、zoom 和 layer。
+- 桌面版 Torus 21/4 显示 Permanent link。
+- 桌面版 Sphere 25 不显示 Permanent link。
+
+### 移动端和生成器
+
+390px 生产验证：
+
+- 首页 `scrollWidth === innerWidth === 390`。
+- 中文首页无横向溢出。
+- 生成器控件渲染。
+- 首页有 137 个按钮和 15 个输入控件。
+- 代表尺寸页正常渲染。
+
+## 6. 未解决问题
+
+- de/fr/pt/ru 仍需母语审校。
+- GSC/GA4/Bing/CrUX API 仍需授权。
+- ChatGPT/Gemini/Perplexity/Copilot GEO 基线仍为 0 samples。
+- P4 内容改动的 SEO 效果需要 2–4 周完整数据观察。
+- ESLint 仍有 37 个非阻断 warning，主要是已有 `<img>` 建议。
+
+## 7. 回滚方案
+
+上一个生产 commit：
 
 ```text
-Test Files  8 passed (8)
-Tests       102 passed (102)
+611ca417bed099f49636b397487f3c526629e2ef
 ```
 
-### TypeScript
-
-`npx tsc --noEmit`：PASS。
-
-### ESLint
-
-`npx eslint src scripts`：
-
-- 0 errors。
-- 37 warnings，主要是已有 `<img>` 优化提示和 3 个未使用变量提示。
-
-### Production build
-
-`npm run build`：
-
-- PASS。
-- 450 route-level static entries。
-- 444 HTML pages。
-- 442 sitemap URLs。
-- 与发布前已知基线一致。
-
-### Content fact check
-
-`npm run test:content`：
+上一个 Production Deployment：
 
 ```text
-Content fact check passed: 444 HTML pages, 51 unique llms URLs, FAQ/metadata/schema checks clean.
+https://minecraft-circle-generator-4zbsl96ad-galaxys-projects-3a71cd66.vercel.app
 ```
 
-### Internal links
+GitHub deployment ID：`8076373795`
 
-- Broken internal links：0。
-- Shape hubs：66。
-- Orphan shape hubs：0。
-- 每个 hub contextual inbound：3–14。
+需要回滚时：
 
-### P1 site audit
-
-```json
-{
-  "auditedPages": 442,
-  "internalLinks": 7886,
-  "brokenLinks": 0,
-  "jsonLdBlocks": 1880,
-  "ogUrlCoverage": "442/442",
-  "ogLocaleCoverage": "442/442",
-  "ogTitleCoverage": "442/442",
-  "ogDescriptionCoverage": "442/442",
-  "ogTypeCoverage": "442/442",
-  "ogImageCoverage": "442/442",
-  "duplicateTitleGroups": 0,
-  "duplicateDescriptionGroups": 0,
-  "errors": []
-}
-```
-
-### Sitemap / hreflang
-
-```text
-sitemap <loc>: 442
-hreflang: 5046
-404 sitemap loc: 0
-404 sitemap hreflang: 0
-404 HTML hreflang: 0
-```
-
-### Content scale
-
-- 444 HTML。
-- 442 sitemap URL。
-- 319 indexable shape size pages。
-- 66 shape hubs。
-- 7 shapes。
-- 11 locales。
-
-### Playwright E2E
-
-```text
-total=292 pass=292 fail=0
-```
-
-覆盖：
-
-- 7 shapes。
-- 所有核心生成交互。
-- 分享状态参数和重开恢复。
-- Permanent-link allowlist 正反例。
-- 444/442 结构回归。
-- 66 hub 代表页内容检查。
-- 11 语言切换。
-- Desktop、tablet、390px mobile。
-- Canonical、hreflang、FAQ、JSON-LD、llms、robots。
-
-## 5. 生产只读验证
-
-已请求生产页面：
-
-- 11 个语言首页全部 200。
-- Circle、Sphere、Dome、Oval、Torus、Ellipsoid 六个 hub 全部 200。
-- 六个代表尺寸页全部 200。
-- Blog、中文指南、西语博客全部 200。
-- Sitemap 200。
-- Robots 200。
-- llms.txt 200。
-- llms-full.txt 200。
-- `/sphere/25/` 404，符合静态 allowlist。
-- `/?t=torus&d=33&tb=6` 200。
-
-移动端 390px：
-
-- 首页、`/zh/`、`/circle/15/`、`/circle/` 的 `scrollWidth` 与 viewport 均为 390。
-- 首页生成器控件可渲染。
-- 代表尺寸页可渲染。
-
-生产结果判定：
-
-- 当前生产基础可用。
-- 当前生产仍包含已知 P0/P1 内容问题。
-- 不能宣布本次 SEO 修复已发布。
-
-## 6. 部署结论
-
-发布状态：
-
-```text
-BLOCKED
-```
-
-原因：
-
-1. Vercel CLI 未登录。
-2. 无 VERCEL_TOKEN、项目 ID 或本地 Vercel 项目关联。
-3. 当前网络代理无法完成 Vercel/GitHub 登录和远端连接。
-4. 无法安全确认 Production Branch 和 Production deployment commit。
-
-没有执行：
-
-- 未 merge 到 `main`。
-- 未 push。
-- 未触发 Vercel deployment。
-- 未修改域名、项目设置或分支保护。
-
-## 7. 安全上线方案
-
-`origin/main@611ca41` 是当前发布候选的祖先，因此合并可 fast-forward：
+1. 在 Vercel Dashboard 使用 Instant Rollback 指向上述 deployment。
+2. 或执行：
 
 ```powershell
-git switch main
-git merge --ff-only seo-p1-structure-growth
-git push origin main
+npx vercel@latest rollback https://minecraft-circle-generator-4zbsl96ad-galaxys-projects-3a71cd66.vercel.app
 ```
 
-前提：
+3. Git 修复使用普通 revert commit，禁止 force push。
 
-- GitHub 凭据和网络恢复。
-- Vercel Production Branch 确认为 `main`。
-- Vercel 项目已登录。
+## 8. 下一阶段建议
 
-然后执行：
-
-```powershell
-npx vercel@latest --prod
-npx vercel@latest ls
-```
-
-部署后必须再次对生产检查：
-
-- `/oval/15/7/` title 为 `15x7`。
-- `/torus/21/4/` title 包含 `21x4`，不再显示 `21x21`。
-- `/llms.txt` 不含 `/torus/41/8/` 和 `/ellipsoid/25/17/11/`。
-- `/circle/` title 为 `Minecraft Circle — all sizes`。
-- 66 hub 有入链和建造步骤。
-- `/sphere/25/` 不提供 Permanent link。
-- Sitemap 442、hreflang 5046。
-- Canonical、JSON-LD、OG 无回归。
-
-## 8. 回滚方案
-
-当前没有部署，所以无需回滚。
-
-授权部署后若出现阻断问题：
-
-1. 在 Vercel 保存部署前 Production Deployment ID。
-2. 使用 Vercel Dashboard 的 Instant Rollback 切回该 deployment。
-3. 或使用：
-
-```powershell
-npx vercel@latest rollback <previous-production-deployment-url>
-```
-
-4. 如果必须回退 Git，使用普通 revert commit，不 force push。
-
-不建议使用 reset 或改写远端历史。
-
-## 9. 未解决问题
-
-- Vercel 未登录。
-- 当前代理阻断 GitHub/Vercel 网络。
-- Production Branch 未由 Vercel 官方配置确认。
-- de/fr/pt/ru 母语审校未完成。
-- GSC/Bing/GA4/CrUX 自动化 API 仍 BLOCKED。
-- ChatGPT/Gemini/Perplexity/Copilot 四平台可见性仍 0 samples。
-- P4 内容改动需要上线后重新走 GSC 观察窗口。
-
-## 10. 下一阶段建议
-
-1. 用户完成 Vercel 登录，并确认 Production Branch。
-2. 恢复 GitHub 443 连接或使用已认证 GitHub connector。
-3. 执行 fast-forward merge 和 push。
-4. 等待 Vercel `READY`，记录 deployment URL/ID。
-5. 按本报告第 7 节做生产标记检查。
-6. 完成 de/fr/pt/ru 母语审校。
-7. 导入完整 GSC/GA4 数据，再启动 4 周观察窗口。
+1. 保存本次生产基线并导入完整 GSC/GA4 数据。
+2. 完成四个本地化语言的母语审校。
+3. 运行四平台 GEO 固定 Prompt，至少 3 次重复。
+4. 观察 P0/P1/P4 后 4 个完整周的 query/page CTR 和 position。
+5. 基于真实数据决定 Hub 深度内容、layer permalink、材料导出和 Print/PDF 的优先级。
