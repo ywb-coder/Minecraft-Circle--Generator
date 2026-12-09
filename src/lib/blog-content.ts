@@ -1,5 +1,6 @@
 import type { Locale } from "./i18n/locales";
 import { SITE_URL } from "./config";
+import { getShapeFacts } from "./shape-facts";
 
 export type BlogSlug =
   | "minecraft-circle-guide"
@@ -54,6 +55,8 @@ export function isBlogContentLocale(
 
 const P = "2026-09-10";
 const U = "2026-10-21";
+const SPHERE_15_BLOCKS = getShapeFacts({ type: "sphere", d: 15 }).blockCount;
+const DOME_15_BLOCKS = getShapeFacts({ type: "dome", d: 15 }).blockCount;
 
 export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>> = {
   de: {
@@ -118,7 +121,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Kugeln und Kuppeln",
           body: [
-            "Eine 15er Kugel besteht aus mehreren Lagen mit insgesamt 1143 Blöcken, eine 15er Kuppel aus der unteren Hälfte mit 570 Blöcken. Größere Durchmesser bauen sich Schicht für Schicht.",
+            `Eine 15er Kugel besteht aus mehreren Lagen mit insgesamt ${SPHERE_15_BLOCKS} Blöcken, eine 15er Kuppel aus der unteren Hälfte mit ${DOME_15_BLOCKS} Blöcken. Größere Durchmesser bauen sich Schicht für Schicht.`,
           ],
         },
         {
@@ -135,7 +138,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Wie viele Blöcke hat eine 15er Kugel?",
-          a: "Eine Kugel mit Durchmesser 15 benötigt 1143 Blöcke über 15 Lagen. Eine passende Kuppel (Hälfte) braucht 570 Blöcke.",
+          a: `Eine Kugel mit Durchmesser 15 benötigt ${SPHERE_15_BLOCKS} Blöcke über 15 Lagen. Eine passende Kuppel (Hälfte) braucht ${DOME_15_BLOCKS} Blöcke.`,
         },
         {
           q: "Welcher Durchmesser für einen Turm?",
@@ -178,7 +181,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Wie viele Blöcke hat eine 15er Kugel?",
-          a: "Eine Kugel mit Durchmesser 15 hat 1143 Blöcke über 15 Lagen. Der Generator zeigt die genaue Zahl für jede Größe.",
+          a: `Eine Kugel mit Durchmesser 15 hat ${SPHERE_15_BLOCKS} Blöcke über 15 Lagen. Der Generator zeigt die genaue Zahl für jede Größe.`,
         },
         {
           q: "Funktioniert das in Java und Bedrock?",
@@ -217,7 +220,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       faqs: [
         {
           q: "Wie viele Blöcke hat eine 15er Kuppel?",
-          a: "Eine Kuppel mit Durchmesser 15 hat 570 Blöcke über 8 Lagen. Der Generator liefert die Zahl für jede Größe.",
+          a: `Eine Kuppel mit Durchmesser 15 hat ${DOME_15_BLOCKS} Blöcke über 8 Lagen. Der Generator liefert die Zahl für jede Größe.`,
         },
         {
           q: "Wie baue ich eine Kuppel in Minecraft?",
@@ -378,7 +381,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Sphères et dômes",
           body: [
-            "Une sphère de 15 compte 1143 blocs sur 15 couches, un dôme de 15 (moitié) en compte 570. Les grands diamètres se construisent couche par couche.",
+            `Une sphère de 15 compte ${SPHERE_15_BLOCKS} blocs sur 15 couches, un dôme de 15 (moitié) en compte ${DOME_15_BLOCKS}. Les grands diamètres se construisent couche par couche.`,
           ],
         },
         {
@@ -395,7 +398,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Combien de blocs pour une sphère de 15 ?",
-          a: "Une sphère de diamètre 15 nécessite 1143 blocs sur 15 couches. Un dôme équivalent en nécessite 570.",
+          a: `Une sphère de diamètre 15 nécessite ${SPHERE_15_BLOCKS} blocs sur 15 couches. Un dôme équivalent en nécessite ${DOME_15_BLOCKS}.`,
         },
         {
           q: "Quel diamètre pour une tour ?",
@@ -438,7 +441,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Combien de blocs pour une sphère de 15 ?",
-          a: "Une sphère de diamètre 15 compte 1143 blocs sur 15 couches. Le générateur donne le compte exact.",
+          a: `Une sphère de diamètre 15 compte ${SPHERE_15_BLOCKS} blocs sur 15 couches. Le générateur donne le compte exact.`,
         },
         {
           q: "Cela fonctionne-t-il sur Java et Bedrock ?",
@@ -477,7 +480,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       faqs: [
         {
           q: "Combien de blocs pour un dôme de 15 ?",
-          a: "Un dôme de diamètre 15 compte 570 blocs sur 8 couches. Le générateur donne le compte pour chaque taille.",
+          a: `Un dôme de diamètre 15 compte ${DOME_15_BLOCKS} blocs sur 8 couches. Le générateur donne le compte pour chaque taille.`,
         },
         {
           q: "Comment construire un dôme dans Minecraft ?",
@@ -638,7 +641,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Esferas e cúpulas",
           body: [
-            "Uma esfera de 15 tem 1143 blocos em 15 camadas, uma cúpula de 15 (metade) tem 570. Diâmetros maiores se constroem camada por camada.",
+            `Uma esfera de 15 tem ${SPHERE_15_BLOCKS} blocos em 15 camadas, uma cúpula de 15 (metade) tem ${DOME_15_BLOCKS}. Diâmetros maiores se constroem camada por camada.`,
           ],
         },
         {
@@ -655,7 +658,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Quantos blocos tem uma esfera de 15?",
-          a: "Uma esfera de diâmetro 15 precisa de 1143 blocos em 15 camadas. Uma cúpula equivalente precisa de 570.",
+          a: `Uma esfera de diâmetro 15 precisa de ${SPHERE_15_BLOCKS} blocos em 15 camadas. Uma cúpula equivalente precisa de ${DOME_15_BLOCKS}.`,
         },
         {
           q: "Qual diâmetro para uma torre?",
@@ -698,7 +701,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Quantos blocos tem uma esfera de 15?",
-          a: "Uma esfera de diâmetro 15 tem 1143 blocos em 15 camadas. O gerador dá a contagem exata.",
+          a: `Uma esfera de diâmetro 15 tem ${SPHERE_15_BLOCKS} blocos em 15 camadas. O gerador dá a contagem exata.`,
         },
         {
           q: "Funciona no Java e Bedrock?",
@@ -737,7 +740,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       faqs: [
         {
           q: "Quantos blocos tem uma cúpula de 15?",
-          a: "Uma cúpula de diâmetro 15 tem 570 blocos em 8 camadas. O gerador dá a contagem para cada tamanho.",
+          a: `Uma cúpula de diâmetro 15 tem ${DOME_15_BLOCKS} blocos em 8 camadas. O gerador dá a contagem para cada tamanho.`,
         },
         {
           q: "Como construir uma cúpula no Minecraft?",
@@ -898,7 +901,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Сферы и купола",
           body: [
-            "Сфера 15 содержит 1143 блока в 15 слоях, купол 15 (половина) — 570. Большие диаметры строятся слой за слоём.",
+            `Сфера 15 содержит ${SPHERE_15_BLOCKS} блока в 15 слоях, купол 15 (половина) — ${DOME_15_BLOCKS}. Большие диаметры строятся слой за слоём.`,
           ],
         },
         {
@@ -915,7 +918,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Сколько блоков в сфере 15?",
-          a: "Сфера диаметром 15 требует 1143 блока в 15 слоях. Соответствующий купол требует 570.",
+          a: `Сфера диаметром 15 требует ${SPHERE_15_BLOCKS} блока в 15 слоях. Соответствующий купол требует ${DOME_15_BLOCKS}.`,
         },
         {
           q: "Какой диаметр для башни?",
@@ -958,7 +961,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Сколько блоков в сфере 15?",
-          a: "Сфера диаметром 15 содержит 1143 блока в 15 слоях. Генератор даёт точное число.",
+          a: `Сфера диаметром 15 содержит ${SPHERE_15_BLOCKS} блока в 15 слоях. Генератор даёт точное число.`,
         },
         {
           q: "Работает в Java и Bedrock?",
@@ -997,7 +1000,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       faqs: [
         {
           q: "Сколько блоков в куполе 15?",
-          a: "Купол диаметром 15 содержит 570 блоков в 8 слоях. Генератор даёт число для любого размера.",
+          a: `Купол диаметром 15 содержит ${DOME_15_BLOCKS} блоков в 8 слоях. Генератор даёт число для любого размера.`,
         },
         {
           q: "Как построить купол в Minecraft?",

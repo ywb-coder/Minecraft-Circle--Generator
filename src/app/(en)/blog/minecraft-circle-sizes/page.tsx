@@ -35,7 +35,7 @@ const faqJsonLd = {
       name: "How many stacks of blocks do I need for a circle?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "It depends on the diameter and whether the circle is hollow or filled. A hollow diameter-21 circle needs 56 blocks (1 stack). A filled diameter-21 needs 333 blocks (about 5.2 stacks). Use the chart on this page to find exact stack counts.",
+        text: "It depends on the diameter and whether the circle is hollow or filled. A hollow diameter-21 circle needs 56 blocks (1 stack). A filled diameter-21 needs 333 blocks (about 5.2 stacks). Use the chart above to find exact stack counts.",
       },
     },
     {

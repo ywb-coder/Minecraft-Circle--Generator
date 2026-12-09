@@ -93,9 +93,8 @@
     ]
   },
   "perSize": {
-    "title": "Minecraft {d}x{d} {shape} — {blocks} Blöcke",
-    "titleEllipsoid": "Minecraft {shape} {w}×{h}×{dp}",
-    "desc": "Erhalte das exakte Blockmuster für einen Minecraft {d}x{d} {shape}. {blocks} Blöcke benötigt — funktioniert in Java und Bedrock.",
+    "title": "Minecraft {dimensions} {shape} — {blocks} Blöcke",
+    "desc": "Erhalte das exakte Blockmuster für einen Minecraft {dimensions} {shape}. {blocks} Blöcke benötigt — funktioniert in Java und Bedrock.",
     "blocks": "Blöcke",
     "layer": "Ebene",
     "openTool": "Im Generator öffnen",

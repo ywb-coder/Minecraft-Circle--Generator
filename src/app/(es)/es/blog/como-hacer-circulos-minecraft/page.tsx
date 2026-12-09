@@ -26,15 +26,15 @@ const faqJsonLd = {
       name: "¿Cómo se hace un círculo perfecto en Minecraft?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Elige un diámetro impar (7, 9, 11, 15…), marca el bloque central y coloca los bloques siguiendo un patrón simétrico desde los cuatro ejes. El generador de CircleGen te muestra el patrón exacto bloque por bloque para cualquier diámetro.",
+        text: "Elige un diámetro impar (7, 9, 11, 15…), marca el bloque central y coloca los bloques siguiendo un patrón simétrico desde los cuatro ejes. El generador de CircleGen te muestra el patrón exacto bloque por bloque.",
       },
     },
     {
       "@type": "Question",
-      name: "¿Cuántos bloques necesito para un círculo en Minecraft?",
+      name: "¿Cuántos bloques necesito para un círculo?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Depende del diámetro y de si el círculo es hueco o relleno. Un contorno de diámetro 15 usa 40 bloques, uno de 21 usa 56 y uno de 31 usa 84. El generador calcula el número exacto para cualquier tamaño.",
+        text: "Depende del diámetro y de si es hueco o relleno. Un contorno de diámetro 15 usa 40 bloques, uno de 21 usa 56 y uno de 31 usa 84. Usa la tabla de arriba o el generador para obtener el número exacto.",
       },
     },
     {
@@ -47,18 +47,18 @@ const faqJsonLd = {
     },
     {
       "@type": "Question",
-      name: "¿Cuántos bloques tiene un círculo de 15, 21 o 31 en Minecraft?",
+      name: "¿Cuántos bloques tiene un círculo de 15, 21 o 31?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "El contorno de un círculo de 15 bloques usa 40 bloques, el de 21 usa 56, el de 31 usa 84 y el de 41 usa 112. Si lo rellenas por completo, la cifra sube mucho: el de 21 necesita 333 bloques rellenos. Consulta la tabla completa de medidas para todos los diámetros.",
+        text: "El contorno de un círculo de 15 usa 40 bloques, el de 21 usa 56, el de 31 usa 84 y el de 41 usa 112. Relleno por completo, el de 21 necesita 333 bloques. La tabla de medidas recoge todos los diámetros.",
       },
     },
     {
       "@type": "Question",
-      name: "¿Se puede hacer un círculo en Minecraft sin mods ni comandos?",
+      name: "¿Se puede hacer un círculo sin mods ni comandos?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Sí. El plano es solo un patrón de bloques: se construye a mano en supervivencia o creativo sin mods ni comandos. Si prefieres comandos, CircleGen también exporta cada bloque como /setblock con coordenadas de mundo.",
+        text: "Sí. El plano es un patrón de bloques que se construye a mano en supervivencia o creativo. Si prefieres comandos, CircleGen exporta cada bloque como /setblock con coordenadas de mundo.",
       },
     },
     {
@@ -66,7 +66,7 @@ const faqJsonLd = {
       name: "¿Cuál es el mejor diámetro para una torre?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Para la base de una torre, un diámetro de 15 a 21 bloques suele ser el mejor equilibrio entre espacio interior y recursos. Si quieres una torre más esbelta, usa 11 o 13; para una torre grande, 25 o 31.",
+        text: "Para la base de una torre, un diámetro de 15 a 21 bloques suele ser el mejor equilibrio entre espacio interior y recursos. Para una torre esbelta, usa 11 o 13; para una torre grande, 25 o 31.",
       },
     },
   ],

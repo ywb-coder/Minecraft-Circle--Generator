@@ -86,7 +86,6 @@ export interface Dictionary {
   };
   perSize: {
     title: string;
-    titleEllipsoid: string;
     desc: string;
     blocks: string;
     layer: string;

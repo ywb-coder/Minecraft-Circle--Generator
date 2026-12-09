@@ -93,9 +93,8 @@
     ]
   },
   "perSize": {
-    "title": "Minecraft {d}x{d} {shape} — {blocks} blok",
-    "titleEllipsoid": "Minecraft {shape} {w}×{h}×{dp}",
-    "desc": "Dapatkan pola blok yang tepat untuk {shape} Minecraft {d}x{d}. {blocks} blok dibutuhkan — berfungsi di Java dan Bedrock.",
+    "title": "Minecraft {dimensions} {shape} — {blocks} blok",
+    "desc": "Dapatkan pola blok yang tepat untuk {shape} Minecraft {dimensions}. {blocks} blok dibutuhkan — berfungsi di Java dan Bedrock.",
     "blocks": "blok",
     "layer": "Lapisan",
     "openTool": "Buka di generator",

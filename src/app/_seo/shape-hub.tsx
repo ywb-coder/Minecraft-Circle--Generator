@@ -4,7 +4,7 @@ import Link from "@/components/StaticLink";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale, type Locale } from "@/lib/i18n/locales";
 import { SITE_URL } from "@/lib/config";
-import { generateShape } from "@/lib/shapes";
+import { getShapeFacts, type ShapeFactInput } from "@/lib/shape-facts";
 import {
   hreflangMap,
   indexableCircleDiameters,
@@ -43,8 +43,7 @@ type Entry = {
  * generator the size pages use, so the hub and the page can never disagree.
  */
 function entries(type: HubShape, locale: Locale): Entry[] {
-  const gen = (input: Parameters<typeof generateShape>[0]) =>
-    generateShape({ ...input, style: "outline" });
+  const gen = (input: ShapeFactInput) => getShapeFacts(input);
   if (type === "circle") {
     return indexableCircleDiameters.map((d) => {
       const shape = gen({ type: "circle", d });
@@ -64,8 +63,8 @@ function entries(type: HubShape, locale: Locale): Entry[] {
       return {
         label: `${d}×${d}`,
         href: localizePath(`/${type}/${d}`, locale),
-        blocks: shape.totalBlockCount,
-        layers: shape.layers.length,
+        blocks: shape.blockCount,
+        layers: shape.layerCount,
       };
     });
   }
@@ -86,8 +85,8 @@ function entries(type: HubShape, locale: Locale): Entry[] {
       return {
         label: `${d}×${d} · ${t}`,
         href: localizePath(`/torus/${d}/${t}`, locale),
-        blocks: shape.totalBlockCount,
-        layers: shape.layers.length,
+        blocks: shape.blockCount,
+        layers: shape.layerCount,
       };
     });
   }
@@ -96,8 +95,8 @@ function entries(type: HubShape, locale: Locale): Entry[] {
     return {
       label: `${w}×${h}×${dp}`,
       href: localizePath(`/ellipsoid/${w}/${h}/${dp}`, locale),
-      blocks: shape.totalBlockCount,
-      layers: shape.layers.length,
+      blocks: shape.blockCount,
+      layers: shape.layerCount,
     };
   });
 }
@@ -112,14 +111,28 @@ export async function shapeHubMetadata({
   const dict = await getDictionary(locale);
   const shape = dict.tool[SHAPE_KEYS[type]];
   const title = `${shape} — ${dict.hub.allSizes}`;
+  const canonicalUrl = `${SITE_URL}${localizePath(`/${type}`, locale)}`;
   return {
     title,
     description: dict.hub.intro,
     alternates: {
-      canonical: `${SITE_URL}${localizePath(`/${type}`, locale)}`,
+      canonical: canonicalUrl,
       languages: hreflangMap(`/${type}`),
     },
-    openGraph: { title, description: dict.hub.intro },
+    openGraph: {
+      type: "website",
+      url: canonicalUrl,
+      title,
+      description: dict.hub.intro,
+      siteName: dict.siteName,
+      images: [{ url: "/og-image.webp", width: 1200, height: 630 }],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title,
+      description: dict.hub.intro,
+      images: ["/og-image.webp"],
+    },
   };
 }
 

@@ -12,6 +12,7 @@ import {
   type BlogSlug,
 } from "@/lib/blog-content";
 import { generateShape } from "@/lib/shapes";
+import { getShapeFacts, type ShapeFactInput } from "@/lib/shape-facts";
 import { getShapeNote } from "@/lib/shape-notes";
 import {
   hreflangMap,
@@ -97,6 +98,24 @@ type ResolvedParams =
       path: string;
     };
 
+function factsInputFor(resolved: ResolvedParams): ShapeFactInput {
+  if (resolved.type === "oval") {
+    return { type: "oval", w: resolved.w, h: resolved.h };
+  }
+  if (resolved.type === "torus") {
+    return { type: "torus", d: resolved.d, t: resolved.t };
+  }
+  if (resolved.type === "ellipsoid") {
+    return {
+      type: "ellipsoid",
+      w: resolved.w,
+      h: resolved.h,
+      dp: resolved.dp,
+    };
+  }
+  return { type: resolved.type, d: resolved.d };
+}
+
 function resolveParams(input: ShapePageInput): ResolvedParams | null {
   if (input.type === "oval") {
     const w = parsePositiveInt(input.w);
@@ -147,57 +166,52 @@ export async function shapePageMetadata(
   if (!resolved) return {};
   const dict = await getDictionary(input.locale);
   const shape = dict.tool[SHAPE_KEYS[input.type]];
-  const { d, w, h } = resolved;
-  const generated = generateShape(
-    resolved.type === "oval"
-      ? { type: resolved.type, w, h, style: "outline" }
-      : resolved.type === "torus"
-        ? { type: resolved.type, d, t: resolved.t, style: "outline" }
-        : resolved.type === "ellipsoid"
-          ? { type: resolved.type, w, h, dp: resolved.dp, style: "outline" }
-          : { type: resolved.type, d, style: "outline" }
-  );
-  const layered =
-    input.type === "sphere" ||
-    input.type === "dome" ||
-    input.type === "torus" ||
-    input.type === "ellipsoid";
-  const blocks = layered ? generated.totalBlockCount : generated.blockCount;
-  const title =
-    resolved.type === "ellipsoid"
-      ? interpolate(dict.perSize.titleEllipsoid, {
-          shape,
-          w,
-          h,
-          dp: resolved.dp,
-        })
-      : interpolate(dict.perSize.title, { shape, d, blocks });
+  const facts = getShapeFacts(factsInputFor(resolved));
+  const dimensions = facts.dimensions.text;
+  const blocks = facts.blockCount;
+  const title = interpolate(dict.perSize.title, {
+    shape,
+    dimensions,
+    d: dimensions,
+    blocks,
+  });
+  const description = interpolate(dict.perSize.desc, {
+    shape,
+    dimensions,
+    d: dimensions,
+    blocks,
+  });
+  const canonicalUrl = `${SITE_URL}${localizePath(resolved.path, input.locale)}`;
   const shapeImg = `${SITE_URL}/shape-pngs/${resolved.path
     .slice(1)
     .replace(/\//g, "-")}.webp`;
   return {
     title,
-    description: interpolate(dict.perSize.desc, {
-      shape,
-      d: resolved.type === "torus" ? d : w,
-      blocks,
-    }),
+    description,
     openGraph: {
+      type: "website",
+      url: canonicalUrl,
+      title,
+      description,
+      siteName: dict.siteName,
       images: [{ url: shapeImg, width: 449, height: 449 }],
     },
     twitter: {
+      card: "summary_large_image",
+      title,
+      description,
       images: [shapeImg],
     },
     ...(isIndexableShapePath(resolved.path)
       ? {
           alternates: {
-            canonical: `${SITE_URL}${localizePath(resolved.path, input.locale)}`,
+            canonical: canonicalUrl,
             languages: hreflangMap(resolved.path),
           },
         }
       : {
           alternates: {
-            canonical: `${SITE_URL}${localizePath(resolved.path, input.locale)}`,
+            canonical: canonicalUrl,
           },
           robots: { index: false, follow: true },
         }),
@@ -567,33 +581,21 @@ export default async function ShapePage(
   const { d, w, h, path } = resolved;
   const dict = await getDictionary(locale);
   const shapeName = dict.tool[SHAPE_KEYS[resolved.type]];
-  const shape = generateShape(
-    resolved.type === "oval"
-      ? { type: resolved.type, w, h, style: "outline" }
-      : resolved.type === "torus"
-        ? { type: resolved.type, d, t: resolved.t, style: "outline" }
-        : resolved.type === "ellipsoid"
-          ? { type: resolved.type, w, h, dp: resolved.dp, style: "outline" }
-          : { type: resolved.type, d, style: "outline" }
-  );
-  const layered =
-    resolved.type === "sphere" ||
-    resolved.type === "dome" ||
-    resolved.type === "torus" ||
-    resolved.type === "ellipsoid";
-  const blocks = layered ? shape.totalBlockCount : shape.blockCount;
-  const title =
-    resolved.type === "ellipsoid"
-      ? interpolate(dict.perSize.titleEllipsoid, {
-          shape: shapeName,
-          w,
-          h,
-          dp: resolved.dp,
-        })
-      : interpolate(dict.perSize.title, { shape: shapeName, d, blocks });
+  const facts = getShapeFacts(factsInputFor(resolved));
+  const shape = facts.shape;
+  const dimensions = facts.dimensions.text;
+  const layered = facts.isLayered;
+  const blocks = facts.blockCount;
+  const title = interpolate(dict.perSize.title, {
+    shape: shapeName,
+    dimensions,
+    d: dimensions,
+    blocks,
+  });
   const description = interpolate(dict.perSize.desc, {
     shape: shapeName,
-    d: resolved.type === "torus" ? d : w,
+    dimensions,
+    d: dimensions,
     blocks,
   });
   const note = getShapeNote(resolved.path, locale);
@@ -601,9 +603,15 @@ export default async function ShapePage(
   const related = relatedLinks(locale, resolved.type, d);
   const others = otherShapeLinks(locale, resolved.type, d);
   const guides = guideLinks(locale, resolved.type);
-  const vars = { shape: shapeName, d, blocks, use };
+  const vars = {
+    shape: shapeName,
+    dimensions,
+    d: dimensions,
+    blocks,
+    use,
+  };
   const shapeSteps = dict.perSize.stepsByShape[resolved.type];
-  const stacks = Math.ceil(blocks / 64);
+  const stacks = facts.stackCount;
   const time = Math.max(1, Math.ceil(blocks / 240));
   const pngName = resolved.path.slice(1).replace(/\//g, "-") + ".webp";
   const pngSrc = "/shape-pngs/" + pngName;
@@ -641,6 +649,110 @@ export default async function ShapePage(
           };
         })
     : [];
+  const faqItems = [
+    {
+      question: interpolate(dict.perSize.faqQ1, vars),
+      answer: interpolate(dict.perSize.faqA1, vars),
+    },
+    {
+      question: interpolate(dict.perSize.faqQ2, vars),
+      answer: interpolate(dict.perSize.faqA2, vars),
+    },
+    {
+      question: interpolate(dict.perSize.faqQ3, vars),
+      answer: interpolate(dict.perSize.faqA3, vars),
+    },
+  ];
+  const datasetVariables = [
+    {
+      "@type": "PropertyValue",
+      name: "shape",
+      value: resolved.type,
+    },
+    {
+      "@type": "PropertyValue",
+      name: "dimensions",
+      value: dimensions,
+    },
+    {
+      "@type": "PropertyValue",
+      name: "width",
+      value: facts.dimensions.width,
+      unitText: "blocks",
+    },
+    {
+      "@type": "PropertyValue",
+      name: "height",
+      value: facts.dimensions.height,
+      unitText: "blocks",
+    },
+    {
+      "@type": "PropertyValue",
+      name: "depth",
+      value: facts.dimensions.depth,
+      unitText: "blocks",
+    },
+    ...(facts.dimensions.diameter === undefined
+      ? []
+      : [
+          {
+            "@type": "PropertyValue",
+            name: "diameter",
+            value: facts.dimensions.diameter,
+            unitText: "blocks",
+          },
+        ]),
+    ...(facts.dimensions.tube === undefined
+      ? []
+      : [
+          {
+            "@type": "PropertyValue",
+            name: "tubeDiameter",
+            value: facts.dimensions.tube,
+            unitText: "blocks",
+          },
+        ]),
+    {
+      "@type": "PropertyValue",
+      name: "blockCount",
+      value: blocks,
+      unitText: "blocks",
+    },
+    ...(facts.outlineBlockCount === null
+      ? []
+      : [
+          {
+            "@type": "PropertyValue",
+            name: "outlineBlockCount",
+            value: facts.outlineBlockCount,
+            unitText: "blocks",
+          },
+        ]),
+    {
+      "@type": "PropertyValue",
+      name: "firstLayerBlockCount",
+      value: facts.firstLayerBlockCount,
+      unitText: "blocks",
+    },
+    {
+      "@type": "PropertyValue",
+      name: "totalBlockCount",
+      value: blocks,
+      unitText: "blocks",
+    },
+    {
+      "@type": "PropertyValue",
+      name: "inventoryStacks",
+      value: stacks,
+      unitText: "stacks of 64",
+    },
+    {
+      "@type": "PropertyValue",
+      name: "layerCount",
+      value: facts.layerCount,
+      unitText: "layers",
+    },
+  ];
   return (
     <SeoShell dict={dict} locale={locale}>
       <div className="mx-auto max-w-3xl">
@@ -672,7 +784,7 @@ export default async function ShapePage(
           <div className="flex flex-wrap items-start gap-6">
             <BlueprintGrid shape={shape} />
             <p className="font-terminal text-xl text-accent">
-              {shape.blockCount} {dict.perSize.blocks}
+              {blocks} {dict.perSize.blocks}
             </p>
           </div>
           <img
@@ -945,6 +1057,24 @@ export default async function ShapePage(
           </div>
         </section>
 
+        <section className="mt-10">
+          <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
+            {dict.faq.title}
+          </h2>
+          <div className="mt-4 flex flex-col gap-5">
+            {faqItems.map((item) => (
+              <div key={item.question}>
+                <h3 className="font-pixel text-[10px] leading-relaxed text-accent">
+                  {item.question}
+                </h3>
+                <p className="mt-2 text-sm leading-7 text-muted">
+                  {item.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+
         <SizeGuide dict={dict} />
 
         <SeoJsonLd
@@ -962,32 +1092,14 @@ export default async function ShapePage(
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "FAQPage",
-              mainEntity: [
-                {
-                  "@type": "Question",
-                  name: interpolate(dict.perSize.faqQ1, vars),
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: interpolate(dict.perSize.faqA1, vars),
-                  },
+              mainEntity: faqItems.map((item) => ({
+                "@type": "Question",
+                name: item.question,
+                acceptedAnswer: {
+                  "@type": "Answer",
+                  text: item.answer,
                 },
-                {
-                  "@type": "Question",
-                  name: interpolate(dict.perSize.faqQ2, vars),
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: interpolate(dict.perSize.faqA2, vars),
-                  },
-                },
-                {
-                  "@type": "Question",
-                  name: interpolate(dict.perSize.faqQ3, vars),
-                  acceptedAnswer: {
-                    "@type": "Answer",
-                    text: interpolate(dict.perSize.faqA3, vars),
-                  },
-                },
-              ],
+              })),
             }).replace(/</g, "\\u003c"),
           }}
         />
@@ -998,7 +1110,7 @@ export default async function ShapePage(
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "SoftwareApplication",
-              name: title,
+              name: dict.siteName,
               description,
               url: `${SITE_URL}${localizePath(path, locale)}`,
               image: `${SITE_URL}/shape-pngs/${pngName}`,
@@ -1032,8 +1144,8 @@ export default async function ShapePage(
             __html: JSON.stringify({
               "@context": "https://schema.org",
               "@type": "Dataset",
-              name: `${shapeName} ${resolved.type === "ellipsoid" ? `${w}x${h}x${resolved.dp}` : resolved.type === "oval" ? `${w}x${h}` : d} — block count and blueprint`,
-              description: `Exact block counts for a ${shapeName.toLowerCase()} of ${resolved.type === "ellipsoid" ? `${w}x${h}x${resolved.dp} blocks` : resolved.type === "oval" ? `${w}x${h} blocks` : `${d} blocks`}, computed by the CircleGen geometry engine.`,
+              name: `${shapeName} ${dimensions} — block count and blueprint`,
+              description: `Exact block counts for a ${shapeName.toLowerCase()} with dimensions ${dimensions}, computed by the CircleGen geometry engine.`,
               url: `${SITE_URL}${localizePath(path, locale)}`,
               creator: {
                 "@type": "Organization",
@@ -1042,43 +1154,7 @@ export default async function ShapePage(
               },
               isAccessibleForFree: true,
               license: "https://opensource.org/licenses/MIT",
-              variableMeasured: [
-                {
-                  "@type": "PropertyValue",
-                  name: "diameter",
-                  value: d,
-                  unitText: "blocks",
-                },
-                {
-                  "@type": "PropertyValue",
-                  name: "outlineBlockCount",
-                  value: shape.blockCount,
-                  unitText: "blocks",
-                },
-                {
-                  "@type": "PropertyValue",
-                  name: "totalBlockCount",
-                  value: blocks,
-                  unitText: "blocks",
-                },
-                {
-                  "@type": "PropertyValue",
-                  name: "inventoryStacks",
-                  value: stacks,
-                  unitText: "stacks of 64",
-                },
-                {
-                  "@type": "PropertyValue",
-                  name: "layerCount",
-                  value: shape.layers.length,
-                  unitText: "layers",
-                },
-                {
-                  "@type": "PropertyValue",
-                  name: "shape",
-                  value: resolved.type,
-                },
-              ],
+              variableMeasured: datasetVariables,
               variableMentioned: {
                 "@type": "Thing",
                 name: "Minecraft",

@@ -8,6 +8,7 @@
     "start": "npx serve@latest out",
     "lint": "eslint",
     "test": "vitest run",
+    "test:content": "node scripts/check-content-facts.mjs",
     "test:e2e": "node scripts/e2e/run.js",
     "serp": "node scripts/e2e/06-serp-check.js",
     "render-pngs": "node scripts/render-shape-pngs.mjs"

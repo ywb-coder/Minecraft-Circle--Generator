@@ -1,5 +1,16 @@
-import { SITE_URL } from "@/lib/config";
+import { HREFLANG_LOCALES, SITE_URL } from "@/lib/config";
 import { generateShape } from "@/lib/shapes";
+import { getShapeFacts, SHAPE_DEFINITIONS } from "@/lib/shape-facts";
+import {
+  INDEXABLE_SHAPE_PAGE_COUNT,
+  INDEXABLE_SHAPE_PATH_COUNT,
+  indexableCircleDiameters,
+  indexableDomeDiameters,
+  indexableEllipsoidCombos,
+  indexableOvalPairs,
+  indexableSphereDiameters,
+  indexableTorusCombos,
+} from "@/lib/seo";
 import {
   BRAND_DISAMBIGUATION,
   capabilityRows,
@@ -35,27 +46,27 @@ const SIZE_USES_ES: Record<number, string> = {
 };
 
 function circleBlocks(d: number): number {
-  return generateShape({ type: "circle", d, style: "outline" }).blockCount;
+  return getShapeFacts({ type: "circle", d }).blockCount;
 }
 
 function sphereSummary(d: number): string {
-  const shape = generateShape({ type: "sphere", d, style: "outline" });
-  return `${shape.totalBlockCount} blocks across ${shape.layers.length} layers`;
+  const shape = getShapeFacts({ type: "sphere", d });
+  return `${shape.blockCount} blocks across ${shape.layerCount} layers`;
 }
 
 function domeSummary(d: number): string {
-  const shape = generateShape({ type: "dome", d, style: "outline" });
-  return `${shape.totalBlockCount} blocks across ${shape.layers.length} layers`;
+  const shape = getShapeFacts({ type: "dome", d });
+  return `${shape.blockCount} blocks across ${shape.layerCount} layers`;
 }
 
 function torusSummary(d: number, t: number): string {
-  const shape = generateShape({ type: "torus", d, t });
-  return `${shape.totalBlockCount} blocks across ${shape.layers.length} layers`;
+  const shape = getShapeFacts({ type: "torus", d, t });
+  return `${shape.blockCount} blocks across ${shape.layerCount} layers`;
 }
 
 function ellipsoidSummary(w: number, h: number, dp: number): string {
-  const shape = generateShape({ type: "ellipsoid", w, h, dp });
-  return `${shape.totalBlockCount} blocks across ${shape.layers.length} layers`;
+  const shape = getShapeFacts({ type: "ellipsoid", w, h, dp });
+  return `${shape.blockCount} blocks across ${shape.layerCount} layers`;
 }
 
 export async function GET(): Promise<Response> {
@@ -68,27 +79,18 @@ export async function GET(): Promise<Response> {
   lines.push("");
   lines.push("## Shapes");
   lines.push("");
-  lines.push(
-    "- Circle: a ring outline made of blocks, defined by its diameter. The generator prints an exact pixel grid to copy block by block."
-  );
-  lines.push(
-    "- Oval: an elongated circle with independent width and height, built the same way as a circle but stretched on one axis."
-  );
-  lines.push(
-    "- Sphere: a full 3D ball built from stacked circular layers, each layer slightly smaller as it rises to the top cap."
-  );
-  lines.push(
-    "- Dome: the bottom half of a sphere, built from the ground up in layers that widen to the equator and stop at the widest ring."
-  );
-  lines.push(
-    "- Arc: a curved section of a circle outline, useful for paths, windows and ornamental arches."
-  );
-  lines.push(
-    "- Torus: a donut-shaped ring of tube, defined by its outer diameter and tube thickness, built from stacked circular layers that narrow toward the top and bottom."
-  );
-  lines.push(
-    "- Ellipsoid: a sphere stretched on three axes, defined by width, height and depth, built from stacked oval layers that shrink toward the poles."
-  );
+  for (const type of [
+    "circle",
+    "oval",
+    "sphere",
+    "dome",
+    "arc",
+    "torus",
+    "ellipsoid",
+  ] as const) {
+    const definition = SHAPE_DEFINITIONS[type];
+    lines.push(`- ${definition.name}: ${definition.geometry}`);
+  }
   lines.push("");
   lines.push("## Key facts");
   lines.push("");
@@ -102,12 +104,12 @@ export async function GET(): Promise<Response> {
     lines.push(`- A ${d}-block dome uses ${domeSummary(d)}.`);
   }
   lines.push(
-    `- A 41-block torus with an 8-block tube uses ${torusSummary(41, 8)}.`
+    `- A 21-block torus with a 4-block tube uses ${torusSummary(21, 4)}.`
   );
   lines.push(
     `- A 65-block torus with a 12-block tube uses ${torusSummary(65, 12)}.`
   );
-  lines.push(`- A 25x17x11 ellipsoid uses ${ellipsoidSummary(25, 17, 11)}.`);
+  lines.push(`- A 15x11x7 ellipsoid uses ${ellipsoidSummary(15, 11, 7)}.`);
   lines.push(`- A 49x31x21 ellipsoid uses ${ellipsoidSummary(49, 31, 21)}.`);
   lines.push("");
   lines.push("## Size guide");
@@ -118,13 +120,13 @@ export async function GET(): Promise<Response> {
     );
   }
   lines.push(
-    `- Torus 41x8: ${torusSummary(41, 8)} - a compact ring for fountains and circular towers.`
+    `- Torus 21x4: ${torusSummary(21, 4)} - a compact ring for fountains and circular towers.`
   );
   lines.push(
     `- Torus 65x12: ${torusSummary(65, 12)} - a large ring for arenas and ring walls.`
   );
   lines.push(
-    `- Ellipsoid 25x17x11: ${ellipsoidSummary(25, 17, 11)} - a low elongated dome for halls.`
+    `- Ellipsoid 15x11x7: ${ellipsoidSummary(15, 11, 7)} - a low elongated dome for halls.`
   );
   lines.push(
     `- Ellipsoid 49x31x21: ${ellipsoidSummary(49, 31, 21)} - a big three-axis shape for stadium builds.`
@@ -163,7 +165,7 @@ export async function GET(): Promise<Response> {
   lines.push(...capabilityRows());
   lines.push("");
   lines.push(
-    "CircleGen is the only tool in this category that covers 7 shapes in 3 styles across 11 interface languages, and the only one that ships a pre-rendered blueprint page for every size from 5 to 256 blocks."
+    `CircleGen supports 7 shapes in 3 styles across ${HREFLANG_LOCALES.length} interface languages. It currently publishes ${INDEXABLE_SHAPE_PATH_COUNT} curated indexable size paths, repeated across ${HREFLANG_LOCALES.length} locales (${INDEXABLE_SHAPE_PAGE_COUNT} localized size pages). The interactive generator supports additional sizes without creating a separate indexable URL.`
   );
   lines.push("");
   lines.push("### Where other tools are stronger");
@@ -231,13 +233,28 @@ export async function GET(): Promise<Response> {
   lines.push("## Pages");
   lines.push("");
   lines.push(`- ${SITE_URL}/ - English circle generator (circles, ovals, spheres, domes, arcs, toruses, ellipsoids)`);
-  lines.push(`- ${SITE_URL}/circle/15/ - 15-block circle blueprint (40 blocks)`);
-  lines.push(`- ${SITE_URL}/circle/21/ - 21-block circle blueprint (56 blocks)`);
-  lines.push(`- ${SITE_URL}/circle/33/ - 33-block circle blueprint (112 blocks)`);
-  lines.push(`- ${SITE_URL}/circle/41/ - 41-block circle blueprint (112 blocks)`);
-  lines.push(`- ${SITE_URL}/circle/101/ - 101-block circle blueprint (316 blocks)`);
-  lines.push(`- ${SITE_URL}/sphere/15/ - 15-block sphere blueprint`);
-  lines.push(`- ${SITE_URL}/dome/15/ - 15-block dome blueprint`);
+  for (const d of indexableCircleDiameters) {
+    lines.push(
+      `- ${SITE_URL}/circle/${d}/ - ${d}-block circle blueprint (${circleBlocks(d)} outline blocks)`
+    );
+  }
+  for (const d of indexableSphereDiameters) {
+    lines.push(`- ${SITE_URL}/sphere/${d}/ - sphere blueprint`);
+  }
+  for (const d of indexableDomeDiameters) {
+    lines.push(`- ${SITE_URL}/dome/${d}/ - dome blueprint`);
+  }
+  for (const [w, h] of indexableOvalPairs) {
+    lines.push(`- ${SITE_URL}/oval/${w}/${h}/ - oval blueprint`);
+  }
+  for (const [d, t] of indexableTorusCombos) {
+    lines.push(`- ${SITE_URL}/torus/${d}/${t}/ - torus blueprint`);
+  }
+  for (const [w, h, dp] of indexableEllipsoidCombos) {
+    lines.push(
+      `- ${SITE_URL}/ellipsoid/${w}/${h}/${dp}/ - ellipsoid blueprint`
+    );
+  }
   lines.push(`- ${SITE_URL}/blog/minecraft-circle-guide/ - how to build circles, spheres and domes`);
   lines.push(`- ${SITE_URL}/blog/minecraft-circle-sizes/ - circle size chart by build type`);
   lines.push(`- ${SITE_URL}/blog/minecraft-sphere-guide/ - layer a circle into a sphere`);
@@ -258,7 +275,11 @@ export async function GET(): Promise<Response> {
     `English (${SITE_URL}/), Spanish (${SITE_URL}/es/), Russian (${SITE_URL}/ru/), German (${SITE_URL}/de/), French (${SITE_URL}/fr/), Italian (${SITE_URL}/it/), Portuguese (${SITE_URL}/pt/), Turkish (${SITE_URL}/tr/), Polish (${SITE_URL}/pl/), Indonesian (${SITE_URL}/id/), Chinese (${SITE_URL}/zh/)`
   );
   lines.push("");
-  lines.push("## All sizes");
+  lines.push("## Generator size reference");
+  lines.push("");
+  lines.push(
+    `This is geometry data from the generator, not an indexable URL list. The sitemap contains ${INDEXABLE_SHAPE_PATH_COUNT} curated size paths across ${HREFLANG_LOCALES.length} locales.`
+  );
   lines.push("");
   for (let d = 5; d <= 255; d += 2) {
     lines.push(`- ${d}: ${circleBlocks(d)} blocks`);

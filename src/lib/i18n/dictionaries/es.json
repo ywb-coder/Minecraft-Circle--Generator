@@ -93,9 +93,8 @@
     ]
   },
   "perSize": {
-    "title": "Minecraft {d}x{d} {shape} — Plano PNG de {blocks} bloques",
-    "titleEllipsoid": "Minecraft {shape} {w}×{h}×{dp}",
-    "desc": "Plano exacto del {shape} de Minecraft {d}x{d}: {blocks} bloques, patrón paso a paso y descarga PNG. Gratis, funciona en Java y Bedrock.",
+    "title": "Minecraft {dimensions} {shape} — Plano PNG de {blocks} bloques",
+    "desc": "Plano exacto del {shape} de Minecraft {dimensions}: {blocks} bloques, patrón paso a paso y descarga PNG. Gratis, funciona en Java y Bedrock.",
     "blocks": "bloques",
     "layer": "Capa",
     "openTool": "Abrir en el generador",

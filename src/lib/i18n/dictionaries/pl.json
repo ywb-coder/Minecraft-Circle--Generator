@@ -93,9 +93,8 @@
     ]
   },
   "perSize": {
-    "title": "Minecraft {d}x{d} {shape} — {blocks} bloków",
-    "titleEllipsoid": "Minecraft {shape} {w}×{h}×{dp}",
-    "desc": "Uzyskaj dokładny wzór bloków dla {shape} Minecraft {d}x{d}. Potrzeba {blocks} bloków — działa w Java i Bedrock.",
+    "title": "Minecraft {dimensions} {shape} — {blocks} bloków",
+    "desc": "Uzyskaj dokładny wzór bloków dla {shape} Minecraft {dimensions}. Potrzeba {blocks} bloków — działa w Java i Bedrock.",
     "blocks": "bloków",
     "layer": "Warstwa",
     "openTool": "Otwórz w generatorze",

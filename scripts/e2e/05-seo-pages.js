@@ -66,20 +66,14 @@ module.exports = async function main() {
     const niResp = await page.goto(BASE + "/sphere/33/", { waitUntil: "networkidle" });
     const niContent = await page.content();
     check(
-      "05 noindex status /sphere/33/",
-      !!niResp && niResp.status() === 200,
+      "05 non-indexable status /sphere/33/",
+      !!niResp && niResp.status() === 404,
       niResp ? String(niResp.status()) : "no resp"
     );
-    const niRobots = await page
-      .locator('meta[name="robots"]')
-      .first()
-      .getAttribute("content");
     check(
-      "05 noindex robots /sphere/33/",
-      !!niRobots && /noindex/i.test(niRobots),
-      niRobots || "missing"
+      "05 404 h1 /sphere/33/",
+      (await page.locator("h1").count()) >= 1
     );
-    check("05 noindex h1 /sphere/33/", (await page.locator("h1").count()) >= 1);
     check(
       "05 noindex no alternates /sphere/33/",
       (niContent.match(/rel="alternate"/g) || []).length === 0
@@ -125,14 +119,14 @@ module.exports = async function main() {
     const lResp = await page.goto(BASE + "/llms.txt", { waitUntil: "networkidle" });
     const lText = lResp ? await lResp.text() : "";
     check("05 llms 200", !!lResp && lResp.status() === 200, lResp ? String(lResp.status()) : "no resp");
-    check("05 llms 41-block torus", lText.includes("41-block torus"));
+    check("05 llms 21-block torus", lText.includes("21-block torus"));
     check("05 llms no errors", errAt() === lBefore);
 
     const fBefore = errAt();
     const fResp = await page.goto(BASE + "/llms-full.txt", { waitUntil: "networkidle" });
     const fText = fResp ? await fResp.text() : "";
     check("05 llms-full 200", !!fResp && fResp.status() === 200, fResp ? String(fResp.status()) : "no resp");
-    check("05 llms-full ellipsoid", fText.includes("Ellipsoid"));
+    check("05 llms-full ellipsoid", fText.includes("15x11x7 ellipsoid"));
     check("05 llms-full no errors", errAt() === fBefore);
 
     const rBefore = errAt();

@@ -93,9 +93,8 @@
     ]
   },
   "perSize": {
-    "title": "Minecraft {d}x{d} {shape} — {blocks} blocos",
-    "titleEllipsoid": "Minecraft {shape} {w}×{h}×{dp}",
-    "desc": "Obtenha o padrão exato de blocos para um {shape} Minecraft {d}x{d}. {blocks} blocos necessários — funciona em Java e Bedrock.",
+    "title": "Minecraft {dimensions} {shape} — {blocks} blocos",
+    "desc": "Obtenha o padrão exato de blocos para um {shape} Minecraft {dimensions}. {blocks} blocos necessários — funciona em Java e Bedrock.",
     "blocks": "blocos",
     "layer": "Camada",
     "openTool": "Abrir no gerador",

@@ -1,5 +1,15 @@
-import { SITE_URL } from "@/lib/config";
-import { generateShape } from "@/lib/shapes";
+import { HREFLANG_LOCALES, SITE_URL } from "@/lib/config";
+import { getShapeFacts } from "@/lib/shape-facts";
+import {
+  INDEXABLE_SHAPE_PAGE_COUNT,
+  INDEXABLE_SHAPE_PATH_COUNT,
+  indexableCircleDiameters,
+  indexableDomeDiameters,
+  indexableEllipsoidCombos,
+  indexableOvalPairs,
+  indexableSphereDiameters,
+  indexableTorusCombos,
+} from "@/lib/seo";
 import {
   BRAND_DISAMBIGUATION,
   capabilityRows,
@@ -9,10 +19,8 @@ import {
 export const dynamic = "force-static";
 
 const CIRCLE_SIZES = [15, 21, 25, 33, 41, 49, 65, 101];
-const PAGE_CIRCLE_SIZES = [15, 21, 33, 49, 101];
-
 function circleBlocks(d: number): number {
-  return generateShape({ type: "circle", d, style: "outline" }).blockCount;
+  return getShapeFacts({ type: "circle", d }).blockCount;
 }
 
 export async function GET(): Promise<Response> {
@@ -28,21 +36,21 @@ export async function GET(): Promise<Response> {
   for (const d of CIRCLE_SIZES) {
     lines.push(`- A ${d}-block circle outline uses ${circleBlocks(d)} blocks.`);
   }
-  const sphere = generateShape({ type: "sphere", d: 15, style: "outline" });
+  const sphere = getShapeFacts({ type: "sphere", d: 15 });
   lines.push(
-    `- A 15-block sphere uses ${sphere.totalBlockCount} blocks across ${sphere.layers.length} layers.`
+    `- A 15-block sphere uses ${sphere.blockCount} blocks across ${sphere.layerCount} layers.`
   );
-  const dome = generateShape({ type: "dome", d: 15, style: "outline" });
+  const dome = getShapeFacts({ type: "dome", d: 15 });
   lines.push(
-    `- A 15-block dome uses ${dome.totalBlockCount} blocks across ${dome.layers.length} layers.`
+    `- A 15-block dome uses ${dome.blockCount} blocks across ${dome.layerCount} layers.`
   );
-  const torus = generateShape({ type: "torus", d: 41, t: 8 });
+  const torus = getShapeFacts({ type: "torus", d: 21, t: 4 });
   lines.push(
-    `- A 41-block torus with an 8-block tube uses ${torus.totalBlockCount} blocks across ${torus.layers.length} layers.`
+    `- A 21-block torus with a 4-block tube uses ${torus.blockCount} blocks across ${torus.layerCount} layers.`
   );
-  const ellipsoid = generateShape({ type: "ellipsoid", w: 25, h: 17, dp: 11 });
+  const ellipsoid = getShapeFacts({ type: "ellipsoid", w: 15, h: 11, dp: 7 });
   lines.push(
-    `- A 25x17x11 ellipsoid uses ${ellipsoid.totalBlockCount} blocks across ${ellipsoid.layers.length} layers.`
+    `- A 15x11x7 ellipsoid uses ${ellipsoid.blockCount} blocks across ${ellipsoid.layerCount} layers.`
   );
   lines.push("");
   lines.push("## Features");
@@ -71,7 +79,7 @@ export async function GET(): Promise<Response> {
   lines.push(...capabilityRows());
   lines.push("");
   lines.push(
-    "CircleGen is the only tool in this category that covers 7 shapes in 3 styles across 11 interface languages, and the only one that ships a pre-rendered blueprint page for every size from 5 to 256 blocks."
+    `CircleGen supports 7 shapes in 3 styles across ${HREFLANG_LOCALES.length} interface languages. It currently publishes ${INDEXABLE_SHAPE_PATH_COUNT} curated indexable size paths, repeated across ${HREFLANG_LOCALES.length} locales (${INDEXABLE_SHAPE_PAGE_COUNT} localized size pages). The interactive generator supports additional sizes without creating a separate indexable URL.`
   );
   lines.push("");
   lines.push("### Where other tools are stronger");
@@ -103,16 +111,36 @@ export async function GET(): Promise<Response> {
   lines.push(
     `- [Minecraft Circle Generator](${SITE_URL}/): interactive circle, oval, sphere, dome and arc generator`
   );
-  for (const d of PAGE_CIRCLE_SIZES) {
+  for (const d of indexableCircleDiameters) {
     lines.push(
       `- [Circle with ${d} block diameter](${SITE_URL}/circle/${d}/): ${circleBlocks(d)}-block blueprint`
     );
   }
-  lines.push(`- [Sphere with 15 block diameter](${SITE_URL}/sphere/15/): sphere blueprint`);
-  lines.push(`- [Dome with 15 block diameter](${SITE_URL}/dome/15/): dome blueprint`);
-  lines.push(`- [Oval 15x7](${SITE_URL}/oval/15/7/): oval blueprint`);
-  lines.push(`- [Torus 41x8](${SITE_URL}/torus/41/8/): torus blueprint`);
-  lines.push(`- [Ellipsoid 25x17x11](${SITE_URL}/ellipsoid/25/17/11/): ellipsoid blueprint`);
+  for (const d of indexableSphereDiameters) {
+    lines.push(
+      `- [Sphere with ${d} block diameter](${SITE_URL}/sphere/${d}/): sphere blueprint`
+    );
+  }
+  for (const d of indexableDomeDiameters) {
+    lines.push(
+      `- [Dome with ${d} block diameter](${SITE_URL}/dome/${d}/): dome blueprint`
+    );
+  }
+  for (const [w, h] of indexableOvalPairs) {
+    lines.push(
+      `- [Oval ${w}x${h}](${SITE_URL}/oval/${w}/${h}/): oval blueprint`
+    );
+  }
+  for (const [d, t] of indexableTorusCombos) {
+    lines.push(
+      `- [Torus ${d}x${t}](${SITE_URL}/torus/${d}/${t}/): torus blueprint`
+    );
+  }
+  for (const [w, h, dp] of indexableEllipsoidCombos) {
+    lines.push(
+      `- [Ellipsoid ${w}x${h}x${dp}](${SITE_URL}/ellipsoid/${w}/${h}/${dp}/): ellipsoid blueprint`
+    );
+  }
   lines.push("");
   lines.push("## Guides");
   lines.push("");

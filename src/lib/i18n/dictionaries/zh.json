@@ -93,9 +93,8 @@
     ]
   },
   "perSize": {
-    "title": "Minecraft {d}x{d} {shape} — {blocks}个方块",
-    "titleEllipsoid": "Minecraft {shape} {w}×{h}×{dp}",
-    "desc": "获取 Minecraft {d}x{d} {shape} 的精确方块图案。需要 {blocks} 个方块——适用于 Java 和基岩版。",
+    "title": "Minecraft {dimensions} {shape} — {blocks}个方块",
+    "desc": "获取 Minecraft {dimensions} {shape} 的精确方块图案。需要 {blocks} 个方块——适用于 Java 和基岩版。",
     "blocks": "个方块",
     "layer": "层",
     "openTool": "在生成器中打开",

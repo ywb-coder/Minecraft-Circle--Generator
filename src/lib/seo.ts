@@ -59,6 +59,10 @@ export const INDEXABLE_SHAPE_PATHS: ReadonlySet<string> = new Set([
   "/ellipsoid/21/15/9",
 ]);
 
+export const INDEXABLE_SHAPE_PATH_COUNT = INDEXABLE_SHAPE_PATHS.size;
+export const INDEXABLE_SHAPE_PAGE_COUNT =
+  INDEXABLE_SHAPE_PATH_COUNT * HREFLANG_LOCALES.length;
+
 export function isIndexableShapePath(path: string): boolean {
   const normalized = `/${path.replace(/^\/+/, "").replace(/\/+$/, "")}`;
   return INDEXABLE_SHAPE_PATHS.has(normalized);

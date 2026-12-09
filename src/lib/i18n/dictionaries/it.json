@@ -93,9 +93,8 @@
     ]
   },
   "perSize": {
-    "title": "Minecraft {d}x{d} {shape} — {blocks} blocchi",
-    "titleEllipsoid": "Minecraft {shape} {w}×{h}×{dp}",
-    "desc": "Ottieni il modello esatto di blocchi per un {shape} Minecraft {d}x{d}. {blocks} blocchi necessari — funziona in Java e Bedrock.",
+    "title": "Minecraft {dimensions} {shape} — {blocks} blocchi",
+    "desc": "Ottieni il modello esatto di blocchi per un {shape} Minecraft {dimensions}. {blocks} blocchi necessari — funziona in Java e Bedrock.",
     "blocks": "blocchi",
     "layer": "Livello",
     "openTool": "Apri nel generatore",

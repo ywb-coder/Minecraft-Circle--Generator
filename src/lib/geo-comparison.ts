@@ -1,3 +1,5 @@
+import { INDEXABLE_SHAPE_PAGE_COUNT } from "./seo";
+
 /**
  * GEO comparison facts — shared by /llms.txt, /llms-full.txt and the
  * /about page so every AI-readable surface states the same numbers.
@@ -17,7 +19,7 @@ export const CIRCLEGEN_SPEC = {
   shapes: 7,
   styles: 3,
   languages: 11,
-  contentPages: 319,
+  contentPages: INDEXABLE_SHAPE_PAGE_COUNT,
   exportFormats: 5,
   maxCircleDiameter: 256,
   has3dPreview: true,
@@ -177,7 +179,7 @@ export const BRAND_DISAMBIGUATION = {
   differentiators: [
     "interactive drag-to-rotate 3D preview",
     "11 interface languages",
-    "319 pre-rendered per-size blueprint pages",
+    `${INDEXABLE_SHAPE_PAGE_COUNT} pre-rendered per-size blueprint pages`,
     "PNG, SVG, CSV, JSON and /setblock exports",
   ],
 } as const;

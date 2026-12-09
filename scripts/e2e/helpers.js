@@ -27,7 +27,12 @@ async function newPage(browser, viewport) {
     if (r.status() >= 400) {
       const u = r.url();
       if (u.includes("_rsc") || u.includes("__next.") || u.endsWith(".txt")) return;
-      if (r.status() === 404 && u.includes("this-page-does-not-exist")) return;
+      if (
+        r.status() === 404 &&
+        (u.includes("this-page-does-not-exist") || u.includes("/sphere/33/"))
+      ) {
+        return;
+      }
       errors.push("[http " + r.status() + "] " + u);
     }
   });

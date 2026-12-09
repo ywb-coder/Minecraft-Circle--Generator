@@ -93,9 +93,8 @@
     ]
   },
   "perSize": {
-    "title": "Minecraft {d}x{d} {shape} — {blocks} блоков",
-    "titleEllipsoid": "Minecraft {shape} {w}×{h}×{dp}",
-    "desc": "Получите точный паттерн блоков для {shape} Minecraft {d}x{d}. Нужно {blocks} блоков — работает в Java и Bedrock.",
+    "title": "Minecraft {dimensions} {shape} — {blocks} блоков",
+    "desc": "Получите точный паттерн блоков для {shape} Minecraft {dimensions}. Нужно {blocks} блоков — работает в Java и Bedrock.",
     "blocks": "блоков",
     "layer": "Слой",
     "openTool": "Открыть в генераторе",

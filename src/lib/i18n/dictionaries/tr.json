@@ -93,9 +93,8 @@
     ]
   },
   "perSize": {
-    "title": "Minecraft {d}x{d} {shape} — {blocks} blok",
-    "titleEllipsoid": "Minecraft {shape} {w}×{h}×{dp}",
-    "desc": "Minecraft {d}x{d} {shape} için tam blok desenini alın. {blocks} blok gerekli — Java ve Bedrock'ta çalışır.",
+    "title": "Minecraft {dimensions} {shape} Şablonu — {blocks} Blok",
+    "desc": "Minecraft {dimensions} {shape} için tam blok desenini alın. {blocks} blok gerekli — Java ve Bedrock'ta çalışır.",
     "blocks": "blok",
     "layer": "Katman",
     "openTool": "Oluşturucuda aç",
