@@ -6,9 +6,9 @@ type MetadataOverride = { title: string; description?: string };
  */
 const OVERRIDES: Record<string, MetadataOverride> = {
   "/": {
-    title: "Minecraft Circle Generator - Block-by-Block Blueprints",
+    title: "Minecraft Circle Generator: Free Block Blueprints",
     description:
-      "Generate exact Minecraft circle, oval, sphere and dome blueprints. Copy blocks, export PNG or SVG, or use /setblock. Free for Java and Bedrock.",
+      "Use this free Minecraft circle generator for block-by-block circles, ovals, spheres and domes. Copy blocks or export PNG and /setblock for Java and Bedrock.",
   },
   "/fr/": {
     title: "Générateur de Cercle Minecraft - Plan Bloc par Bloc",

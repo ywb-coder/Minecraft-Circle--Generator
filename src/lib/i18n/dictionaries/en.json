@@ -7,8 +7,8 @@
     "faq": "FAQ"
   },
   "hero": {
-    "title": "Build Perfect Circles in Minecraft",
-    "subtitle": "Generate block-by-block blueprints for circles, ovals, spheres, and domes — with live preview, build order animation, and PNG downloads for Java and Bedrock."
+    "title": "Minecraft Circle Generator",
+    "subtitle": "Build perfect circles, ovals, spheres, and domes with block-by-block blueprints, live 3D preview, build order, and PNG downloads for Java and Bedrock."
   },
   "home": {
     "answerTitle": "What is a Minecraft circle generator?",
@@ -219,8 +219,8 @@
     "close": "Close"
   },
   "meta": {
-    "title": "Minecraft Circle Generator — Free Block Blueprints",
-    "description": "Generate pixel-perfect Minecraft circles, ovals, spheres and domes block by block. Pick 5–256 blocks, preview in 3D, download PNG. Free, no account."
+    "title": "Minecraft Circle Generator: Free Block Blueprints",
+    "description": "Use this free Minecraft circle generator for block-by-block circles, ovals, spheres and domes. Copy blocks or export PNG and /setblock for Java and Bedrock."
   },
   "hub": {
     "allSizes": "all sizes",

@@ -11,6 +11,20 @@ module.exports = async function main() {
     const e0 = errAt();
 
     await open(dpage, "/");
+    check(
+      "03 home H1 targets Minecraft Circle Generator",
+      (await dpage.locator("h1").first().textContent())?.trim() ===
+        "Minecraft Circle Generator"
+    );
+    check(
+      "03 home description includes target phrase",
+      (
+        (await dpage
+          .locator('meta[name="description"]')
+          .first()
+          .getAttribute("content")) || ""
+      ).includes("Minecraft circle generator")
+    );
     await shot(dpage, "03-desktop-home");
 
     const h1Font = await dpage
