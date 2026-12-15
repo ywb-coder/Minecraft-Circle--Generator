@@ -13,6 +13,10 @@ const eslintConfig = defineConfig([
     "build/**",
     "next-env.d.ts",
     "scripts/**/*.js",
+    // Stale builds and one-off node scripts kept for reference:
+    ".next-*/**",
+    "out-*/**",
+    "check-links.cjs",
   ]),
 ]);
 

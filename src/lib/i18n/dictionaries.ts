@@ -23,6 +23,7 @@ export interface Dictionary {
     sourcesTitle: string;
     sourcesIntro: string;
     howToTitle: string;
+    howToIntro: string;
     howTo: string[];
   };
   tool: {
@@ -82,6 +83,7 @@ export interface Dictionary {
   };
   sizeGuide: {
     title: string;
+    intro: string;
     entries: { size: string; use: string }[];
   };
   perSize: {
@@ -104,6 +106,7 @@ export interface Dictionary {
     difference: string;
     definition: string;
     howToTitle: string;
+    howToIntro: string;
     stepsByShape: {
       circle: string[];
       sphere: string[];
@@ -115,6 +118,7 @@ export interface Dictionary {
     materials: {
       title: string;
       intro: string;
+      summary: string;
       blocks: string;
       stacks: string;
       time: string;
@@ -143,6 +147,7 @@ export interface Dictionary {
   };
   faq: {
     title: string;
+    intro: string;
     items: { q: string; a: string }[];
   };
   footer: {

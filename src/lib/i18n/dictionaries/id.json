@@ -8,21 +8,22 @@
   },
   "hero": {
     "title": "Bangun Lingkaran Sempurna di Minecraft",
-    "subtitle": "Buat cetak biru blok demi blok untuk lingkaran, oval, bola, dan kubah — dengan pratinjau langsung, animasi urutan bangun, dan unduhan PNG untuk Java dan Bedrock."
+    "subtitle": "CircleGen adalah generator lingkaran Minecraft gratis yang mengubah diameter 5 hingga 256 blok menjadi cetak biru per blok untuk lingkaran, oval, bola, dan kubah — dengan pratinjau 3D, urutan bangun, dan unduhan PNG untuk Java dan Bedrock."
   },
   "home": {
     "answerTitle": "Apa itu pembuat lingkaran Minecraft?",
     "answer1": "Pembuat lingkaran Minecraft adalah alat online gratis yang mengubah diameter apa pun menjadi cetak biru piksel blok demi blok yang bisa langsung Anda salin ke dalam game. Pilih ukuran 5 hingga 256 blok dan bentuk, lalu generator menggambar kisi yang tepat - setiap baris, setiap blok - untuk lingkaran, oval, bola, kubah, dan busur di Java dan Bedrock.",
     "answer2": "Generator menggunakan matematika lingkaran diskret yang sama dengan algoritme titik tengah, itulah sebabnya diameter ganjil selalu menghasilkan cincin yang rapi dan simetris. Tanpa unduhan, tanpa akun, dan cetak birunya selalu gratis.",
     "sourcesTitle": "Sumber",
-    "sourcesIntro": "Generator didasarkan pada rendering lingkaran diskret standar, didokumentasikan oleh referensi publik berikut:",
+    "sourcesIntro": "CircleGen adalah generator lingkaran Minecraft gratis berdasarkan matematika lingkaran diskret yang dijelaskan di Wikipedia dan Minecraft Wiki. Setiap jumlah blok diperiksa terhadap referensi publik ini pada 2026:",
     "howToTitle": "Cara pakai",
     "howTo": [
       "Pilih bentuk dan ukuran - angka ganjil memberi blok tengah yang sebenarnya.",
       "Salin cetak biru blok demi blok atau gunakan mode pembangun untuk setiap langkah.",
       "Ekspor PNG, SVG, atau salin perintah /setblock dengan koordinat dunia Anda.",
       "Untuk bola, kubah, torus, dan elipsoida, bangun satu lapisan sekaligus dari bawah ke atas."
-    ]
+    ],
+    "howToIntro": "Membangun lingkaran di Minecraft adalah proses empat langkah: pilih diameter ganjil, salin cetak biru blok demi blok, pasang bloknya, lalu ekspor PNG atau perintah /setblock."
   },
   "tool": {
     "diameter": "Diameter",
@@ -82,15 +83,40 @@
   "sizeGuide": {
     "title": "Ukuran umum dan kegunaannya",
     "entries": [
-      { "size": "15", "use": "Dasar air mancur" },
-      { "size": "21", "use": "Menara kecil" },
-      { "size": "25", "use": "Kolam atau kolam taman" },
-      { "size": "33", "use": "Menara atau elemen taman besar" },
-      { "size": "41", "use": "Menara kastil" },
-      { "size": "49", "use": "Menara besar" },
-      { "size": "65", "use": "Bangunan raksasa: koloseum, aula berkubah" },
-      { "size": "101", "use": "Bangunan mega: stadion, kuil besar" }
-    ]
+      {
+        "size": "15",
+        "use": "Dasar air mancur"
+      },
+      {
+        "size": "21",
+        "use": "Menara kecil"
+      },
+      {
+        "size": "25",
+        "use": "Kolam atau kolam taman"
+      },
+      {
+        "size": "33",
+        "use": "Menara atau elemen taman besar"
+      },
+      {
+        "size": "41",
+        "use": "Menara kastil"
+      },
+      {
+        "size": "49",
+        "use": "Menara besar"
+      },
+      {
+        "size": "65",
+        "use": "Bangunan raksasa: koloseum, aula berkubah"
+      },
+      {
+        "size": "101",
+        "use": "Bangunan mega: stadion, kuil besar"
+      }
+    ],
+    "intro": "Berikut ukuran lingkaran Minecraft yang paling sering dibangun pada 2026: 15 blok adalah dasar air mancur, 33 adalah menara, 65 adalah bangunan besar, dan 101 adalah stadion. Semua diameter ganjil 5 hingga 255 berfungsi di generator."
   },
   "perSize": {
     "title": "Minecraft {dimensions} {shape} — {blocks} blok",
@@ -115,11 +141,11 @@
     "usageTitle": "Apa yang bisa dibangun",
     "usageIntro": "{shape} {d} blok cocok untuk:",
     "faqQ1": "Berapa banyak blok dalam {shape} Minecraft {d} blok?",
-    "faqA1": "Garis luar {shape} Minecraft {d} blok menggunakan {blocks} blok.",
+    "faqA1": "Cetak biru {shape} Minecraft {d} blok memakai {blocks} blok. Itu sama dengan {stacks} tumpukan isi 64, dan memasangnya membutuhkan sekitar {time} menit di Java atau Bedrock.",
     "faqQ2": "Apa yang bisa saya bangun dengan {shape} {d} blok?",
-    "faqA2": "Ini ukuran populer untuk {use} - lihat panduan ukuran untuk ide lainnya.",
+    "faqA2": "Bentuk {shape} {d} blok cocok untuk {use}. Bandingkan ukuran di tabel atas sebelum membangun: satu ukuran lebih besar menambah satu cincin blok penuh.",
     "faqQ3": "Apakah cetak biru berfungsi di Java dan Bedrock?",
-    "faqA3": "Ya - semua cetak biru berfungsi sama di edisi Java dan Bedrock.",
+    "faqA3": "Ya. Java Edition dan Bedrock Edition memakai kisi blok yang sama, jadi cetak biru {shape} {d} blok ini menempatkan {blocks} blok yang sama di kedua versi.",
     "setblockTitle": "Salin sebagai perintah /setblock",
     "setblockBody": "Buka generator dan tekan Salin /setblock untuk mengubah setiap blok menjadi perintah Minecraft. Tambahkan koordinat dunia Anda dan seluruh {shape} akan berada tepat di tempat yang Anda inginkan.",
     "thicknessTip": "Butuh dinding lebih tebal? Atur ketebalan garis luar ke 3-6: cincin {d} blok dengan garis luar tebal jauh lebih kokoh untuk tembok dan pangkalan.",
@@ -182,22 +208,52 @@
         "oval": "Sumbu panjang dan pendek menentukan tampilannya - perbedaan yang lebih besar menghasilkan oval yang lebih datar dan lebih memanjang.",
         "torus": "Cincin dalam menggunakan lebih sedikit blok daripada tabung luar, jadi rencanakan dulu ukuran lubangnya.",
         "ellipsoid": "Ketiga sumbunya berbeda - cincin terlebar horizontal, sementara sumbu tinggi dan kedalaman membentuk sisanya."
-      }
-    }
+      },
+      "summary": "Proyek {shape} Minecraft {d} blok adalah proyek {blocks} blok: kamu butuh {stacks} tumpukan isi 64 dan sekitar {time} menit untuk memasangnya."
+    },
+    "howToIntro": "Membangun {shape} Minecraft {d} blok adalah proses lima langkah: total {blocks} blok dan sekitar {time} menit untuk memasangnya."
   },
   "faq": {
     "title": "Pertanyaan yang sering diajukan",
     "items": [
-      { "q": "Bagaimana cara membangun lingkaran di Minecraft?", "a": "Pilih diameter, salin cetak biru dari kisi, lalu pasang blok satu per satu. Mulai dari blok tengah dan bekerja ke luar untuk hasil yang sempurna." },
-      { "q": "Ukuran lingkaran apa yang harus saya gunakan?", "a": "Lingkaran kecil (5-15 blok) cocok untuk air mancur dan jendela, 21-49 untuk menara dan ruangan, dan di atas 65 untuk bangunan raksasa seperti stadion dan koloseum." },
-      { "q": "Apakah cetak biru berfungsi untuk Java dan Bedrock?", "a": "Ya. Kisi menunjukkan posisi blok, jadi berfungsi sama di edisi Java dan edisi Bedrock." },
-      { "q": "Bagaimana cara membangun bola atau kubah?", "a": "Pindah ke tab bola atau kubah dan gunakan penggeser lapisan untuk melihat setiap irisan dari bawah ke atas. Bangun satu lapisan pada satu waktu." },
-      { "q": "Bisakah saya menyalin perintah /setblock?", "a": "Ya - tekan Salin /setblock untuk mengubah setiap blok menjadi perintah dengan koordinat dunia Anda. Gunakan Salin semua lapisan untuk bola, kubah, torus, dan elipsoida." },
-      { "q": "Apa itu mode pembangun?", "a": "Mode pembangun mengubah cetak biru menjadi panduan langkah demi langkah: tandai blok dengan klik, maju dengan Berikutnya/Sebelumnya, atau tekan Putar untuk otomatis." },
-      { "q": "Berapa blok dalam lingkaran Minecraft 21 blok?", "a": "Lingkaran Minecraft 21 blok menggunakan 56 blok." },
-      { "q": "Berapa blok dalam lingkaran Minecraft 33 blok?", "a": "Lingkaran Minecraft 33 blok menggunakan 112 blok." },
-      { "q": "Berapa blok dalam lingkaran Minecraft 101 blok?", "a": "Lingkaran Minecraft 101 blok menggunakan 316 blok." }
-    ]
+      {
+        "q": "Bagaimana cara membangun lingkaran di Minecraft?",
+        "a": "Pilih diameter, salin cetak biru dari kisi, lalu pasang blok satu per satu. Mulai dari blok tengah dan bekerja ke luar untuk hasil yang sempurna."
+      },
+      {
+        "q": "Ukuran lingkaran apa yang harus saya gunakan?",
+        "a": "Lingkaran kecil (5-15 blok) cocok untuk air mancur dan jendela, 21-49 untuk menara dan ruangan, dan di atas 65 untuk bangunan raksasa seperti stadion dan koloseum."
+      },
+      {
+        "q": "Apakah cetak biru berfungsi untuk Java dan Bedrock?",
+        "a": "Ya. Kisi menunjukkan posisi blok, jadi berfungsi sama di edisi Java dan edisi Bedrock."
+      },
+      {
+        "q": "Bagaimana cara membangun bola atau kubah?",
+        "a": "Pindah ke tab bola atau kubah dan gunakan penggeser lapisan untuk melihat setiap irisan dari bawah ke atas. Bangun satu lapisan pada satu waktu."
+      },
+      {
+        "q": "Bisakah saya menyalin perintah /setblock?",
+        "a": "Ya - tekan Salin /setblock untuk mengubah setiap blok menjadi perintah dengan koordinat dunia Anda. Gunakan Salin semua lapisan untuk bola, kubah, torus, dan elipsoida."
+      },
+      {
+        "q": "Apa itu mode pembangun?",
+        "a": "Mode pembangun mengubah cetak biru menjadi panduan langkah demi langkah: tandai blok dengan klik, maju dengan Berikutnya/Sebelumnya, atau tekan Putar untuk otomatis."
+      },
+      {
+        "q": "Berapa blok dalam lingkaran Minecraft 21 blok?",
+        "a": "Lingkaran Minecraft 21 blok menggunakan 56 blok."
+      },
+      {
+        "q": "Berapa blok dalam lingkaran Minecraft 33 blok?",
+        "a": "Lingkaran Minecraft 33 blok menggunakan 112 blok."
+      },
+      {
+        "q": "Berapa blok dalam lingkaran Minecraft 101 blok?",
+        "a": "Lingkaran Minecraft 101 blok menggunakan 316 blok."
+      }
+    ],
+    "intro": "Generator lingkaran Minecraft adalah alat online yang mengubah diameter menjadi cetak biru per blok. Berikut pertanyaan yang paling sering diajukan pemain:"
   },
   "footer": {
     "tagline": "Cetak biru lingkaran, oval, bola, dan kubah Minecraft gratis.",

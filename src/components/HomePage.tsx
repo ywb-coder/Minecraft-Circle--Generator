@@ -1,4 +1,4 @@
-﻿import Link from "@/components/StaticLink";
+import Link from "@/components/StaticLink";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale, type Locale } from "@/lib/i18n/locales";
 import {
@@ -11,7 +11,6 @@ import { HREFLANG_MAP } from "@/lib/config";
 import { HUB_SHAPES } from "@/lib/seo";
 import { SCHEMA_IDS, organizationSchema, websiteSchema } from "@/lib/schema-entities";
 import LangSync from "./LangSync";
-import LangSwitcher from "./LangSwitcher";
 import CircleTool from "./tool/CircleTool";
 import SizeGuideTable from "./tool/SizeGuideTable";
 import SpanishGuide from "./SpanishGuide";
@@ -108,7 +107,6 @@ export default function HomePage({
             <a href="#faq" className="hidden font-pixel text-[10px] text-ink hover:text-accent sm:inline">
               {dict.nav.faq}
             </a>
-            <LangSwitcher locale={locale} />
           </nav>
         </div>
       </header>
@@ -158,14 +156,7 @@ export default function HomePage({
         </section>
 
         <section className="mx-auto max-w-5xl px-4 pb-16">
-          <SizeGuideTable dict={dict} />
-        </section>
-
-        <section className="mx-auto max-w-5xl px-4 pb-16">
-          <h2 className="font-pixel text-sm text-ink pixel-shadow">
-            {dict.sizeGuide.title}
-          </h2>
-          <div className="mt-6 flex flex-wrap items-center gap-6">
+          <div className="flex flex-wrap items-center gap-6">
             <Link
               href={`${langPath}circle/33/`}
               className="shrink-0 border-2 border-mc-border bg-panel-2"
@@ -175,7 +166,8 @@ export default function HomePage({
                 alt="Minecraft circle blueprint — 33 block diameter"
                 width={449}
                 height={449}
-                loading="lazy"
+                loading="eager"
+                decoding="async"
                 className="h-36 w-36"
               />
             </Link>
@@ -201,6 +193,9 @@ export default function HomePage({
             <h2 className="font-pixel text-sm text-ink pixel-shadow">
               {dict.home.howToTitle}
             </h2>
+            <p className="mt-3 text-sm leading-7 text-muted">
+              {dict.home.howToIntro}
+            </p>
             <ol className="mt-4 flex flex-col gap-3">
               {dict.home.howTo.map((step, i) => (
                 <li key={i} className="flex items-baseline gap-3 text-sm leading-7 text-ink">
@@ -257,12 +252,13 @@ export default function HomePage({
           <h2 className="font-pixel text-sm text-ink pixel-shadow">
             {dict.faq.title}
           </h2>
+          <p className="mt-3 text-sm leading-7 text-muted">{dict.faq.intro}</p>
           <div className="mt-6 flex flex-col gap-6">
             {dict.faq.items.map((item, i) => (
               <div key={i}>
-                <h3 className="font-pixel text-[10px] leading-relaxed text-accent">
+                <p className="font-pixel text-[10px] leading-relaxed text-accent">
                   {item.q}
-                </h3>
+                </p>
                 <p className="mt-2 text-sm leading-6 text-muted">{item.a}</p>
               </div>
             ))}

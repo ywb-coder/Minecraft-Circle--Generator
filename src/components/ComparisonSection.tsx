@@ -20,7 +20,7 @@ import {
  */
 export default function ComparisonSection({
   heading = "How CircleGen compares",
-  intro = "Specs below come from each tool's own published documentation, checked November 2026. We list where the other tools are stronger too — the comparison is only useful if it is accurate.",
+  intro = "CircleGen is a free Minecraft circle blueprint generator at pixelcircle.online. The comparison below puts it next to six other tools using each tool's own published documentation, checked November 2026 — including where the other tools are stronger, because the comparison is only useful if it is accurate.",
 }: {
   heading?: string;
   intro?: string;
@@ -110,6 +110,14 @@ export default function ComparisonSection({
         <h3 className="font-pixel text-[10px] text-cyan">
           Where the other tools are stronger
         </h3>
+        <p className="mt-3 text-sm leading-7 text-ink">
+          For example, Godlike.Host is a stronger choice for huge builds: it
+          reaches 512 blocks and exports .schem files for WorldEdit, while
+          CircleGen caps circles at 256 blocks and has no .schem export.
+          Plotz is a stronger option for quick decorating because it adds
+          building presets and a print view. Every figure was checked
+          against the tools&apos; own documentation in 2026.
+        </p>
         <ul className="mt-3 list-disc pl-6 text-sm leading-7 text-ink">
           <li>
             Godlike.Host and Mcgic reach 512 blocks and export .schem files

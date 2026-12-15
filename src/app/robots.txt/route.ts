@@ -1,4 +1,3 @@
-import type { MetadataRoute } from "next";
 import { SITE_URL } from "@/lib/config";
 
 export const dynamic = "force-static";
@@ -9,6 +8,10 @@ export const dynamic = "force-static";
  * `OAI-SearchBot` and `ChatGPT-User` are what surface pages inside ChatGPT
  * answers, and `GPTBot`/`PerplexityBot` feed the assistants' indexes — these
  * are first-class acquisition channels for this site.
+ *
+ * `Content-Signal` is a preference (Cloudflare Content Signals Policy, IETF
+ * draft), not enforcement, and Google Search does not act on it. It states
+ * that search indexing, AI input and model training are all welcome.
  */
 const AI_AGENTS = [
   "GPTBot", // OpenAI training crawler
@@ -23,12 +26,19 @@ const AI_AGENTS = [
   "Diffbot", // Diffbot AI index
 ];
 
-export default function robots(): MetadataRoute.Robots {
-  return {
-    rules: [
-      { userAgent: "*", allow: "/" },
-      ...AI_AGENTS.map((userAgent) => ({ userAgent, allow: "/" })),
-    ],
-    sitemap: `${SITE_URL}/sitemap.xml`,
-  };
+const CONTENT_SIGNAL = "search=yes, ai-input=yes, ai-train=yes";
+
+export function GET(): Response {
+  const lines: string[] = [];
+  for (const agent of ["*", ...AI_AGENTS]) {
+    lines.push(`User-Agent: ${agent}`);
+    lines.push("Allow: /");
+    lines.push(`Content-Signal: ${CONTENT_SIGNAL}`);
+    lines.push("");
+  }
+  lines.push(`Sitemap: ${SITE_URL}/sitemap.xml`);
+  lines.push("");
+  return new Response(lines.join("\n"), {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
 }

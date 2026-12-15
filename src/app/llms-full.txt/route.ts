@@ -1,4 +1,4 @@
-import { HREFLANG_LOCALES, SITE_URL } from "@/lib/config";
+import { HREFLANG_LOCALES, SITE_EMAIL, SITE_URL } from "@/lib/config";
 import { generateShape } from "@/lib/shapes";
 import { getShapeFacts, SHAPE_DEFINITIONS } from "@/lib/shape-facts";
 import {
@@ -271,9 +271,28 @@ export async function GET(): Promise<Response> {
   lines.push("");
   lines.push("## Languages");
   lines.push("");
-  lines.push(
-    `English (${SITE_URL}/), Spanish (${SITE_URL}/es/), Russian (${SITE_URL}/ru/), German (${SITE_URL}/de/), French (${SITE_URL}/fr/), Italian (${SITE_URL}/it/), Portuguese (${SITE_URL}/pt/), Turkish (${SITE_URL}/tr/), Polish (${SITE_URL}/pl/), Indonesian (${SITE_URL}/id/), Chinese (${SITE_URL}/zh/)`
-  );
+  const languageRows: [string, string][] = [
+    ["English", `${SITE_URL}/`],
+    ["Spanish", `${SITE_URL}/es/`],
+    ["Russian", `${SITE_URL}/ru/`],
+    ["German", `${SITE_URL}/de/`],
+    ["French", `${SITE_URL}/fr/`],
+    ["Italian", `${SITE_URL}/it/`],
+    ["Portuguese", `${SITE_URL}/pt/`],
+    ["Turkish", `${SITE_URL}/tr/`],
+    ["Polish", `${SITE_URL}/pl/`],
+    ["Indonesian", `${SITE_URL}/id/`],
+    ["Chinese", `${SITE_URL}/zh/`],
+  ];
+  for (const [label, url] of languageRows) {
+    lines.push(`- [${label}](${url}): localized generator, hubs and size blueprints`);
+  }
+  lines.push("");
+  lines.push("## Contact");
+  lines.push("");
+  lines.push(`- [Contact page](${SITE_URL}/contact/): questions, corrections and feedback`);
+  lines.push(`- [About CircleGen](${SITE_URL}/about/): methodology, editorial standards and sources`);
+  lines.push(`- [Email](mailto:${SITE_EMAIL}): ${SITE_EMAIL}`);
   lines.push("");
   lines.push("## Generator size reference");
   lines.push("");

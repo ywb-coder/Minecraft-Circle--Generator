@@ -1,6 +1,7 @@
 import Link from "@/components/StaticLink";
+import LanguageLinks from "@/components/LanguageLinks";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
-import type { Locale } from "@/lib/i18n/locales";
+import { defaultLocale, type Locale } from "@/lib/i18n/locales";
 import { CONTENT_UPDATED, SITE_EMAIL } from "@/lib/config";
 import { blogIndexPath, hasBlog } from "@/lib/blog-content";
 
@@ -28,12 +29,13 @@ export default function SiteFooter({
           <Link href="/terms/" className="pixel-link text-sm">
             {dict.footer.terms}
           </Link>
-          {hasBlog(locale) && (
+          {(locale === defaultLocale || hasBlog(locale)) && (
             <Link href={blogIndexPath(locale)} className="pixel-link text-sm">
               {dict.footer.blog}
             </Link>
           )}
         </nav>
+        <LanguageLinks locale={locale} />
         <p className="font-pixel text-[10px] text-ink">
           © {new Date().getFullYear()} {dict.siteName}
         </p>
