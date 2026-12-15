@@ -8,21 +8,22 @@
   },
   "hero": {
     "title": "Minecraft'ta Mükemmel Daireler İnşa Edin",
-    "subtitle": "Daireler, ovaller, küreler ve kubbeler için blok blok planlar oluşturun — canlı önizleme, inşa sırası animasyonu ve Java ile Bedrock için PNG indirmeleriyle."
+    "subtitle": "CircleGen, 5 ile 256 blok arasındaki her çapı daireler, ovaller, küreler ve kubbeler için blok blok bir plana dönüştüren ücretsiz bir Minecraft daire oluşturucudur — 3D önizleme, inşa sırası ve Java ile Bedrock için PNG indirmeleriyle."
   },
   "home": {
     "answerTitle": "Minecraft daire oluşturucu nedir?",
     "answer1": "Minecraft daire oluşturucu, herhangi bir çapı doğrudan oyuna kopyalayabileceğiniz blok blok piksel planına dönüştüren ücretsiz bir çevrimiçi araçtır. 5 ile 256 blok arasında bir boyut ve bir şekil seçin; oluşturucu daireler, ovaller, küreler, kubbeler ve yaylar için tam ızgarayı - her satırı, her bloğu - Java ve Bedrock'ta çizer.",
     "answer2": "Oluşturucu, orta nokta daire algoritmasıyla aynı ayrık daire matematiğini kullanır; bu yüzden tek sayılı çaplar her zaman temiz ve simetrik bir halka üretir. İndirme yok, hesap yok ve plan her zaman ücretsizdir.",
     "sourcesTitle": "Kaynaklar",
-    "sourcesIntro": "Oluşturucu, aşağıdaki herkese açık referanslarla belgelenen standart ayrık daire çizimine dayanır:",
+    "sourcesIntro": "CircleGen, Wikipedia ve Minecraft Wiki'de anlatılan kesikli daire matematiğine dayanan ücretsiz bir Minecraft daire oluşturucudur. Her blok sayısı 2026'da bu herkese açık kaynaklarla karşılaştırıldı:",
     "howToTitle": "Nasıl kullanılır",
     "howTo": [
       "Bir şekil ve boyut seçin - tek sayılar gerçek bir merkez blok verir.",
       "Planı blok blok kopyalayın veya her yerleşimi adım adım görmek için Oluşturucu modunu kullanın.",
       "PNG, SVG dışa aktarın veya dünya koordinatlarınızla /setblock komutlarını kopyalayın.",
       "Küreler, kubbeler, halkalar ve elipsoitler için her katmanı aşağıdan yukarıya inşa edin."
-    ]
+    ],
+    "howToIntro": "Minecraft'ta bir daire inşa etmek dört adımlı bir süreçtir: tek bir çap seçin, planı blok blok kopyalayın, blokları yerleştirin ve ardından PNG veya /setblock komutlarını dışa aktarın."
   },
   "tool": {
     "diameter": "Çap",
@@ -82,15 +83,40 @@
   "sizeGuide": {
     "title": "Yaygın boyutlar ve kullanım alanları",
     "entries": [
-      { "size": "15", "use": "Çeşme tabanı" },
-      { "size": "21", "use": "Küçük kule" },
-      { "size": "25", "use": "Gölet veya bahçe havuzu" },
-      { "size": "33", "use": "Kule veya büyük bahçe öğesi" },
-      { "size": "41", "use": "Kale kulesi" },
-      { "size": "49", "use": "Büyük kule" },
-      { "size": "65", "use": "Dev yapı: koltuk amfi, kubbeli salon" },
-      { "size": "101", "use": "Mega yapı: stadyum, büyük tapınak" }
-    ]
+      {
+        "size": "15",
+        "use": "Çeşme tabanı"
+      },
+      {
+        "size": "21",
+        "use": "Küçük kule"
+      },
+      {
+        "size": "25",
+        "use": "Gölet veya bahçe havuzu"
+      },
+      {
+        "size": "33",
+        "use": "Kule veya büyük bahçe öğesi"
+      },
+      {
+        "size": "41",
+        "use": "Kale kulesi"
+      },
+      {
+        "size": "49",
+        "use": "Büyük kule"
+      },
+      {
+        "size": "65",
+        "use": "Dev yapı: koltuk amfi, kubbeli salon"
+      },
+      {
+        "size": "101",
+        "use": "Mega yapı: stadyum, büyük tapınak"
+      }
+    ],
+    "intro": "2026'da en çok inşa edilen Minecraft daire boyutları şunlardır: 15 blok bir çeşme tabanı, 33 bir kule, 65 dev bir yapı ve 101 bir stadyumdur. 5 ile 255 arasındaki tüm tek çaplar oluşturucuda çalışır."
   },
   "perSize": {
     "title": "Minecraft {dimensions} {shape} Şablonu — {blocks} Blok",
@@ -115,11 +141,11 @@
     "usageTitle": "Ne inşa edebilirsiniz",
     "usageIntro": "{d} blokluk {shape} şunlar için uygundur:",
     "faqQ1": "{d} blokluk Minecraft {shape} kaç blok içerir?",
-    "faqA1": "{d} blokluk Minecraft {shape} dış hattı {blocks} blok kullanır.",
+    "faqA1": "{d} blokluk bir {shape} Minecraft planı {blocks} blok kullanır. Bu {stacks} adet 64'lük istif demektir ve Java ya da Bedrock'ta yerleştirmek yaklaşık {time} dakika sürer.",
     "faqQ2": "{d} blokluk {shape} ile ne inşa edebilirim?",
-    "faqA2": "{use} için popüler bir boyuttur - daha fazla fikir için boyut rehberine bakın.",
+    "faqA2": "{d} blokluk bir {shape} {use} için iyi bir seçimdir. İnşa etmeden önce yukarıdaki tablodan yakın boyutları karşılaştırın; bir adım büyük boyut tam bir blok halkası ekler.",
     "faqQ3": "Planlar Java ve Bedrock'ta çalışıyor mu?",
-    "faqA3": "Evet - tüm planlar Java ve Bedrock sürümlerinde aynı şekilde çalışır.",
+    "faqA3": "Evet. Java Edition ve Bedrock Edition aynı blok ızgarasını kullanır; bu {d} blokluk {shape} planı her iki sürümde de aynı {blocks} bloğu yerleştirir.",
     "setblockTitle": "/setblock komutları olarak kopyala",
     "setblockBody": "Oluşturucuyu açın ve /setblock kopyala'ya basın; her blok bir Minecraft komutu olur. Dünya koordinatlarınızı ekleyin, {shape} tam istediğiniz yere otursun.",
     "thicknessTip": "Daha kalın bir duvar mı lazım? Dış hat kalınlığını 3-6 yapın - {d} blokluk kalın konturlu halka, kale duvarları için çok daha sağlamdır.",
@@ -182,22 +208,52 @@
         "oval": "Uzun ve kısa eksenler görünümü belirler - fark ne kadar büyükse oval o kadar basık ve uzun olur.",
         "torus": "İç halka, dış borudan daha az blok kullanır, bu yüzden önce delik boyutunu planlayın.",
         "ellipsoid": "Üç eksen de farklıdır - en geniş halka yataydır, yükseklik ve derinlik eksenleri ise geri kalanını şekillendirir."
-      }
-    }
+      },
+      "summary": "{d} blokluk bir Minecraft {shape} projesi {blocks} blokluk bir çalışmadır: {stacks} adet 64'lük istif ve yerleştirmek için yaklaşık {time} dakika gerekir."
+    },
+    "howToIntro": "{d} blokluk bir Minecraft {shape} inşa etmek beş adımlı bir süreçtir: toplam {blocks} blok ve yerleştirmek için yaklaşık {time} dakika."
   },
   "faq": {
     "title": "Sık sorulan sorular",
     "items": [
-      { "q": "Minecraft'ta daire nasıl inşa edilir?", "a": "Bir çap seçin, planı ızgaradan kopyalayın ve blokları tek tek yerleştirin. Merkez bloktan başlayıp dışa doğru ilerleyin; sonuç her zaman kusursuz olur." },
-      { "q": "Hangi daire boyutunu kullanmalıyım?", "a": "Küçük daireler (5-15 blok) çeşmeler ve pencereler için, 21-49 kuleler ve odalar için, 65 üzeri ise stadyum ve koltuk amfi gibi dev yapılar için uygundur." },
-      { "q": "Planlar Java ve Bedrock'ta çalışıyor mu?", "a": "Evet. Izgara blok konumlarını gösterir, bu yüzden Java ve Bedrock sürümlerinde aynı şekilde çalışır." },
-      { "q": "Küre veya kubbe nasıl inşa edilir?", "a": "Küre veya kubbe sekmesine geçin ve her katmanı aşağıdan yukarıya görmek için katman kaydırıcısını kullanın. Bir katmanı tek seferde inşa edin." },
-      { "q": "/setblock komutları kopyalayabilir miyim?", "a": "Evet - /setblock kopyala'ya basarak her bloğu dünya koordinatlarınızla komut olarak alabilirsiniz. Küreler, kubbeler, halkalar ve elipsoitler için Tüm katmanları kopyalayın." },
-      { "q": "Oluşturucu modu nedir?", "a": "Oluşturucu modu planı adım adım rehbere çevirir: blokları tıklayarak işaretleyin, Sonraki/Önceki ile ilerleyin veya Oynat ile otomatik ilerletin." },
-      { "q": "21 blok Minecraft dairesinde kaç blok var?", "a": "21 blok Minecraft dairesi 56 blok kullanır." },
-      { "q": "33 blok Minecraft dairesinde kaç blok var?", "a": "33 blok Minecraft dairesi 112 blok kullanır." },
-      { "q": "101 blok Minecraft dairesinde kaç blok var?", "a": "101 blok Minecraft dairesi 316 blok kullanır." }
-    ]
+      {
+        "q": "Minecraft'ta daire nasıl inşa edilir?",
+        "a": "Bir çap seçin, planı ızgaradan kopyalayın ve blokları tek tek yerleştirin. Merkez bloktan başlayıp dışa doğru ilerleyin; sonuç her zaman kusursuz olur."
+      },
+      {
+        "q": "Hangi daire boyutunu kullanmalıyım?",
+        "a": "Küçük daireler (5-15 blok) çeşmeler ve pencereler için, 21-49 kuleler ve odalar için, 65 üzeri ise stadyum ve koltuk amfi gibi dev yapılar için uygundur."
+      },
+      {
+        "q": "Planlar Java ve Bedrock'ta çalışıyor mu?",
+        "a": "Evet. Izgara blok konumlarını gösterir, bu yüzden Java ve Bedrock sürümlerinde aynı şekilde çalışır."
+      },
+      {
+        "q": "Küre veya kubbe nasıl inşa edilir?",
+        "a": "Küre veya kubbe sekmesine geçin ve her katmanı aşağıdan yukarıya görmek için katman kaydırıcısını kullanın. Bir katmanı tek seferde inşa edin."
+      },
+      {
+        "q": "/setblock komutları kopyalayabilir miyim?",
+        "a": "Evet - /setblock kopyala'ya basarak her bloğu dünya koordinatlarınızla komut olarak alabilirsiniz. Küreler, kubbeler, halkalar ve elipsoitler için Tüm katmanları kopyalayın."
+      },
+      {
+        "q": "Oluşturucu modu nedir?",
+        "a": "Oluşturucu modu planı adım adım rehbere çevirir: blokları tıklayarak işaretleyin, Sonraki/Önceki ile ilerleyin veya Oynat ile otomatik ilerletin."
+      },
+      {
+        "q": "21 blok Minecraft dairesinde kaç blok var?",
+        "a": "21 blok Minecraft dairesi 56 blok kullanır."
+      },
+      {
+        "q": "33 blok Minecraft dairesinde kaç blok var?",
+        "a": "33 blok Minecraft dairesi 112 blok kullanır."
+      },
+      {
+        "q": "101 blok Minecraft dairesinde kaç blok var?",
+        "a": "101 blok Minecraft dairesi 316 blok kullanır."
+      }
+    ],
+    "intro": "Minecraft daire oluşturucu, bir çapı blok blok plana dönüştüren çevrimiçi bir araçtır. Oyuncuların en çok sorduğu sorular şunlardır:"
   },
   "footer": {
     "tagline": "Minecraft için ücretsiz daire, oval, küre ve kubbe planları.",

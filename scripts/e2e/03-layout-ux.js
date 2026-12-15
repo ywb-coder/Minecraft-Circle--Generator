@@ -140,9 +140,12 @@ module.exports = async function main() {
     await shot(dpage, "03-about");
 
     await open(dpage, "/");
-    const lang = dpage.locator('select[aria-label="Language"]');
-    check("03 lang options 11", (await lang.locator("option").count()) === 11);
-    await Promise.all([dpage.waitForURL("**/zh/**"), lang.selectOption("zh")]);
+    const lang = dpage.locator('footer nav[aria-label="Language"] a');
+    check("03 lang links 11", (await lang.count()) === 11);
+    await Promise.all([
+      dpage.waitForURL("**/zh/**"),
+      dpage.locator('footer nav[aria-label="Language"] a[href="/zh/"]').click(),
+    ]);
     check("03 zh url", dpage.url().includes("/zh/"));
     await dpage.waitForTimeout(700);
     check(
@@ -196,7 +199,7 @@ module.exports = async function main() {
     await shot(mpage, "03-mobile-export");
     check(
       "03 mobile lang switch",
-      (await mpage.locator('select[aria-label="Language"]').count()) >= 1
+      (await mpage.locator('footer nav[aria-label="Language"] a').count()) >= 11
     );
     await shot(mpage, "03-mobile");
     check("03 mobile no new errors", errAt() === m0);

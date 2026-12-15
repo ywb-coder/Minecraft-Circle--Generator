@@ -10,12 +10,12 @@ import { pageSocialMetadata } from "@/lib/metadata";
 export const metadata: Metadata = {
   title: "About – Minecraft Circle Generator",
   description:
-    "About CircleGen, the free Minecraft circle generator: how the block-by-block blueprint algorithm works, our editorial standards, and the independent developer behind it.",
+    "About CircleGen, the free Minecraft circle generator: how the block-by-block blueprint algorithm works and the editorial standards behind every blueprint.",
   alternates: { canonical: `${SITE_URL}/about/` },
   ...pageSocialMetadata({
     title: "About – Minecraft Circle Generator",
     description:
-      "About CircleGen, the free Minecraft circle generator: how the block-by-block blueprint algorithm works, our editorial standards, and the independent developer behind it.",
+      "About CircleGen, the free Minecraft circle generator: how the block-by-block blueprint algorithm works and the editorial standards behind every blueprint.",
     path: "/about/",
     locale: defaultLocale,
     image: "/android-chrome-512x512.png",

@@ -1,4 +1,4 @@
-import { HREFLANG_LOCALES, SITE_URL } from "@/lib/config";
+import { HREFLANG_LOCALES, SITE_EMAIL, SITE_URL } from "@/lib/config";
 import { getShapeFacts } from "@/lib/shape-facts";
 import {
   INDEXABLE_SHAPE_PAGE_COUNT,
@@ -34,23 +34,25 @@ export async function GET(): Promise<Response> {
   lines.push("## Key facts");
   lines.push("");
   for (const d of CIRCLE_SIZES) {
-    lines.push(`- A ${d}-block circle outline uses ${circleBlocks(d)} blocks.`);
+    lines.push(
+      `- [A ${d}-block circle outline](${SITE_URL}/circle/${d}/): uses ${circleBlocks(d)} blocks.`
+    );
   }
   const sphere = getShapeFacts({ type: "sphere", d: 15 });
   lines.push(
-    `- A 15-block sphere uses ${sphere.blockCount} blocks across ${sphere.layerCount} layers.`
+    `- [A 15-block sphere](${SITE_URL}/sphere/15/): uses ${sphere.blockCount} blocks across ${sphere.layerCount} layers.`
   );
   const dome = getShapeFacts({ type: "dome", d: 15 });
   lines.push(
-    `- A 15-block dome uses ${dome.blockCount} blocks across ${dome.layerCount} layers.`
+    `- [A 15-block dome](${SITE_URL}/dome/15/): uses ${dome.blockCount} blocks across ${dome.layerCount} layers.`
   );
   const torus = getShapeFacts({ type: "torus", d: 21, t: 4 });
   lines.push(
-    `- A 21-block torus with a 4-block tube uses ${torus.blockCount} blocks across ${torus.layerCount} layers.`
+    `- [A 21-block torus with a 4-block tube](${SITE_URL}/torus/21/4/): uses ${torus.blockCount} blocks across ${torus.layerCount} layers.`
   );
   const ellipsoid = getShapeFacts({ type: "ellipsoid", w: 15, h: 11, dp: 7 });
   lines.push(
-    `- A 15x11x7 ellipsoid uses ${ellipsoid.blockCount} blocks across ${ellipsoid.layerCount} layers.`
+    `- [A 15x11x7 ellipsoid](${SITE_URL}/ellipsoid/15/11/7/): uses ${ellipsoid.blockCount} blocks across ${ellipsoid.layerCount} layers.`
   );
   lines.push("");
   lines.push("## Features");
@@ -67,11 +69,18 @@ export async function GET(): Promise<Response> {
   lines.push(
     "- Interactive 3D preview with drag-to-rotate, layer-by-layer view for spheres, domes, toruses and ellipsoids."
   );
+  lines.push(
+    `- [Open the CircleGen generator](${SITE_URL}/): every feature above runs in the browser with no sign-up.`
+  );
   lines.push("");
   lines.push("## Which tool to choose");
   lines.push("");
   lines.push(
     "Comparison against the other tools in this category. Every figure is a property of the tool's own published spec, checked in October 2026."
+  );
+  lines.push("");
+  lines.push(
+    `- [CircleGen](${SITE_URL}/): the baseline column in the comparison tables below.`
   );
   lines.push("");
   lines.push(...comparisonRows());
@@ -104,6 +113,9 @@ export async function GET(): Promise<Response> {
   );
   lines.push(
     `CircleGen has ${BRAND_DISAMBIGUATION.differentiators.join(", ")}. The similarly named tool has no 3D preview, no multi-language pages and no per-size blueprint pages.`
+  );
+  lines.push(
+    `- [About CircleGen](${SITE_URL}/about/): methodology, editorial standards and public sources.`
   );
   lines.push("");
   lines.push("## Pages");
@@ -177,9 +189,27 @@ export async function GET(): Promise<Response> {
   lines.push("");
   lines.push("## Languages");
   lines.push("");
-  lines.push(
-    `- [Español](${SITE_URL}/es/), [Русский](${SITE_URL}/ru/), [Deutsch](${SITE_URL}/de/), [Français](${SITE_URL}/fr/), [Italiano](${SITE_URL}/it/), [Português](${SITE_URL}/pt/), [Türkçe](${SITE_URL}/tr/), [Polski](${SITE_URL}/pl/), [Bahasa Indonesia](${SITE_URL}/id/), [中文](${SITE_URL}/zh/)`
-  );
+  const languageRows: [string, string][] = [
+    ["Español", `${SITE_URL}/es/`],
+    ["Русский", `${SITE_URL}/ru/`],
+    ["Deutsch", `${SITE_URL}/de/`],
+    ["Français", `${SITE_URL}/fr/`],
+    ["Italiano", `${SITE_URL}/it/`],
+    ["Português", `${SITE_URL}/pt/`],
+    ["Türkçe", `${SITE_URL}/tr/`],
+    ["Polski", `${SITE_URL}/pl/`],
+    ["Bahasa Indonesia", `${SITE_URL}/id/`],
+    ["中文", `${SITE_URL}/zh/`],
+  ];
+  for (const [label, url] of languageRows) {
+    lines.push(`- [${label}](${url}): generator interface, shape hubs and size blueprints in this language`);
+  }
+  lines.push("");
+  lines.push("## Contact");
+  lines.push("");
+  lines.push(`- [Contact page](${SITE_URL}/contact/): questions, corrections and feedback`);
+  lines.push(`- [About CircleGen](${SITE_URL}/about/): methodology, editorial standards and sources`);
+  lines.push(`- [Email](mailto:${SITE_EMAIL}): ${SITE_EMAIL}`);
 
   return new Response(lines.join("\n"), {
     headers: { "Content-Type": "text/plain; charset=utf-8" },

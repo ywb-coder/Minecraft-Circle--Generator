@@ -2,7 +2,11 @@ import type { MetadataRoute } from "next";
 
 export const dynamic = "force-static";
 
-import { HREFLANG_LOCALES, SITE_URL } from "../lib/config";
+import {
+  CONTENT_UPDATED,
+  HREFLANG_LOCALES,
+  SITE_URL,
+} from "../lib/config";
 import { defaultLocale } from "../lib/i18n/locales";
 import {
   circleDiameters,
@@ -25,6 +29,8 @@ import {
   type BlogSlug,
 } from "../lib/blog-content";
 
+const LAST_MODIFIED = new Date(CONTENT_UPDATED);
+
 function shapeImage(path: string): string {
   return `${SITE_URL}/shape-pngs/${path.slice(1).replace(/\//g, "-")}.webp`;
 }
@@ -35,6 +41,7 @@ function shapeEntry(
 ): MetadataRoute.Sitemap[number] {
   return {
     url: localizedUrl(path, locale),
+    lastModified: LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.8,
     alternates: { languages: hreflangMap(path) },
@@ -44,6 +51,7 @@ function shapeEntry(
 
 const homeEntries: MetadataRoute.Sitemap = HREFLANG_LOCALES.map((locale) => ({
   url: localizedUrl("/", locale),
+  lastModified: LAST_MODIFIED,
   changeFrequency: "weekly",
   priority: 1,
   images: [`${SITE_URL}/og-image.webp`],
@@ -102,6 +110,7 @@ for (const locale of HREFLANG_LOCALES) {
     const path = `/${shape}`;
     hubEntries.push({
       url: localizedUrl(path, locale),
+      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.9,
       alternates: { languages: hreflangMap(path) },
@@ -116,6 +125,7 @@ const trustEntries: MetadataRoute.Sitemap = [
   "terms",
 ].map((page) => ({
   url: localizedUrl(`/${page}`, "en"),
+  lastModified: LAST_MODIFIED,
   changeFrequency: "monthly" as const,
   priority: 0.4,
 }));
@@ -151,6 +161,7 @@ function blogEntry(
 ): MetadataRoute.Sitemap[number] {
   return {
     url: `${SITE_URL}${path}`,
+    lastModified: LAST_MODIFIED,
     changeFrequency: "monthly",
     priority,
     images: [`${SITE_URL}${image}`],
@@ -180,6 +191,7 @@ for (const locale of BLOG_PUBLISHED_LOCALES) {
   for (const slug of BLOG_SLUGS) {
     newBlogEntries.push({
       url: `${SITE_URL}${blogPath(locale, slug)}`,
+      lastModified: LAST_MODIFIED,
       changeFrequency: "monthly",
       priority: 0.5,
       alternates: { languages: blogHreflang(slug) },
@@ -187,6 +199,7 @@ for (const locale of BLOG_PUBLISHED_LOCALES) {
   }
   newBlogEntries.push({
     url: `${SITE_URL}${blogIndexPath(locale)}`,
+    lastModified: LAST_MODIFIED,
     changeFrequency: "monthly",
     priority: 0.4,
     alternates: { languages: blogIndexHreflang() },

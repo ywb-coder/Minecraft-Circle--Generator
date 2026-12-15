@@ -62,7 +62,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
   de: {
     "minecraft-circle-guide": {
       slug: "minecraft-circle-guide",
-      title: "Minecraft Kreis-Anleitung: Perfekte Kreise, Kugeln & Kuppeln bauen",
+      title: "Minecraft Kreis-Anleitung: Perfekte Kreise & Kuppeln",
       description:
         "Komplette Anleitung zum Bauen von Kreisen in Minecraft. Lerne gerade vs. ungerade Durchmesser, Schritt für Schritt, und finde die passende Größe für dein Bauwerk.",
       published: P,
@@ -322,7 +322,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
   fr: {
     "minecraft-circle-guide": {
       slug: "minecraft-circle-guide",
-      title: "Guide du cercle Minecraft : cercles, sphères et dômes parfaits",
+      title: "Guide du cercle Minecraft : cercles, sphères, dômes",
       description:
         "Guide complet pour construire des cercles dans Minecraft. Diamètres pairs ou impairs, étape par étape, et la taille idéale pour votre construction.",
       published: P,
@@ -365,7 +365,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
     },
     "minecraft-circle-sizes": {
       slug: "minecraft-circle-sizes",
-      title: "Tailles de cercle Minecraft : nombre de blocs par construction",
+      title: "Tailles de cercle Minecraft : blocs par construction",
       description:
         "Tableau complet des tailles avec le nombre de blocs pour cercles, sphères, dômes, ovales et tours dans Minecraft. Choisissez la bonne taille.",
       published: P,
@@ -494,7 +494,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
     },
     "minecraft-oval-guide": {
       slug: "minecraft-oval-guide",
-      title: "Guide de l'ovale Minecraft : largeur et hauteur comme plan",
+      title: "Guide de l'ovale Minecraft : largeur et hauteur",
       description:
         "Construisez un ovale dans Minecraft. Largeur et hauteur donnent des plans étirés – étape par étape avec gabarits précis.",
       published: P,
@@ -582,7 +582,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
   pt: {
     "minecraft-circle-guide": {
       slug: "minecraft-circle-guide",
-      title: "Guia do círculo Minecraft: círculos, esferas e cúpulas perfeitos",
+      title: "Guia do círculo Minecraft: esferas e cúpulas perfeitas",
       description:
         "Guia completo para construir círculos no Minecraft. Diâmetros ímpares vs pares, passo a passo, e o tamanho ideal para sua construção.",
       published: P,
@@ -842,7 +842,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
   ru: {
     "minecraft-circle-guide": {
       slug: "minecraft-circle-guide",
-      title: "Руководство по кругам в Minecraft: идеальные круги, сферы и купола",
+      title: "Круги в Minecraft: идеальные круги, сферы и купола",
       description:
         "Полное руководство по постройке кругов в Minecraft. Нечётные и чётные диаметры, шаг за шагом, и подходящий размер для вашей постройки.",
       published: P,
@@ -971,7 +971,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
     },
     "minecraft-dome-guide": {
       slug: "minecraft-dome-guide",
-      title: "Руководство по куполам Minecraft: полусфера на плоском основании",
+      title: "Купол в Minecraft: полусфера на плоском основании",
       description:
         "Постройте купол в Minecraft. Выберите диаметр основания и выложите полусферу как крышу — точные послойные схемы.",
       published: P,
@@ -1164,9 +1164,12 @@ const ES_TITLES: Record<BlogSlug, string> = {
     "Cómo Hacer una Torre en Minecraft: Diámetro y Planificación",
 };
 
-/** True when the locale publishes a blog of its own (Spanish included). */
+/**
+ * True when the locale publishes a blog — English included: the six original
+ * guides live at `/blog/` and the English footer/hubs must link to them.
+ */
 export function hasBlog(locale: Locale): boolean {
-  return locale === "es" || isBlogContentLocale(locale);
+  return locale === "en" || locale === "es" || isBlogContentLocale(locale);
 }
 
 /** Blog index URL for a locale. Locales without a blog fall back to English. */

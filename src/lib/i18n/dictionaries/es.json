@@ -8,21 +8,22 @@
   },
   "hero": {
     "title": "Construye círculos perfectos en Minecraft",
-    "subtitle": "Genera planos bloque a bloque para círculos, óvalos, esferas y cúpulas — con vista previa en vivo, animación del orden de construcción y descargas PNG para Java y Bedrock."
+    "subtitle": "CircleGen es un generador de círculos de Minecraft gratuito que convierte cualquier diámetro de 5 a 256 bloques en un plano bloque a bloque para círculos, óvalos, esferas y cúpulas, con vista previa 3D, orden de construcción y descargas PNG para Java y Bedrock."
   },
   "home": {
     "answerTitle": "¿Qué es un generador de círculos de Minecraft?",
     "answer1": "Un generador de círculos de Minecraft es una herramienta gratuita en línea que convierte cualquier diámetro en un plano píxel a píxel que puedes copiar directamente en el juego. Elige un tamaño de 5 a 256 bloques y una forma, y el generador dibuja la cuadrícula exacta - cada fila, cada bloque - para círculos, óvalos, esferas, cúpulas y arcos en Java y Bedrock.",
     "answer2": "El generador usa la misma matemática de círculo discreto que el algoritmo de punto medio; por eso los diámetros impares producen siempre un anillo limpio y simétrico. Sin descargas, sin cuentas, y el plano siempre es gratis.",
     "sourcesTitle": "Fuentes",
-    "sourcesIntro": "El generador se basa en el renderizado estándar de círculos discretos, documentado por las siguientes referencias públicas:",
+    "sourcesIntro": "CircleGen es un generador de círculos de Minecraft gratuito basado en la matemática de círculos discretos descrita en Wikipedia y la Minecraft Wiki. Cada número de bloques se comprobó con estas referencias públicas en 2026:",
     "howToTitle": "Cómo usarlo",
     "howTo": [
       "Elige una forma y un tamaño: los números impares dan un bloque central real.",
       "Copia el plano bloque a bloque o usa el modo Constructor para avanzar en cada colocación.",
       "Exporta un PNG, SVG o copia comandos /setblock con tus coordenadas del mundo.",
       "Para esferas, cúpulas, toros y elipsoides, construye una capa a la vez de abajo hacia arriba."
-    ]
+    ],
+    "howToIntro": "Construir un círculo en Minecraft es un proceso de cuatro pasos: elige un diámetro impar, copia el plano bloque a bloque, coloca los bloques y exporta un PNG o comandos /setblock."
   },
   "tool": {
     "diameter": "Diámetro",
@@ -82,15 +83,40 @@
   "sizeGuide": {
     "title": "Tamaños comunes y para qué usarlos",
     "entries": [
-      { "size": "15", "use": "Base de fuente" },
-      { "size": "21", "use": "Torre pequeña" },
-      { "size": "25", "use": "Estanque o charca de jardín" },
-      { "size": "33", "use": "Torre o gran elemento de jardín" },
-      { "size": "41", "use": "Torre de castillo" },
-      { "size": "49", "use": "Torre grande" },
-      { "size": "65", "use": "Gran construcción: coliseo, sala con cúpula" },
-      { "size": "101", "use": "Megaconstrucción: estadio, gran templo" }
-    ]
+      {
+        "size": "15",
+        "use": "Base de fuente"
+      },
+      {
+        "size": "21",
+        "use": "Torre pequeña"
+      },
+      {
+        "size": "25",
+        "use": "Estanque o charca de jardín"
+      },
+      {
+        "size": "33",
+        "use": "Torre o gran elemento de jardín"
+      },
+      {
+        "size": "41",
+        "use": "Torre de castillo"
+      },
+      {
+        "size": "49",
+        "use": "Torre grande"
+      },
+      {
+        "size": "65",
+        "use": "Gran construcción: coliseo, sala con cúpula"
+      },
+      {
+        "size": "101",
+        "use": "Megaconstrucción: estadio, gran templo"
+      }
+    ],
+    "intro": "Estos son los tamaños de círculo Minecraft más construidos en 2026: 15 bloques es una fuente, 33 es una torre, 65 es una gran construcción y 101 es un estadio. Todos los diámetros impares de 5 a 255 funcionan en el generador."
   },
   "perSize": {
     "title": "Minecraft {dimensions} {shape} — Plano PNG de {blocks} bloques",
@@ -115,11 +141,11 @@
     "usageTitle": "Qué construir con él",
     "usageIntro": "Un {shape} de {d} bloques funciona bien para:",
     "faqQ1": "¿Cuántos bloques tiene un {shape} de Minecraft de {d} bloques?",
-    "faqA1": "Un {shape} de Minecraft de {d} bloques usa {blocks} bloques.",
+    "faqA1": "Un plano de {shape} Minecraft de {d} bloques usa {blocks} bloques. Son {stacks} pila(s) de 64 y colocarlos lleva unos {time} minutos en Java o Bedrock.",
     "faqQ2": "¿Qué puedo construir con un {shape} de {d} bloques?",
-    "faqA2": "Es un tamaño popular para {use}; consulta la guía de tamaños para más ideas.",
+    "faqA2": "Un {shape} de {d} bloques va bien para {use}. Compara los tamaños cercanos de la tabla de arriba antes de construir: un paso más añade un anillo completo de bloques.",
     "faqQ3": "¿Los planos funcionan en Java y Bedrock?",
-    "faqA3": "Sí: todos los planos funcionan igual en las ediciones Java y Bedrock.",
+    "faqA3": "Sí. Java Edition y Bedrock Edition usan la misma cuadrícula de bloques, así que este plano de {shape} de {d} bloques coloca los mismos {blocks} bloques en ambas versiones.",
     "setblockTitle": "Copiarlo como comandos /setblock",
     "setblockBody": "Abre el generador y pulsa Copiar /setblock para obtener cada bloque como un comando de Minecraft. Añade tus coordenadas del mundo y todo el {shape} quedará exactamente donde quieras.",
     "thicknessTip": "¿Necesitas una pared más gruesa? Pon el grosor del contorno en 3-6: un anillo de {d} bloques con contorno grueso es mucho más resistente para muros y bases.",
@@ -182,22 +208,52 @@
         "oval": "Los ejes largo y corto definen el aspecto: una diferencia mayor da un óvalo más aplanado y alargado.",
         "torus": "El anillo interior usa menos bloques que el tubo exterior, así que planifica primero el tamaño del agujero.",
         "ellipsoid": "Los tres ejes son diferentes: el anillo más ancho es horizontal, mientras que los ejes de altura y profundidad dan forma al resto."
-      }
-    }
+      },
+      "summary": "Un {shape} de Minecraft de {d} bloques es un proyecto de {blocks} bloques: necesitas {stacks} pila(s) de 64 y unos {time} minutos para colocarlos."
+    },
+    "howToIntro": "Construir un {shape} de Minecraft de {d} bloques es un proceso de cinco pasos: {blocks} bloques en total y unos {time} minutos para colocarlos."
   },
   "faq": {
     "title": "Preguntas frecuentes",
     "items": [
-      { "q": "¿Cómo construyo un círculo en Minecraft?", "a": "Elige un diámetro, copia el plano de la cuadrícula y coloca los bloques uno a uno. Empieza por el bloque central y avanza hacia afuera para lograr un resultado perfecto." },
-      { "q": "¿Qué tamaño de círculo debo usar?", "a": "Los círculos pequeños (5-15 bloques) sirven para fuentes y ventanas, 21-49 para torres y salas, y más de 65 para grandes construcciones como estadios y coliseos." },
-      { "q": "¿Los planos funcionan en Java y Bedrock?", "a": "Sí. La cuadrícula muestra las posiciones de los bloques, por lo que funciona igual en la Edición Java y en la Edición Bedrock." },
-      { "q": "¿Cómo construyo una esfera o cúpula?", "a": "Cambia a la pestaña de esfera o cúpula y usa el control deslizante de capas para ver cada sección de abajo hacia arriba. Construye una capa a la vez." },
-      { "q": "¿Puedo copiar comandos /setblock?", "a": "Sí: pulsa Copiar /setblock para obtener cada bloque como comando con tus coordenadas del mundo. Usa Copiar todas las capas para esferas, cúpulas, toros y elipsoides." },
-      { "q": "¿Qué es el modo Constructor?", "a": "El modo Constructor convierte el plano en una guía paso a paso: marca bloques con un clic, avanza con Siguiente/Anterior o pulsa Play para avanzar automáticamente." },
-      { "q": "¿Cuántos bloques tiene un círculo de Minecraft de 21 bloques?", "a": "Un círculo de Minecraft de 21 bloques usa 56 bloques." },
-      { "q": "¿Cuántos bloques tiene un círculo de Minecraft de 33 bloques?", "a": "Un círculo de Minecraft de 33 bloques usa 112 bloques." },
-      { "q": "¿Cuántos bloques tiene un círculo de Minecraft de 101 bloques?", "a": "Un círculo de Minecraft de 101 bloques usa 316 bloques." }
-    ]
+      {
+        "q": "¿Cómo construyo un círculo en Minecraft?",
+        "a": "Elige un diámetro, copia el plano de la cuadrícula y coloca los bloques uno a uno. Empieza por el bloque central y avanza hacia afuera para lograr un resultado perfecto."
+      },
+      {
+        "q": "¿Qué tamaño de círculo debo usar?",
+        "a": "Los círculos pequeños (5-15 bloques) sirven para fuentes y ventanas, 21-49 para torres y salas, y más de 65 para grandes construcciones como estadios y coliseos."
+      },
+      {
+        "q": "¿Los planos funcionan en Java y Bedrock?",
+        "a": "Sí. La cuadrícula muestra las posiciones de los bloques, por lo que funciona igual en la Edición Java y en la Edición Bedrock."
+      },
+      {
+        "q": "¿Cómo construyo una esfera o cúpula?",
+        "a": "Cambia a la pestaña de esfera o cúpula y usa el control deslizante de capas para ver cada sección de abajo hacia arriba. Construye una capa a la vez."
+      },
+      {
+        "q": "¿Puedo copiar comandos /setblock?",
+        "a": "Sí: pulsa Copiar /setblock para obtener cada bloque como comando con tus coordenadas del mundo. Usa Copiar todas las capas para esferas, cúpulas, toros y elipsoides."
+      },
+      {
+        "q": "¿Qué es el modo Constructor?",
+        "a": "El modo Constructor convierte el plano en una guía paso a paso: marca bloques con un clic, avanza con Siguiente/Anterior o pulsa Play para avanzar automáticamente."
+      },
+      {
+        "q": "¿Cuántos bloques tiene un círculo de Minecraft de 21 bloques?",
+        "a": "Un círculo de Minecraft de 21 bloques usa 56 bloques."
+      },
+      {
+        "q": "¿Cuántos bloques tiene un círculo de Minecraft de 33 bloques?",
+        "a": "Un círculo de Minecraft de 33 bloques usa 112 bloques."
+      },
+      {
+        "q": "¿Cuántos bloques tiene un círculo de Minecraft de 101 bloques?",
+        "a": "Un círculo de Minecraft de 101 bloques usa 316 bloques."
+      }
+    ],
+    "intro": "Un generador de círculos de Minecraft es una herramienta en línea que convierte un diámetro en un plano bloque a bloque. Estas son las preguntas más frecuentes:"
   },
   "footer": {
     "tagline": "Planos gratuitos de círculos, óvalos, esferas y cúpulas para Minecraft.",

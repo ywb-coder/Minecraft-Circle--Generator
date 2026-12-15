@@ -40,6 +40,7 @@ import SeoShell from "./shell";
 import { BlueprintGrid, LayerGrid } from "./blueprint";
 import SizeGuide from "./sizeguide";
 import SeoJsonLd from "./jsonld";
+import { getImageSize } from "@/lib/image-size";
 
 export type RouteShape =
   | "circle"
@@ -202,7 +203,9 @@ export async function shapePageMetadata(
     image: shapeImg,
   });
   return {
-    title: metaTitle,
+    // Absolute so the 12-char " | CircleGen" template suffix cannot push the
+    // longer dimension titles (ellipsoid 15x11x7, sphere 101) past 60 chars.
+    title: { absolute: metaTitle },
     description: metaDescription,
     ...social,
     ...(isIndexableShapePath(resolved.path)
@@ -607,18 +610,21 @@ export default async function ShapePage(
   const related = relatedLinks(locale, resolved.type, d);
   const others = otherShapeLinks(locale, resolved.type, d);
   const guides = guideLinks(locale, resolved.type);
+  const stacks = facts.stackCount;
+  const time = Math.max(1, Math.ceil(blocks / 240));
   const vars = {
     shape: shapeName,
     dimensions,
     d: dimensions,
     blocks,
+    stacks,
+    time,
     use,
   };
   const shapeSteps = dict.perSize.stepsByShape[resolved.type];
-  const stacks = facts.stackCount;
-  const time = Math.max(1, Math.ceil(blocks / 240));
   const pngName = resolved.path.slice(1).replace(/\//g, "-") + ".webp";
   const pngSrc = "/shape-pngs/" + pngName;
+  const pngSize = getImageSize(pngSrc);
   const flatType =
     resolved.type === "circle" ||
     resolved.type === "sphere" ||
@@ -789,6 +795,12 @@ export default async function ShapePage(
           {description}
         </p>
         {note ? <p className="mt-3 text-sm leading-7 text-ink">{note}</p> : null}
+        <p className="mt-3 text-sm leading-7 text-ink">
+          {interpolate(dict.perSize.definition, vars)}
+        </p>
+        <p className="mt-2 text-sm leading-7 text-muted">
+          {interpolate(dict.perSize.materials.summary, vars)}
+        </p>
         <div className="mt-6">
           <a
             href={toolHref(
@@ -800,6 +812,7 @@ export default async function ShapePage(
               "t" in resolved ? resolved.t : undefined,
               "dp" in resolved ? resolved.dp : undefined
             )}
+            rel="nofollow"
             className="mc-btn mc-btn-primary inline-block"
           >
             {dict.perSize.openTool}
@@ -816,7 +829,11 @@ export default async function ShapePage(
           <img
             src={pngSrc}
             alt={title}
-            loading="lazy"
+            width={pngSize.width}
+            height={pngSize.height}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
             className="mt-4 h-auto max-w-full border-2 border-mc-border bg-panel-2"
           />
           {layered && (
@@ -869,9 +886,7 @@ export default async function ShapePage(
           />
         )}
 
-        <p className="mt-10 text-ink">{interpolate(dict.perSize.definition, vars)}</p>
-
-        <section className="mc-panel-inset pixel-corners mt-4 p-4">
+        <section className="mc-panel-inset pixel-corners mt-10 p-4">
           <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
             {dict.perSize.keyFacts}
           </h2>
@@ -940,6 +955,9 @@ export default async function ShapePage(
           <p className="mt-3 text-sm text-muted">
             {interpolate(dict.perSize.materials.intro, vars)}
           </p>
+          <p className="mt-2 text-sm leading-7 text-ink">
+            {interpolate(dict.perSize.materials.summary, vars)}
+          </p>
           <table className="mt-3 w-full">
             <tbody>
               <tr>
@@ -971,6 +989,9 @@ export default async function ShapePage(
           <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
             {dict.perSize.howToTitle}
           </h2>
+          <p className="mt-3 text-sm leading-7 text-muted">
+            {interpolate(dict.perSize.howToIntro, vars)}
+          </p>
           <ol className="mt-3 list-decimal space-y-2 pl-5">
             {shapeSteps.map((step, index) => (
               <li
@@ -981,6 +1002,28 @@ export default async function ShapePage(
               </li>
             ))}
           </ol>
+          <p className="mt-3 text-sm leading-7 text-muted">
+            {dict.perSize.builderTip}
+          </p>
+          {resolved.type === "circle" && (
+            <>
+              <p className="mt-2 text-sm leading-7 text-muted">
+                {interpolate(dict.perSize.thicknessTip, vars)}
+              </p>
+              <p className="mt-2 text-sm leading-7 text-muted">
+                {dict.perSize.innerTip}
+              </p>
+            </>
+          )}
+          <p className="mt-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
+            {dict.perSize.setblockTitle}
+          </p>
+          <p className="mt-2 text-sm leading-7 text-muted">
+            {interpolate(dict.perSize.setblockBody, vars)}
+          </p>
+          <pre className="mt-3 inline-block border-2 border-mc-border bg-panel-2 p-3 font-terminal text-lg leading-7 text-cyan">
+            /setblock 0 64 0 minecraft:stone
+          </pre>
         </section>
 
         {guides.length > 0 && (
@@ -1001,41 +1044,6 @@ export default async function ShapePage(
             </div>
           </section>
         )}
-
-        <section className="mt-10">
-          <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
-            {dict.perSize.setblockTitle}
-          </h2>
-          <p className="mt-3 text-sm text-muted">
-            {interpolate(dict.perSize.setblockBody, vars)}
-          </p>
-          <pre className="mt-3 inline-block border-2 border-mc-border bg-panel-2 p-3 font-terminal text-lg leading-7 text-cyan">
-            /setblock 0 64 0 minecraft:stone
-          </pre>
-        </section>
-
-        {resolved.type === "circle" && (
-          <section className="mt-10">
-            <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
-              {dict.tool.thickness} &amp; {dict.tool.inner}
-            </h2>
-            <p className="mt-3 text-sm text-muted">
-              {interpolate(dict.perSize.thicknessTip, vars)}
-            </p>
-            <p className="mt-2 text-sm text-muted">
-              {dict.perSize.innerTip}
-            </p>
-          </section>
-        )}
-
-        <section className="mt-10">
-          <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
-            {dict.tool.builder}
-          </h2>
-          <p className="mt-3 text-sm text-muted">
-            {dict.perSize.builderTip}
-          </p>
-        </section>
 
         <section className="mt-10">
           <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
@@ -1075,6 +1083,7 @@ export default async function ShapePage(
               <Link
                 key={link.href}
                 href={link.href}
+                rel={link.href.includes("?") ? "nofollow" : undefined}
                 className="mc-btn px-2! py-1! text-[10px]"
               >
                 {dict.tool[link.labelKey]}
@@ -1090,9 +1099,9 @@ export default async function ShapePage(
           <div className="mt-4 flex flex-col gap-5">
             {faqItems.map((item) => (
               <div key={item.question}>
-                <h3 className="font-pixel text-[10px] leading-relaxed text-accent">
+                <p className="font-pixel text-[10px] leading-relaxed text-accent">
                   {item.question}
-                </h3>
+                </p>
                 <p className="mt-2 text-sm leading-7 text-muted">
                   {item.answer}
                 </p>

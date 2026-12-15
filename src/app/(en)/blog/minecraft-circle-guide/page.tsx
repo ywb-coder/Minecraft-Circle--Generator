@@ -10,7 +10,7 @@ import { pageSocialMetadata } from "@/lib/metadata";
 import { blogHreflang } from "@/lib/blog-content";
 
 export const metadata: Metadata = {
-  title: "Minecraft Circle Guide: How to Build Perfect Circles, Spheres & Domes",
+  title: "Minecraft Circle Guide: Build Perfect Circles & Domes",
   description:
     "Complete guide to building circles in Minecraft. Learn odd vs even diameters, step-by-step building, and find the perfect size for your build.",
   alternates: {
@@ -18,7 +18,7 @@ export const metadata: Metadata = {
     languages: blogHreflang("minecraft-circle-guide"),
   },
   ...pageSocialMetadata({
-    title: "Minecraft Circle Guide: How to Build Perfect Circles, Spheres & Domes",
+    title: "Minecraft Circle Guide: Build Perfect Circles & Domes",
     description:
       "Complete guide to building circles in Minecraft. Learn odd vs even diameters, step-by-step building, and find the perfect size for your build.",
     path: "/blog/minecraft-circle-guide/",

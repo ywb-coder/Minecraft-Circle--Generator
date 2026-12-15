@@ -152,7 +152,7 @@ export async function shapeHubMetadata({
 }): Promise<Metadata> {
   const dict = await getDictionary(locale);
   const shape = dict.tool[SHAPE_KEYS[type]];
-  const title = `Minecraft ${shape} — ${dict.hub.allSizes}`;
+  const title = `Minecraft ${shape} — ${dict.hub.allSizes} | CircleGen`;
   const description = `${shape}: ${dict.hub.intro}`;
   const canonicalUrl = `${SITE_URL}${localizePath(`/${type}`, locale)}`;
   const social = pageSocialMetadata({
@@ -182,20 +182,48 @@ export default async function ShapeHub({
 }): Promise<ReactNode> {
   const dict = await getDictionary(locale);
   const shape = dict.tool[SHAPE_KEYS[type]];
-  const title = `Minecraft ${shape} — ${dict.hub.allSizes}`;
+  const title = `Minecraft ${shape} — ${dict.hub.allSizes} | CircleGen`;
   const rows = entries(type, locale);
   const sample = getShapeFacts(SAMPLE_INPUTS[type]);
+  const sampleStacks = sample.stackCount;
+  const sampleTime = Math.max(1, Math.ceil(sample.blockCount / 240));
   const sampleVars = {
     shape,
     d: sample.dimensions.text,
     dimensions: sample.dimensions.text,
     blocks: sample.blockCount,
+    stacks: sampleStacks,
+    time: sampleTime,
     use: dict.sizeGuide.entries[1]?.use ?? "",
   };
+  const hubFaq = [
+    {
+      question: interpolate(dict.perSize.faqQ1, sampleVars),
+      answer: interpolate(dict.perSize.faqA1, sampleVars),
+    },
+    {
+      question: interpolate(dict.perSize.faqQ2, sampleVars),
+      answer: interpolate(dict.perSize.faqA2, sampleVars),
+    },
+    {
+      question: interpolate(dict.perSize.faqQ3, sampleVars),
+      answer: interpolate(dict.perSize.faqA3, sampleVars),
+    },
+  ];
   const toolHref = locale === defaultLocale ? "/" : `/${locale}/`;
   const hubPath = localizePath(`/${type}`, locale);
   const homeHref = locale === defaultLocale ? "/" : `/${locale}/`;
   const relatedGuides = hasBlog(locale) ? HUB_GUIDES[type] : [];
+  const faqJsonLd = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${SITE_URL}${hubPath}#faq`,
+    mainEntity: hubFaq.map((item) => ({
+      "@type": "Question",
+      name: item.question,
+      acceptedAnswer: { "@type": "Answer", text: item.answer },
+    })),
+  };
   const listJsonLd = {
     "@context": "https://schema.org",
     "@type": "ItemList",
@@ -286,8 +314,23 @@ export default async function ShapeHub({
 
         <section className="mt-8">
           <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
+            {dict.perSize.materials.title}
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-muted">
+            {interpolate(dict.perSize.materials.intro, sampleVars)}
+          </p>
+          <p className="mt-2 text-sm leading-7 text-ink">
+            {interpolate(dict.perSize.materials.summary, sampleVars)}
+          </p>
+        </section>
+
+        <section className="mt-8">
+          <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
             {dict.perSize.howToTitle}
           </h2>
+          <p className="mt-3 text-sm leading-7 text-muted">
+            {interpolate(dict.perSize.howToIntro, sampleVars)}
+          </p>
           <ol className="mt-3 list-decimal space-y-2 pl-5">
             {dict.perSize.stepsByShape[type].map((step) => (
               <li
@@ -307,6 +350,61 @@ export default async function ShapeHub({
           <p className="mt-3 text-sm leading-7 text-muted">
             {interpolate(dict.perSize.usageIntro, sampleVars)}
           </p>
+        </section>
+
+        <section className="mt-8">
+          <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
+            {dict.tool.builder}
+          </h2>
+          <p className="mt-3 text-sm leading-7 text-muted">
+            {dict.perSize.builderTip}
+          </p>
+          {type === "circle" && (
+            <>
+              <p className="mt-2 text-sm leading-7 text-muted">
+                {interpolate(dict.perSize.thicknessTip, sampleVars)}
+              </p>
+              <p className="mt-2 text-sm leading-7 text-muted">
+                {dict.perSize.innerTip}
+              </p>
+            </>
+          )}
+        </section>
+
+        {type === "circle" && (
+          <section className="mt-8">
+            <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
+              {dict.sizeGuide.title}
+            </h2>
+            <p className="mt-3 text-sm leading-7 text-muted">
+              {dict.sizeGuide.intro}
+            </p>
+            <ul className="mt-3 grid gap-1 sm:grid-cols-2">
+              {dict.sizeGuide.entries.map((entry) => (
+                <li key={entry.size} className="font-terminal text-sm text-muted">
+                  <span className="text-accent">{entry.size}</span> — {entry.use}
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section className="mt-8" id="faq">
+          <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
+            {dict.faq.title}
+          </h2>
+          <div className="mt-4 flex flex-col gap-5">
+            {hubFaq.map((item) => (
+              <div key={item.question}>
+                <p className="font-pixel text-[10px] leading-relaxed text-accent">
+                  {item.question}
+                </p>
+                <p className="mt-2 text-sm leading-7 text-muted">
+                  {item.answer}
+                </p>
+              </div>
+            ))}
+          </div>
         </section>
 
         {relatedGuides.length > 0 && (
@@ -336,6 +434,10 @@ export default async function ShapeHub({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
         />
       </div>
     </SeoShell>

@@ -8,21 +8,22 @@
   },
   "hero": {
     "title": "Buduj idealne koła w Minecraft",
-    "subtitle": "Generuj plany blok po bloku dla kół, owali, sfer i kopuł — z podglądem na żywo, animacją kolejności budowy i pobieraniem PNG dla Java i Bedrock."
+    "subtitle": "CircleGen to darmowy generator kół do Minecrafta, który zamienia dowolną średnicę od 5 do 256 bloków w plan blok po bloku dla kół, owali, sfer i kopuł — z podglądem 3D, kolejnością budowy i plikami PNG dla Java i Bedrock."
   },
   "home": {
     "answerTitle": "Czym jest generator kół do Minecrafta?",
     "answer1": "Generator kół do Minecrafta to darmowe narzędzie online, które zamienia dowolną średnicę na plan piksel po pikselu, blok po bloku, do skopiowania prosto do gry. Wybierz rozmiar od 5 do 256 bloków i kształt, a generator narysuje dokładną siatkę - każdy rząd, każdy blok - dla kół, owali, sfer, kopuł i łuków w Java i Bedrock.",
     "answer2": "Generator używa tej samej matematyki dyskretnego koła co algorytm punktu środkowego, dlatego nieparzyste średnice zawsze dają czysty, symetryczny pierścień. Bez pobierania, bez kont, a plan jest zawsze darmowy.",
     "sourcesTitle": "Źródła",
-    "sourcesIntro": "Generator opiera się na standardowym dyskretnym renderowaniu okręgów, udokumentowanym w poniższych publicznych źródłach:",
+    "sourcesIntro": "CircleGen to darmowy generator kół do Minecrafta oparty na matematyce dyskretnego okręgu opisanej w Wikipedii i Minecraft Wiki. Każdą liczbę bloków sprawdzono z tymi publicznymi źródłami w 2026 roku:",
     "howToTitle": "Jak używać",
     "howTo": [
       "Wybierz kształt i rozmiar: nieparzyste liczby dają prawdziwy środkowy blok.",
       "Kopiuj plan blok po bloku lub użyj trybu budowniczego do każdego kroku.",
       "Eksportuj PNG, SVG lub kopiuj komendy /setblock ze współrzędnymi świata.",
       "W przypadku sfer, kopuł, torusów i elipsoid buduj warstwę po warstwie od dołu do góry."
-    ]
+    ],
+    "howToIntro": "Zbudowanie koła w Minecraft to proces w czterech krokach: wybierz nieparzystą średnicę, skopiuj plan blok po bloku, ustaw bloki, a następnie wyeksportuj PNG lub komendy /setblock."
   },
   "tool": {
     "diameter": "Średnica",
@@ -82,15 +83,40 @@
   "sizeGuide": {
     "title": "Typowe rozmiary i ich zastosowanie",
     "entries": [
-      { "size": "15", "use": "Podstawa fontanny" },
-      { "size": "21", "use": "Mała wieża" },
-      { "size": "25", "use": "Staw lub oczko wodne" },
-      { "size": "33", "use": "Wieża lub duży element ogrodu" },
-      { "size": "41", "use": "Wieża zamkowa" },
-      { "size": "49", "use": "Duża wieża" },
-      { "size": "65", "use": "Ogromna budowla: koloseum, sala kopułowa" },
-      { "size": "101", "use": "Megabudowla: stadion, wielka świątynia" }
-    ]
+      {
+        "size": "15",
+        "use": "Podstawa fontanny"
+      },
+      {
+        "size": "21",
+        "use": "Mała wieża"
+      },
+      {
+        "size": "25",
+        "use": "Staw lub oczko wodne"
+      },
+      {
+        "size": "33",
+        "use": "Wieża lub duży element ogrodu"
+      },
+      {
+        "size": "41",
+        "use": "Wieża zamkowa"
+      },
+      {
+        "size": "49",
+        "use": "Duża wieża"
+      },
+      {
+        "size": "65",
+        "use": "Ogromna budowla: koloseum, sala kopułowa"
+      },
+      {
+        "size": "101",
+        "use": "Megabudowla: stadion, wielka świątynia"
+      }
+    ],
+    "intro": "Najczęściej budowane rozmiary kół w Minecraft w 2026 roku: 15 bloków to podstawa fontanny, 33 to wieża, 65 to ogromna budowla, a 101 to stadion. W generatorze działają wszystkie nieparzyste średnice od 5 do 255."
   },
   "perSize": {
     "title": "Minecraft {dimensions} {shape} — {blocks} bloków",
@@ -115,11 +141,11 @@
     "usageTitle": "Co z tym zbudować",
     "usageIntro": "{shape} z {d} bloków świetnie nadaje się do:",
     "faqQ1": "Ile bloków ma {shape} z {d} bloków w Minecraft?",
-    "faqA1": "Obrys {shape} z {d} bloków w Minecraft używa {blocks} bloków.",
+    "faqA1": "Plan {shape} Minecraft z {d} bloków używa {blocks} bloków. To {stacks} stos(y) po 64, a ich ustawienie zajmuje około {time} minut w Java lub Bedrock.",
     "faqQ2": "Co mogę zbudować z {shape} z {d} bloków?",
-    "faqA2": "To popularny rozmiar do {use} - więcej pomysłów znajdziesz w przewodniku rozmiarów.",
+    "faqA2": "Konstrukcja {shape} z {d} bloków pasuje do: {use}. Porównaj sąsiednie rozmiary w tabeli powyżej — o jeden rozmiar więcej to cały dodatkowy pierścień bloków.",
     "faqQ3": "Czy plany działają w Java i Bedrock?",
-    "faqA3": "Tak - wszystkie plany działają identycznie w edycjach Java i Bedrock.",
+    "faqA3": "Tak. Java Edition i Bedrock Edition używają tej samej siatki bloków, więc ten plan {shape} z {d} bloków stawia te same {blocks} bloków w obu wersjach.",
     "setblockTitle": "Kopiuj jako komendy /setblock",
     "setblockBody": "Otwórz generator i kliknij Kopiuj /setblock, aby uzyskać każdy blok jako komendę Minecrafta. Dodaj współrzędne świata, a cały {shape} stanie dokładnie tam, gdzie chcesz.",
     "thicknessTip": "Potrzebujesz grubszej ściany? Ustaw grubość obrysu na 3-6: pierścień z {d} bloków z grubym obrysem jest znacznie solidniejszy dla murów i baz.",
@@ -182,22 +208,52 @@
         "oval": "Oś długa i krótka decydują o wyglądzie - większa różnica daje bardziej spłaszczony i wydłużony owal.",
         "torus": "Pierścień wewnętrzny zużywa mniej bloków niż zewnętrzna rura, więc najpierw zaplanuj rozmiar dziury.",
         "ellipsoid": "Wszystkie trzy osie są różne - najszerszy pierścień jest poziomy, a osie wysokości i głębokości nadają kształt reszcie."
-      }
-    }
+      },
+      "summary": "Projekt {shape} Minecraft z {d} bloków to {blocks} bloków: potrzebujesz {stacks} stos(y) po 64 i około {time} minut na ustawienie."
+    },
+    "howToIntro": "Budowa {shape} Minecraft z {d} bloków to proces w pięciu krokach: łącznie {blocks} bloków i około {time} minut na ustawienie."
   },
   "faq": {
     "title": "Częste pytania",
     "items": [
-      { "q": "Jak zbudować koło w Minecraft?", "a": "Wybierz średnicę, skopiuj plan z siatki i umieszczaj bloki pojedynczo. Zacznij od środkowego bloku i przesuwaj się na zewnątrz, a wynik zawsze będzie idealny." },
-      { "q": "Jakiego rozmiaru koła użyć?", "a": "Małe koła (5-15 bloków) pasują do fontann i okien, 21-49 do wież i pomieszczeń, a powyżej 65 do ogromnych budowli, takich jak stadiony i kolosea." },
-      { "q": "Czy plany działają w Java i Bedrock?", "a": "Tak. Siatka pokazuje pozycje bloków, więc działa identycznie w edycji Java i Bedrock." },
-      { "q": "Jak zbudować sferę lub kopułę?", "a": "Przełącz się na zakładkę sfera lub kopuła i użyj suwaka warstw, aby zobaczyć każdy przekrój od dołu do góry. Buduj warstwę po warstwie." },
-      { "q": "Czy mogę kopiować komendy /setblock?", "a": "Tak — kliknij Kopiuj /setblock, aby uzyskać każdy blok jako komendę ze współrzędnymi świata. Dla sfer, kopuł, torusów i elipsoid użyj Kopiuj wszystkie warstwy." },
-      { "q": "Czym jest tryb budowniczego?", "a": "Tryb budowniczego zamienia plan w przewodnik krok po kroku: zaznaczaj bloki kliknięciem, przeglądaj Dalej/Wstecz lub naciśnij Odtwórz." },
-      { "q": "Ile bloków ma koło Minecraft o średnicy 21 bloków?", "a": "Koło Minecraft o średnicy 21 bloków używa 56 bloków." },
-      { "q": "Ile bloków ma koło Minecraft o średnicy 33 bloków?", "a": "Koło Minecraft o średnicy 33 bloków używa 112 bloków." },
-      { "q": "Ile bloków ma koło Minecraft o średnicy 101 bloków?", "a": "Koło Minecraft o średnicy 101 bloków używa 316 bloków." }
-    ]
+      {
+        "q": "Jak zbudować koło w Minecraft?",
+        "a": "Wybierz średnicę, skopiuj plan z siatki i umieszczaj bloki pojedynczo. Zacznij od środkowego bloku i przesuwaj się na zewnątrz, a wynik zawsze będzie idealny."
+      },
+      {
+        "q": "Jakiego rozmiaru koła użyć?",
+        "a": "Małe koła (5-15 bloków) pasują do fontann i okien, 21-49 do wież i pomieszczeń, a powyżej 65 do ogromnych budowli, takich jak stadiony i kolosea."
+      },
+      {
+        "q": "Czy plany działają w Java i Bedrock?",
+        "a": "Tak. Siatka pokazuje pozycje bloków, więc działa identycznie w edycji Java i Bedrock."
+      },
+      {
+        "q": "Jak zbudować sferę lub kopułę?",
+        "a": "Przełącz się na zakładkę sfera lub kopuła i użyj suwaka warstw, aby zobaczyć każdy przekrój od dołu do góry. Buduj warstwę po warstwie."
+      },
+      {
+        "q": "Czy mogę kopiować komendy /setblock?",
+        "a": "Tak — kliknij Kopiuj /setblock, aby uzyskać każdy blok jako komendę ze współrzędnymi świata. Dla sfer, kopuł, torusów i elipsoid użyj Kopiuj wszystkie warstwy."
+      },
+      {
+        "q": "Czym jest tryb budowniczego?",
+        "a": "Tryb budowniczego zamienia plan w przewodnik krok po kroku: zaznaczaj bloki kliknięciem, przeglądaj Dalej/Wstecz lub naciśnij Odtwórz."
+      },
+      {
+        "q": "Ile bloków ma koło Minecraft o średnicy 21 bloków?",
+        "a": "Koło Minecraft o średnicy 21 bloków używa 56 bloków."
+      },
+      {
+        "q": "Ile bloków ma koło Minecraft o średnicy 33 bloków?",
+        "a": "Koło Minecraft o średnicy 33 bloków używa 112 bloków."
+      },
+      {
+        "q": "Ile bloków ma koło Minecraft o średnicy 101 bloków?",
+        "a": "Koło Minecraft o średnicy 101 bloków używa 316 bloków."
+      }
+    ],
+    "intro": "Generator kół do Minecrafta to narzędzie online, które zamienia średnicę w plan blok po bloku. Oto najczęstsze pytania graczy:"
   },
   "footer": {
     "tagline": "Darmowe plany kół, owali, sfer i kopuł do Minecrafta.",

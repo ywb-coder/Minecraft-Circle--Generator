@@ -46,7 +46,8 @@ module.exports = async function main() {
         return t.includes("FAQPage");
       });
       check(`05 jsonld faq ${path}`, hasFaq);
-      const alt = (content.match(/rel="alternate"/g) || []).length;
+      // hreflang links only (the head also carries the text/markdown alternate)
+      const alt = (content.match(/<link[^>]+hrefLang=/gi) || []).length;
       check(`05 alternates 12 ${path}`, alt === 12, `count=${alt}`);
       check(`05 canonical ${path}`, /rel="canonical"/.test(content));
       const desc = await page.locator('meta[name="description"]').first().getAttribute("content");
@@ -169,7 +170,7 @@ module.exports = async function main() {
     const zhH1 = await page.locator("h1").first().textContent();
     check("05 zh 200", !!zhResp && zhResp.status() === 200, zhResp ? String(zhResp.status()) : "no resp");
     check("05 zh h1 non-empty", !!zhH1 && zhH1.trim().length > 0);
-    check("05 zh hreflang 12", (zhContent.match(/rel="alternate"/g) || []).length === 12);
+    check("05 zh hreflang 12", (zhContent.match(/<link[^>]+hrefLang=/gi) || []).length === 12);
     check("05 zh no errors", errAt() === zhBefore);
 
     check("05 no new errors overall", errAt() === e0);

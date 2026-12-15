@@ -14,9 +14,11 @@ export const rootMetadata: Metadata = {
   verification: {
     google: "google59dae63d03160853.html",
   },
+  // No "%s | CircleGen" template suffix: shape and blog titles already
+  // exceed 60 chars in several locales once the suffix is appended.
   title: {
     default: "Minecraft Circle Generator — Free Block Blueprints",
-    template: "%s | CircleGen",
+    template: "%s",
   },
   description:
     "Free Minecraft circle generator with block-by-block pixel blueprints for circles, ovals, spheres, domes and arcs. Works for Java and Bedrock.",

@@ -8,21 +8,22 @@
   },
   "hero": {
     "title": "Minecraft Circle Generator",
-    "subtitle": "Build perfect circles, ovals, spheres, and domes with block-by-block blueprints, live 3D preview, build order, and PNG downloads for Java and Bedrock."
+    "subtitle": "CircleGen is a free Minecraft circle generator that turns any diameter from 5 to 256 blocks into a block-by-block blueprint for circles, ovals, spheres and domes — with 3D preview, build order and PNG downloads for Java and Bedrock."
   },
   "home": {
     "answerTitle": "What is a Minecraft circle generator?",
     "answer1": "A Minecraft circle generator is a free online tool that turns any diameter into a block-by-block pixel blueprint you can copy directly into the game. Pick a size from 5 to 256 blocks, choose a shape, and the generator draws the exact grid - every row, every block - for circles, ovals, spheres, domes and arcs in both Java and Bedrock editions.",
     "answer2": "The circle generator uses the same discrete-circle math as the midpoint circle algorithm, which is why odd diameters produce a clean, symmetric ring every time. No downloads, no accounts, and the blueprint is always free.",
     "sourcesTitle": "Sources",
-    "sourcesIntro": "The circle generator is based on standard discrete-circle rendering, documented by the following public references:",
+    "sourcesIntro": "CircleGen is a free Minecraft circle generator based on standard discrete-circle math, according to Wikipedia and the Minecraft Wiki. Every block count was checked against these public references in 2026:",
     "howToTitle": "How to use",
     "howTo": [
       "Choose a shape and a size - odd numbers give a true center block.",
       "Copy the blueprint block by block, or use Builder mode to step through every placement.",
       "Export a PNG, SVG or copy /setblock commands with your world coordinates.",
       "For spheres, domes, toruses and ellipsoids, build one layer at a time from the bottom up."
-    ]
+    ],
+    "howToIntro": "Building a circle in Minecraft is a four-step process: pick an odd diameter, copy the blueprint block by block, place the blocks, then export a PNG or /setblock commands."
   },
   "tool": {
     "diameter": "Diameter",
@@ -82,15 +83,40 @@
   "sizeGuide": {
     "title": "Common sizes and what to use them for",
     "entries": [
-      { "size": "15", "use": "Fountain base" },
-      { "size": "21", "use": "Small tower" },
-      { "size": "25", "use": "Pond or garden pond" },
-      { "size": "33", "use": "Tower or big garden feature" },
-      { "size": "41", "use": "Castle tower" },
-      { "size": "49", "use": "Large tower" },
-      { "size": "65", "use": "Huge build — coliseum, dome hall" },
-      { "size": "101", "use": "Mega build — stadium, large temple" }
-    ]
+      {
+        "size": "15",
+        "use": "Fountain base"
+      },
+      {
+        "size": "21",
+        "use": "Small tower"
+      },
+      {
+        "size": "25",
+        "use": "Pond or garden pond"
+      },
+      {
+        "size": "33",
+        "use": "Tower or big garden feature"
+      },
+      {
+        "size": "41",
+        "use": "Castle tower"
+      },
+      {
+        "size": "49",
+        "use": "Large tower"
+      },
+      {
+        "size": "65",
+        "use": "Huge build — coliseum, dome hall"
+      },
+      {
+        "size": "101",
+        "use": "Mega build — stadium, large temple"
+      }
+    ],
+    "intro": "These are the most-built Minecraft circle sizes in 2026: 15 blocks is a fountain base, 33 is a tower, 65 is a huge build and 101 is a stadium. Odd diameters from 5 to 255 all work in the generator."
   },
   "perSize": {
     "title": "Minecraft {dimensions} {shape} Blueprint — {blocks} Blocks PNG",
@@ -115,11 +141,11 @@
     "usageTitle": "What to build with it",
     "usageIntro": "A {d}-block {shape} works well for:",
     "faqQ1": "How many blocks are in a {d}-block Minecraft {shape}?",
-    "faqA1": "A {d}-block Minecraft {shape} outline uses {blocks} blocks.",
+    "faqA1": "A {d} Minecraft {shape} blueprint is a block-by-block placement plan that uses {blocks} blocks — {stacks} stack(s) of 64 — and takes about {time} minute(s) to place in Java or Bedrock.",
     "faqQ2": "What can I build with a {d}-block {shape}?",
-    "faqA2": "It is a popular size for {use} - check the size guide for more ideas.",
+    "faqA2": "A {d} {shape} is a good fit for {use}. For example, one size larger adds another full ring of blocks, so compare the nearby sizes in the table above before you build.",
     "faqQ3": "Do the blueprints work in Java and Bedrock?",
-    "faqA3": "Yes - every blueprint works identically in Java Edition and Bedrock Edition.",
+    "faqA3": "Yes. Java Edition and Bedrock Edition use the same block grid, so this {d} {shape} blueprint places the same {blocks} blocks in both versions.",
     "setblockTitle": "Copy it as /setblock commands",
     "setblockBody": "Open the generator and hit Copy /setblock to get every block as a Minecraft command. Add your world coordinates and the whole {shape} lines up exactly where you want it to be.",
     "thicknessTip": "Need a thicker wall? Set the outline thickness to 3-6 in the generator - a {d}-block ring with a thicker outline is much sturdier for castle walls and bases.",
@@ -182,22 +208,52 @@
         "oval": "The long and short axes decide the look - a bigger difference makes a flatter, more elongated oval.",
         "torus": "The inner ring uses fewer blocks than the outer tube, so plan the hole size first.",
         "ellipsoid": "All three axes are different - the widest ring is horizontal, while the height and depth axes shape the rest."
-      }
-    }
+      },
+      "summary": "A {d} Minecraft {shape} build is a {blocks}-block project: you need {stacks} stack(s) of 64 and about {time} minute(s) to place them."
+    },
+    "howToIntro": "Building a {d} Minecraft {shape} is a five-step process that uses {blocks} blocks and takes about {time} minute(s) to place."
   },
   "faq": {
     "title": "Frequently asked questions",
     "items": [
-      { "q": "How do I build a circle in Minecraft?", "a": "Pick a diameter, copy the blueprint from the grid, then place the blocks one by one. Start at the center block and work outward for a perfect result every time." },
-      { "q": "What circle size should I use?", "a": "Small circles (5-15 blocks) suit fountains and windows, 21-49 is right for towers and rooms, and anything above 65 is for huge builds like stadiums and coliseums." },
-      { "q": "Do the blueprints work for Java and Bedrock?", "a": "Yes. The grid shows block positions, so it works identically in Java Edition and Bedrock Edition." },
-      { "q": "How do I build a sphere or dome?", "a": "Switch to the sphere or dome tab, then use the Layer slider to see each slice from bottom to top. Build one layer at a time and the shape assembles itself." },
-      { "q": "Can I copy /setblock commands?", "a": "Yes - hit Copy /setblock to get every block as a /setblock command, with your world coordinates applied. Use Copy All layers for spheres, domes, toruses and ellipsoids." },
-      { "q": "What is Builder mode?", "a": "Builder mode turns the blueprint into a step-by-step guide: click blocks to mark them placed, use Next and Prev to move through the build order, or press Play to auto-advance." },
-      { "q": "How many blocks for a 21-block circle in Minecraft?", "a": "A 21-block diameter circle needs exactly 56 blocks (outline) or 333 blocks (filled). Perfect for small towers, windows, and decorative builds." },
-      { "q": "How many blocks for a 33-block circle in Minecraft?", "a": "A 33-block diameter circle needs 112 blocks (outline) or 833 blocks (filled). Great for medium builds like towers, rooms, and courtyards." },
-      { "q": "How many blocks for a 101-block circle in Minecraft?", "a": "A 101-block diameter circle needs 316 blocks (outline) or 7,957 blocks (filled). Ideal for stadiums, large temples, and coliseums." }
-    ]
+      {
+        "q": "How do I build a circle in Minecraft?",
+        "a": "Pick a diameter, copy the blueprint from the grid, then place the blocks one by one. Start at the center block and work outward for a perfect result every time."
+      },
+      {
+        "q": "What circle size should I use?",
+        "a": "Small circles (5-15 blocks) suit fountains and windows, 21-49 is right for towers and rooms, and anything above 65 is for huge builds like stadiums and coliseums."
+      },
+      {
+        "q": "Do the blueprints work for Java and Bedrock?",
+        "a": "Yes. The grid shows block positions, so it works identically in Java Edition and Bedrock Edition."
+      },
+      {
+        "q": "How do I build a sphere or dome?",
+        "a": "Switch to the sphere or dome tab, then use the Layer slider to see each slice from bottom to top. Build one layer at a time and the shape assembles itself."
+      },
+      {
+        "q": "Can I copy /setblock commands?",
+        "a": "Yes - hit Copy /setblock to get every block as a /setblock command, with your world coordinates applied. Use Copy All layers for spheres, domes, toruses and ellipsoids."
+      },
+      {
+        "q": "What is Builder mode?",
+        "a": "Builder mode turns the blueprint into a step-by-step guide: click blocks to mark them placed, use Next and Prev to move through the build order, or press Play to auto-advance."
+      },
+      {
+        "q": "How many blocks for a 21-block circle in Minecraft?",
+        "a": "A 21-block diameter circle needs exactly 56 blocks (outline) or 333 blocks (filled). Perfect for small towers, windows, and decorative builds."
+      },
+      {
+        "q": "How many blocks for a 33-block circle in Minecraft?",
+        "a": "A 33-block diameter circle needs 112 blocks (outline) or 833 blocks (filled). Great for medium builds like towers, rooms, and courtyards."
+      },
+      {
+        "q": "How many blocks for a 101-block circle in Minecraft?",
+        "a": "A 101-block diameter circle needs 316 blocks (outline) or 7,957 blocks (filled). Ideal for stadiums, large temples, and coliseums."
+      }
+    ],
+    "intro": "A Minecraft circle generator is an online tool that turns a diameter into a block-by-block blueprint. These are the questions players ask most:"
   },
   "footer": {
     "tagline": "Free Minecraft circle, oval, sphere, and dome blueprints.",

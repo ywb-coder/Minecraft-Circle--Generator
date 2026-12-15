@@ -60,10 +60,60 @@ function bootstrapGtag(): void {
   }
 }
 
+type IdleWindow = Window & {
+  requestIdleCallback?: (
+    callback: () => void,
+    options?: { timeout: number }
+  ) => number;
+  cancelIdleCallback?: (handle: number) => void;
+};
+
+/**
+ * Load Google Analytics after the page has loaded and the main thread is idle
+ * (or as soon as the visitor interacts, whichever comes first). gtag.js is
+ * ~180 KB and was showing up as the largest single blocking task in
+ * Lighthouse (TBT); deferring it keeps first paint and interactivity cheap.
+ */
 export default function ConsentGate() {
   useEffect(() => {
-    const init = window.setTimeout(bootstrapGtag, 0);
-    return () => window.clearTimeout(init);
+    const idleWindow = window as IdleWindow;
+    let idleId: number | undefined;
+    let timerId: number | undefined;
+    let started = false;
+
+    const start = () => {
+      if (started) return;
+      started = true;
+      window.removeEventListener("pointerdown", start);
+      window.removeEventListener("keydown", start);
+      window.removeEventListener("load", schedule);
+      bootstrapGtag();
+    };
+
+    const schedule = () => {
+      if (started) return;
+      if (typeof idleWindow.requestIdleCallback === "function") {
+        idleId = idleWindow.requestIdleCallback(start, { timeout: 2500 });
+      } else {
+        timerId = window.setTimeout(start, 1200);
+      }
+    };
+
+    window.addEventListener("pointerdown", start, { passive: true });
+    window.addEventListener("keydown", start);
+    if (document.readyState === "complete") {
+      schedule();
+    } else {
+      window.addEventListener("load", schedule, { once: true });
+    }
+
+    return () => {
+      if (idleId !== undefined) idleWindow.cancelIdleCallback?.(idleId);
+      if (timerId !== undefined) window.clearTimeout(timerId);
+      window.removeEventListener("pointerdown", start);
+      window.removeEventListener("keydown", start);
+      window.removeEventListener("load", schedule);
+    };
   }, []);
 
   return null;

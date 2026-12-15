@@ -4,6 +4,7 @@ export default function SizeGuideTable({ dict }: { dict: Dictionary }) {
   return (
     <div className="mc-panel pixel-corners p-3">
       <h2 className="font-pixel text-[10px] text-ink">{dict.sizeGuide.title}</h2>
+      <p className="mt-2 text-sm leading-7 text-muted">{dict.sizeGuide.intro}</p>
       <table className="mt-3 w-full border-collapse">
         <thead>
           <tr className="border-b-2 border-mc-border text-left">
