@@ -1,4 +1,4 @@
-import { SITE_URL } from "@/lib/config";
+import { HREFLANG_MAP, SITE_NAME, SITE_URL } from "@/lib/config";
 import { blogIndexPath } from "@/lib/blog-content";
 import {
   SCHEMA_IDS,
@@ -51,7 +51,7 @@ export default function ArticleJsonLd({
       "@type": "WebPage",
       "@id": pageSchemaId(path),
     },
-    inLanguage: locale,
+    inLanguage: HREFLANG_MAP[locale],
   };
 
   const breadcrumb = {
@@ -62,7 +62,7 @@ export default function ArticleJsonLd({
       {
         "@type": "ListItem",
         position: 1,
-        name: locale === "es" ? "Inicio" : "Home",
+        name: SITE_NAME,
         item: homeUrl,
       },
       {

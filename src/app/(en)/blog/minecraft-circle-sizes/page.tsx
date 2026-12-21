@@ -37,7 +37,7 @@ const faqJsonLd = {
       name: "What size circle do I need for a Minecraft well?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "A diameter of 7–9 blocks works best for most wells. Diameter 7 gives a cozy 16-block hollow ring, while diameter 9 provides more room with 32 blocks. Either size looks natural as a well opening.",
+        text: "A diameter of 7–9 blocks works best for most wells. Diameter 7 gives a cozy 16-block hollow ring, while diameter 9 provides more room with 24 blocks. Either size looks natural as a well opening.",
       },
     },
     {
@@ -45,7 +45,7 @@ const faqJsonLd = {
       name: "How many stacks of blocks do I need for a circle?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "It depends on the diameter and whether the circle is hollow or filled. A hollow diameter-21 circle needs 56 blocks (1 stack). A filled diameter-21 needs 333 blocks (about 5.2 stacks). Use the chart above to find exact stack counts.",
+        text: "It depends on the diameter and whether the circle is hollow or filled. A hollow diameter-21 circle needs 56 blocks (1 stack). A filled diameter-21 needs 349 blocks (about 5.5 stacks). Use the chart above to find exact stack counts.",
       },
     },
     {
@@ -53,7 +53,7 @@ const faqJsonLd = {
       name: "What is the biggest practical circle in Minecraft?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Diameter 101 (filled: 7,957 blocks, ~125 stacks) is a realistic upper limit for most survival builds. Larger diameters like 125+ are possible but require significant resource gathering. In creative mode, there is no practical limit — diameter 255 is the maximum for a single plane.",
+        text: "Diameter 101 (filled: 8,021 blocks, ~125 stacks) is a realistic upper limit for most survival builds. Larger diameters like 125+ are possible but require significant resource gathering. In creative mode, there is no practical limit — diameter 255 is the maximum for a single plane.",
       },
     },
   ],
@@ -131,7 +131,7 @@ export default async function MinecraftCircleSizesPage() {
             />
             <figcaption className="mt-3 text-sm leading-6 text-muted">
               Generated diagram, not an in-game screenshot: diameter 21 uses a
-              56-block hollow ring and 333 filled blocks.
+              56-block hollow ring and 349 filled blocks.
             </figcaption>
           </figure>
         </section>
@@ -145,7 +145,7 @@ export default async function MinecraftCircleSizesPage() {
           <p className="mt-1 text-sm leading-7 text-muted">
             A diameter of 7–9 blocks is the sweet spot for wells. Diameter 7
             gives you a 16-block ring that feels cozy and natural. Diameter 9
-            (32 blocks) leaves room for a water source block in the center and
+            (24 blocks) leaves room for a water source block in the center and
             looks more proportional on most builds.
           </p>
 
@@ -162,7 +162,7 @@ export default async function MinecraftCircleSizesPage() {
             Small combat arenas need at least diameter 21 (56 hollow blocks).
             Medium arenas at diameter 31 (84 blocks) give enough room for
             mob-spawning or PvP. Large spectator arenas reach diameter 41–51
-            (112–168 blocks) for a grand feel.
+            (112–144 blocks) for a grand feel.
           </p>
 
           <h3 className="mt-4 text-sm font-bold text-ink">Domes</h3>
@@ -177,7 +177,7 @@ export default async function MinecraftCircleSizesPage() {
           <p className="mt-1 text-sm leading-7 text-muted">
             Stadiums and colosseums typically use diameter 51–81. At these
             sizes, the curve looks smooth and the interior can hold seating
-            tiers, courts, or tracks. Budget 168–264 blocks for the
+            tiers, courts, or tracks. Budget 144–228 blocks for the
             perimeter ring alone.
           </p>
         </section>
@@ -211,94 +211,95 @@ export default async function MinecraftCircleSizesPage() {
                 <tr className="border-b border-mc-border/50">
                   <td className="px-3 py-2">5</td>
                   <td className="px-3 py-2">12</td>
-                  <td className="px-3 py-2">17</td>
+                  <td className="px-3 py-2">21</td>
                   <td className="px-3 py-2">&lt;1</td>
                   <td className="px-3 py-2">Tiny details</td>
                 </tr>
                 <tr className="border-b border-mc-border/50">
                   <td className="px-3 py-2">7</td>
                   <td className="px-3 py-2">16</td>
-                  <td className="px-3 py-2">33</td>
+                  <td className="px-3 py-2">37</td>
                   <td className="px-3 py-2">&lt;1</td>
                   <td className="px-3 py-2">Well openings</td>
                 </tr>
                 <tr className="border-b border-mc-border/50">
                   <td className="px-3 py-2">9</td>
-                  <td className="px-3 py-2">32</td>
-                  <td className="px-3 py-2">57</td>
-                  <td className="px-3 py-2">1</td>
+                  <td className="px-3 py-2">24</td>
+                  <td className="px-3 py-2">69</td>
+                  <td className="px-3 py-2">2</td>
                   <td className="px-3 py-2">Watchtowers</td>
                 </tr>
                 <tr className="border-b border-mc-border/50">
                   <td className="px-3 py-2">11</td>
                   <td className="px-3 py-2">28</td>
-                  <td className="px-3 py-2">89</td>
+                  <td className="px-3 py-2">97</td>
                   <td className="px-3 py-2">2</td>
                   <td className="px-3 py-2">Fountains</td>
                 </tr>
                 <tr className="border-b border-mc-border/50">
                   <td className="px-3 py-2">15</td>
                   <td className="px-3 py-2">40</td>
-                  <td className="px-3 py-2">169</td>
+                  <td className="px-3 py-2">177</td>
                   <td className="px-3 py-2">3</td>
                   <td className="px-3 py-2">Tower bases</td>
                 </tr>
                 <tr className="border-b border-mc-border/50">
                   <td className="px-3 py-2">21</td>
                   <td className="px-3 py-2">56</td>
-                  <td className="px-3 py-2">333</td>
+                  <td className="px-3 py-2">349</td>
                   <td className="px-3 py-2">6</td>
                   <td className="px-3 py-2">Arenas</td>
                 </tr>
                 <tr className="border-b border-mc-border/50">
                   <td className="px-3 py-2">31</td>
                   <td className="px-3 py-2">84</td>
-                  <td className="px-3 py-2">729</td>
+                  <td className="px-3 py-2">749</td>
                   <td className="px-3 py-2">12</td>
                   <td className="px-3 py-2">Castle walls</td>
                 </tr>
                 <tr className="border-b border-mc-border/50">
                   <td className="px-3 py-2">41</td>
                   <td className="px-3 py-2">112</td>
-                  <td className="px-3 py-2">1,293</td>
+                  <td className="px-3 py-2">1,313</td>
                   <td className="px-3 py-2">21</td>
                   <td className="px-3 py-2">Large arenas</td>
                 </tr>
                 <tr className="border-b border-mc-border/50">
                   <td className="px-3 py-2">51</td>
-                  <td className="px-3 py-2">168</td>
-                  <td className="px-3 py-2">2,005</td>
-                  <td className="px-3 py-2">32</td>
+                  <td className="px-3 py-2">144</td>
+                  <td className="px-3 py-2">2,053</td>
+                  <td className="px-3 py-2">33</td>
                   <td className="px-3 py-2">City walls</td>
                 </tr>
                 <tr className="border-b border-mc-border/50">
                   <td className="px-3 py-2">65</td>
-                  <td className="px-3 py-2">188</td>
-                  <td className="px-3 py-2">3,273</td>
+                  <td className="px-3 py-2">180</td>
+                  <td className="px-3 py-2">3,313</td>
                   <td className="px-3 py-2">52</td>
                   <td className="px-3 py-2">Mega domes</td>
                 </tr>
                 <tr className="border-b border-mc-border/50">
                   <td className="px-3 py-2">81</td>
-                  <td className="px-3 py-2">264</td>
-                  <td className="px-3 py-2">5,097</td>
-                  <td className="px-3 py-2">80</td>
+                  <td className="px-3 py-2">228</td>
+                  <td className="px-3 py-2">5,169</td>
+                  <td className="px-3 py-2">81</td>
                   <td className="px-3 py-2">Stadiums</td>
                 </tr>
                 <tr>
                   <td className="px-3 py-2">101</td>
-                  <td className="px-3 py-2">316</td>
-                  <td className="px-3 py-2">7,957</td>
-                  <td className="px-3 py-2">125</td>
+                  <td className="px-3 py-2">284</td>
+                  <td className="px-3 py-2">8,021</td>
+                  <td className="px-3 py-2">126</td>
                   <td className="px-3 py-2">Megabuilds</td>
                 </tr>
               </tbody>
             </table>
           </div>
           <p className="mt-3 text-sm leading-7 text-muted">
-            Counts come from the CircleGen blueprint. At small diameters the
-            ring can be two blocks thick in places, so counts do not always
-            increase smoothly.
+            Counts come from the CircleGen blueprint. A block is filled when its
+            center lies inside a circle of the stated diameter; the hollow
+            count is the one-block edge of that disc — the same convention
+            as the standard Minecraft circle charts.
           </p>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
@@ -311,7 +312,7 @@ export default async function MinecraftCircleSizesPage() {
             />
             <figcaption className="mt-3 text-sm leading-6 text-muted">
               Generated blueprint, not an in-game screenshot: diameter 101 is a
-              practical upper limit for most survival builds, with a 316-block
+              practical upper limit for most survival builds, with a 284-block
               hollow ring.
             </figcaption>
           </figure>
@@ -343,8 +344,8 @@ export default async function MinecraftCircleSizesPage() {
             <li>
               <strong className="text-ink">Material needs:</strong> Filled
               circles scale with the square of the radius. A diameter-31
-              filled circle needs 729 blocks (about 12 stacks) — manageable
-              in survival. A diameter-51 filled circle needs 2,005 blocks (32
+              filled circle needs 749 blocks (about 12 stacks) — manageable
+              in survival. A diameter-51 filled circle needs 2,053 blocks (33
               stacks), which requires significant mining.
             </li>
           </ul>
@@ -362,13 +363,13 @@ export default async function MinecraftCircleSizesPage() {
             <li>
               <strong className="text-ink">Hollow circles</strong> are
               dramatically cheaper than filled ones. A hollow diameter-51
-              circle needs only 168 blocks (about 2.6 stacks), while the filled
-              version needs 2,005 (32 stacks).
+              circle needs only 144 blocks (about 2.3 stacks), while the filled
+              version needs 2,053 (33 stacks).
             </li>
             <li>
               <strong className="text-ink">Domes multiply the cost.</strong> A
               full sphere uses roughly 4× the blocks of a single circle slice.
-              A diameter-21 sphere uses about 986 blocks (16 stacks) for
+              A diameter-21 sphere uses about 898 blocks (14 stacks) for
               the hollow shell.
             </li>
             <li>
@@ -420,7 +421,7 @@ export default async function MinecraftCircleSizesPage() {
               <p className="mt-1 text-sm leading-7 text-muted">
                 A diameter of 7–9 blocks works best for most wells. Diameter 7
                 gives a cozy 16-block hollow ring, while diameter 9 provides
-                more room with 32 blocks. Either size looks natural as a well
+                more room with 24 blocks. Either size looks natural as a well
                 opening.
               </p>
             </div>
@@ -431,7 +432,7 @@ export default async function MinecraftCircleSizesPage() {
               <p className="mt-1 text-sm leading-7 text-muted">
                 It depends on the diameter and whether the circle is hollow or
                 filled. A hollow diameter-21 circle needs 56 blocks (1 stack).
-                A filled diameter-21 needs 333 blocks (about 5.2 stacks). Use
+                A filled diameter-21 needs 349 blocks (about 5.5 stacks). Use
                 the chart above to find exact stack counts.
               </p>
             </div>
@@ -440,7 +441,7 @@ export default async function MinecraftCircleSizesPage() {
                 What is the biggest practical circle in Minecraft?
               </h3>
               <p className="mt-1 text-sm leading-7 text-muted">
-                Diameter 101 (filled: 7,957 blocks, ~125 stacks) is a
+                Diameter 101 (filled: 8,021 blocks, ~125 stacks) is a
                 realistic upper limit for most survival builds. Larger
                 diameters like 125+ are possible but require significant
                 resource gathering. In creative mode, there is no practical

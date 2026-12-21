@@ -246,11 +246,11 @@
       },
       {
         "q": "Quanti blocchi ha un cerchio Minecraft di 33 blocchi?",
-        "a": "Un cerchio Minecraft di 33 blocchi usa 112 blocchi."
+        "a": "Un cerchio Minecraft di 33 blocchi usa 92 blocchi."
       },
       {
         "q": "Quanti blocchi ha un cerchio Minecraft di 101 blocchi?",
-        "a": "Un cerchio Minecraft di 101 blocchi usa 316 blocchi."
+        "a": "Un cerchio Minecraft di 101 blocchi usa 284 blocchi."
       }
     ],
     "intro": "Un generatore di cerchi Minecraft è uno strumento online che trasforma un diametro in un progetto blocco per blocco. Ecco le domande più frequenti:"

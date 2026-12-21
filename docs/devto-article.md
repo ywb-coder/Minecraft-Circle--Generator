@@ -37,7 +37,7 @@ The interesting engineering choice: every size and shape is a **real static page
 
 Why bother? Three reasons:
 
-1. **It's genuinely useful data.** Each page answers the question you actually searched for: "how many blocks is a 101-block circle?" (316), "what should I use it for?" (stadiums, large temples). That's the kind of computed fact a copy-paste article can't provide.
+1. **It's genuinely useful data.** Each page answers the question you actually searched for: "how many blocks is a 101-block circle?" (284), "what should I use it for?" (stadiums, large temples). That's the kind of computed fact a copy-paste article can't provide.
 2. **The math runs once, at build time.** Visitors get instant pages with zero server cost — the whole site is static files on a CDN.
 3. **Each language gets its own pages.** The site ships in 11 languages (English, German, Spanish, French, Portuguese, Turkish, Italian, Russian, Polish, Indonesian, Chinese), each with its own pre-rendered shape pages and hreflang alternates — not machine-translated widgets, but proper localized pages.
 

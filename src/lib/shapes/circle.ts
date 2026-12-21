@@ -4,8 +4,59 @@ export const MIN_DIAMETER = 3;
 export const MAX_DIAMETER = 512;
 
 /**
- * Core band primitive: all cells whose center distance from the origin falls
- * in [lo, hi). All circle variants are expressed through this function.
+ * Counting convention (industry standard, matches the published circle
+ * charts): the diameter is the width in blocks. A cell belongs to the
+ * filled disc when its center lies inside a circle of that diameter, i.e.
+ * center distance <= d / 2. The outline is the edge of that disc: filled
+ * cells with at least one 4-neighbor outside the disc. This gives the
+ * canonical counts, e.g. d=21 outline 56 / filled 349 and
+ * d=101 outline 284 / filled 8,021.
+ *
+ * Coordinates are integer cell offsets. For odd diameters the center cell
+ * is (0, 0); for even diameters the center falls between the four middle
+ * cells, so coordinates run -d/2 .. d/2-1 and the shape center is at
+ * (-0.5, -0.5). Width is exactly d blocks for both parities.
+ *
+ * Implementation works on per-row x-intervals of the disc, so outline and
+ * ring generation stay O(d + output) instead of scanning the whole disc.
+ */
+export function shapeCenter(d: number): number {
+  return d % 2 === 0 ? -0.5 : 0;
+}
+
+function axisRange(d: number): [number, number] {
+  return [-Math.floor(d / 2), Math.ceil(d / 2) - 1];
+}
+
+/** X-interval of cells in row y whose center is within radius r of center c. */
+export function rowRange(
+  c: number,
+  r: number,
+  y: number
+): [number, number] | null {
+  const dy = y - c;
+  const rest = r * r - dy * dy;
+  if (rest < 0) return null;
+  const dx = Math.sqrt(rest);
+  return [Math.ceil(c - dx), Math.floor(c + dx)];
+}
+
+/** Per-row x-intervals of the filled disc, top row first. */
+function discRows(d: number): { y: number; range: [number, number] }[] {
+  const c = shapeCenter(d);
+  const [min, max] = axisRange(d);
+  const rows: { y: number; range: [number, number] }[] = [];
+  for (let y = min; y <= max; y++) {
+    const range = rowRange(c, d / 2, y);
+    if (range) rows.push({ y, range });
+  }
+  return rows;
+}
+
+/**
+ * Legacy band primitive: cells whose center distance from the origin falls
+ * in [lo, hi). No longer used by circle variants because a distance band
+ * thickens diagonally at large diameters; kept for compatibility.
  */
 export function bandPoints(lo: number, hi: number): Point[] {
   const cells: Point[] = [];
@@ -21,61 +72,107 @@ export function bandPoints(lo: number, hi: number): Point[] {
   return cells;
 }
 
+/** Solid disc: every cell whose center is within d / 2 of the shape center. */
+export function filledCircle(d: number): Point[] {
+  if (d <= 1) return [{ x: 0, y: 0 }];
+  const cells: Point[] = [];
+  for (const { y, range } of discRows(d)) {
+    for (let x = range[0]; x <= range[1]; x++) cells.push({ x, y });
+  }
+  return cells;
+}
+
+/** Edge cells of a filled set: cells with a 4-neighbor outside the set. */
+export function edgePoints(filled: Point[]): Point[] {
+  const set = new Set(filled.map((p) => `${p.x},${p.y}`));
+  return filled.filter(
+    (p) =>
+      !set.has(`${p.x + 1},${p.y}`) ||
+      !set.has(`${p.x - 1},${p.y}`) ||
+      !set.has(`${p.x},${p.y + 1}`) ||
+      !set.has(`${p.x},${p.y - 1}`)
+  );
+}
+
 /**
- * Perfect pixel circle (ring) — the thin outline used by the leading
- * circle-generator tools: cells in [r - 0.5, r + 0.5), r = (d - 1) / 2.
+ * Edge cells from per-row intervals: a cell is on the edge when it is at a
+ * row end or the row above/below does not cover its x.
  */
+export function edgeFromRows(
+  rows: { y: number; range: [number, number] }[]
+): Point[] {
+  const cells: Point[] = [];
+  for (let i = 0; i < rows.length; i++) {
+    const { y, range } = rows[i];
+    const [a, b] = range;
+    const prev = rows[i - 1]?.range;
+    const next = rows[i + 1]?.range;
+    // Interior x covered by both neighbors are not edge cells; the edge
+    // segments are the parts of [a, b] outside the neighbor intersection,
+    // plus the row ends.
+    const coverLo = Math.max(prev?.[0] ?? Infinity, next?.[0] ?? Infinity);
+    const coverHi = Math.min(prev?.[1] ?? -Infinity, next?.[1] ?? -Infinity);
+    for (let x = a; x <= b; x++) {
+      if (x === a || x === b || x < coverLo || x > coverHi) {
+        cells.push({ x, y });
+      }
+    }
+  }
+  return cells;
+}
+
+/** Thin outline: the edge of the filled disc (one block thick). */
 export function outlineCircle(d: number): Point[] {
   if (d <= 1) return [{ x: 0, y: 0 }];
-  const r = (d - 1) / 2;
-  return bandPoints(r - 0.5, r + 0.5);
+  return edgeFromRows(discRows(d));
 }
 
-/** Thick ring: the outline expanded inward by (thickness - 1) blocks. */
+/** Disc rows minus an inner disc of radius innerR (same center). */
+function ringFromInnerRadius(d: number, innerR: number): Point[] {
+  const c = shapeCenter(d);
+  const cells: Point[] = [];
+  for (const { y, range } of discRows(d)) {
+    const inner = rowRange(c, innerR, y);
+    if (!inner) {
+      for (let x = range[0]; x <= range[1]; x++) cells.push({ x, y });
+      continue;
+    }
+    for (let x = range[0]; x < inner[0]; x++) cells.push({ x, y });
+    for (let x = inner[1] + 1; x <= range[1]; x++) cells.push({ x, y });
+  }
+  return cells;
+}
+
+/** Ring of the given wall thickness: disc minus the inner disc. */
 export function ringPoints(d: number, thickness: number): Point[] {
   if (d <= 1) return [{ x: 0, y: 0 }];
-  const r = (d - 1) / 2;
   const t = Math.max(1, thickness);
-  return bandPoints(r - 0.5 - (t - 1), r + 0.5);
+  const innerR = d / 2 - t;
+  if (innerR <= 0) return filledCircle(d);
+  return ringFromInnerRadius(d, innerR);
 }
 
-/** Hollow ring: the outer circle with an inner cut-out circle removed. */
+/** Hollow ring: outer disc with an inner disc of diameter innerD removed. */
 export function annulusPoints(outerD: number, innerD: number): Point[] {
   if (outerD <= 1) return [{ x: 0, y: 0 }];
-  const outerR = (outerD - 1) / 2;
-  const innerR = Math.min(innerD, outerD - 2) > 1 ? (innerD - 1) / 2 : -1;
-  return bandPoints(innerR + 0.5, outerR + 0.5);
+  if (innerD <= 1) return outlineCircle(outerD);
+  const innerR = Math.min(innerD, outerD - 2) / 2;
+  return ringFromInnerRadius(outerD, innerR);
 }
 
-/** Solid disc: for every row y, every cell with |x| <= round(sqrt(r^2 - y^2)). */
-export function filledCircle(d: number): Point[] {
-  const r = (d - 1) / 2;
-  const cells: Point[] = [];
-  const rr = Math.round(r);
-  for (let y = -rr; y <= rr; y++) {
-    const xm = Math.round(Math.sqrt(Math.max(0, r * r - y * y)));
-    for (let x = -xm; x <= xm; x++) {
-      cells.push({ x, y });
-    }
-  }
-  return cells;
-}
-
-/** Classic Minecraft circle chart: the filled disc minus its center column (the center row keeps its center cell). */
+/**
+ * Classic Minecraft circle chart: the filled disc minus its center column
+ * (the center row and the cap rows keep their center cell), leaving a
+ * reference gap to build against. Even diameters have no single center
+ * column, so the chart is the filled disc.
+ */
 export function chartCircle(d: number): Point[] {
+  const filled = filledCircle(d);
+  if (d % 2 === 0) return filled;
   const r = (d - 1) / 2;
-  const rr = Math.round(r);
-  const cells: Point[] = [];
-  for (let y = -rr; y <= rr; y++) {
-    const xm = Math.round(Math.sqrt(Math.max(0, r * r - y * y)));
-    const atCap = Math.abs(y) === rr;
-    const isCenterRow = y === 0;
-    for (let x = -xm; x <= xm; x++) {
-      if (!atCap && x === 0 && !isCenterRow) continue;
-      cells.push({ x, y });
-    }
-  }
-  return cells;
+  return filled.filter(
+    (p) => !(p.x === 0 && p.y !== 0 && Math.abs(p.y) < r)
+  );
 }
 
 export function circlePoints(d: number, style: CircleStyle): Point[] {

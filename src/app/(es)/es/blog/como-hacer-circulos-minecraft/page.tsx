@@ -60,7 +60,7 @@ const faqJsonLd = {
       name: "¿Cuántos bloques tiene un círculo de 15, 21 o 31?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "El contorno de un círculo de 15 usa 40 bloques, el de 21 usa 56, el de 31 usa 84 y el de 41 usa 112. Relleno por completo, el de 21 necesita 333 bloques. La tabla de medidas recoge todos los diámetros.",
+        text: "El contorno de un círculo de 15 usa 40 bloques, el de 21 usa 56, el de 31 usa 84 y el de 41 usa 112. Relleno por completo, el de 21 necesita 349 bloques. La tabla de medidas recoge todos los diámetros.",
       },
     },
     {
@@ -293,7 +293,7 @@ export default async function ComoHacerCirculosMinecraftPage() {
                 </tr>
                 <tr>
                   <td className="px-3 py-2">51</td>
-                  <td className="px-3 py-2">168</td>
+                  <td className="px-3 py-2">144</td>
                   <td className="px-3 py-2">Murallas de ciudad</td>
                 </tr>
               </tbody>
@@ -337,7 +337,7 @@ export default async function ComoHacerCirculosMinecraftPage() {
             </li>
             <li>
               <Link href="/es/circle/101/" className="pixel-link">
-                Círculo de 101 bloques — 316 bloques
+                Círculo de 101 bloques — 284 bloques
               </Link>
             </li>
             <li>
@@ -468,7 +468,7 @@ export default async function ComoHacerCirculosMinecraftPage() {
               <p className="mt-1 text-sm leading-7 text-muted">
                 El contorno de un círculo de 15 usa 40 bloques, el de 21 usa 56,
                 el de 31 usa 84 y el de 41 usa 112. Relleno por completo, el de
-                21 necesita 333 bloques. La tabla de medidas recoge todos los
+                21 necesita 349 bloques. La tabla de medidas recoge todos los
                 diámetros.
               </p>
             </div>

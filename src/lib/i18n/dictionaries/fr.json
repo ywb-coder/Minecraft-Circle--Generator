@@ -119,7 +119,7 @@
     "intro": "Voici les tailles de cercle Minecraft les plus construites en 2026 : 15 blocs est une fontaine, 33 est une tour, 65 est une grande construction et 101 est un stade. Tous les diamètres impairs de 5 à 255 fonctionnent dans le générateur."
   },
   "perSize": {
-    "title": "Minecraft {dimensions} {shape} — {blocks} blocs",
+    "title": "{shape} Minecraft {dimensions} — {blocks} blocs",
     "desc": "Obtenez le motif exact de blocs pour un {shape} Minecraft {dimensions}. {blocks} blocs nécessaires — fonctionne en Java et Bedrock.",
     "blocks": "blocs",
     "layer": "Couche",
@@ -246,11 +246,11 @@
       },
       {
         "q": "Combien de blocs dans un cercle Minecraft de 33 blocs ?",
-        "a": "Un cercle Minecraft de 33 blocs utilise 112 blocs."
+        "a": "Un cercle Minecraft de 33 blocs utilise 92 blocs."
       },
       {
         "q": "Combien de blocs dans un cercle Minecraft de 101 blocs ?",
-        "a": "Un cercle Minecraft de 101 blocs utilise 316 blocs."
+        "a": "Un cercle Minecraft de 101 blocs utilise 284 blocs."
       }
     ],
     "intro": "Un générateur de cercles Minecraft est un outil en ligne qui transforme un diamètre en plan bloc par bloc. Voici les questions les plus fréquentes :"

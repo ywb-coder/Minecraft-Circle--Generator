@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import RootDocument from "@/app/_seo/root-document";
 import { rootMetadata } from "@/app/_seo/root-metadata";
+import { HREFLANG_MAP } from "@/lib/config";
 import { isLocale } from "@/lib/i18n/locales";
 import "@/app/globals.css";
 
@@ -21,6 +22,8 @@ export default async function LocaleLayout({
   params: Promise<{ locale: string }>;
 }) {
   const { locale } = await params;
-  const lang = isLocale(locale) ? locale : "en";
+  // Use the same BCP 47 tag as hreflang/og:locale (zh -> zh-CN) so every
+  // language signal on the page agrees.
+  const lang = isLocale(locale) ? HREFLANG_MAP[locale] : "en";
   return <RootDocument lang={lang}>{children}</RootDocument>;
 }

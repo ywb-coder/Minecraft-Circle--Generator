@@ -16,6 +16,25 @@ import {
   type BlogSlug,
 } from "@/lib/blog-content";
 import { notFound } from "next/navigation";
+import { indexableCircleDiameters, localizePath } from "@/lib/seo";
+import { getShapeFacts } from "@/lib/shape-facts";
+
+/**
+ * Each guide routes readers (and link equity) to the tool pages it discusses:
+ * the shape hub, one representative indexable size page, and a related guide.
+ * The de/fr/pt/ru guides previously linked to none of these.
+ */
+const GUIDE_TARGETS: Record<
+  BlogSlug,
+  { shape: "circle" | "sphere" | "dome" | "oval"; sizePath: string; sizeLabel: string; related: BlogSlug }
+> = {
+  "minecraft-circle-guide": { shape: "circle", sizePath: "/circle/15", sizeLabel: "15x15", related: "minecraft-sphere-guide" },
+  "minecraft-circle-sizes": { shape: "circle", sizePath: "/circle/33", sizeLabel: "33x33", related: "minecraft-circle-guide" },
+  "minecraft-sphere-guide": { shape: "sphere", sizePath: "/sphere/21", sizeLabel: "21x21", related: "minecraft-dome-guide" },
+  "minecraft-dome-guide": { shape: "dome", sizePath: "/dome/21", sizeLabel: "21x21", related: "minecraft-sphere-guide" },
+  "minecraft-oval-guide": { shape: "oval", sizePath: "/oval/21/9", sizeLabel: "21x9", related: "minecraft-circle-guide" },
+  "minecraft-tower-guide": { shape: "circle", sizePath: "/circle/21", sizeLabel: "21x21", related: "minecraft-circle-sizes" },
+};
 
 export function generateStaticParams() {
   const out: { locale: string; slug: string }[] = [];
@@ -65,6 +84,8 @@ export default async function LocaleBlogPostPage({
   const post = BLOG_CONTENT[loc]?.[slug as BlogSlug];
   if (!post) notFound();
   const dict = await getDictionary(loc);
+  const target = GUIDE_TARGETS[slug as BlogSlug];
+  const shapeName = dict.tool[target.shape];
 
   const faqJsonLd = {
     "@context": "https://schema.org",
@@ -113,6 +134,63 @@ export default async function LocaleBlogPostPage({
             <p className="text-sm leading-7 text-muted">{post.description}</p>
           </div>
         </section>
+
+        <nav
+          aria-label={dict.perSize.openTool}
+          className="mt-6 flex flex-wrap gap-3"
+        >
+          <Link
+            href={localizePath(`/${target.shape}`, loc)}
+            className="mc-btn px-3! py-1!"
+          >
+            {shapeName} — {dict.hub.allSizes}
+          </Link>
+          <Link
+            href={localizePath(target.sizePath, loc)}
+            className="mc-btn px-3! py-1!"
+          >
+            {target.sizeLabel} {shapeName}
+          </Link>
+          <Link href={blogPath(loc, target.related)} className="mc-btn px-3! py-1!">
+            {BLOG_CONTENT[loc][target.related].title}
+          </Link>
+        </nav>
+
+        {slug === "minecraft-circle-sizes" && (
+          <section className="mt-8">
+            <h2 className="font-pixel text-sm text-ink pixel-shadow">
+              {dict.tool.sizeGuide}
+            </h2>
+            <table className="mt-4 w-full text-sm">
+              <caption className="sr-only">{dict.tool.sizeGuide}</caption>
+              <thead>
+                <tr>
+                  <th scope="col" className="text-left">
+                    {dict.perSize.factDiameter}
+                  </th>
+                  <th scope="col" className="text-left">
+                    {dict.perSize.factBlocks}
+                  </th>
+                </tr>
+              </thead>
+              <tbody>
+                {indexableCircleDiameters.map((d) => (
+                  <tr key={d}>
+                    <th scope="row" className="text-left font-normal">
+                      <Link
+                        href={localizePath(`/circle/${d}`, loc)}
+                        className="pixel-link"
+                      >
+                        {d}x{d}
+                      </Link>
+                    </th>
+                    <td>{getShapeFacts({ type: "circle", d }).blockCount}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </section>
+        )}
 
         {post.sections.map((section, i) => (
           <section key={i} className="mt-8">

@@ -17,7 +17,7 @@ export const rootMetadata: Metadata = {
   // No "%s | CircleGen" template suffix: shape and blog titles already
   // exceed 60 chars in several locales once the suffix is appended.
   title: {
-    default: "Minecraft Circle Generator — Free Block Blueprints",
+    default: "Minecraft Circle Generator — Free Pixel Blueprints",
     template: "%s",
   },
   description:

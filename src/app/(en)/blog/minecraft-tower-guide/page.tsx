@@ -124,7 +124,7 @@ export default async function MinecraftTowerGuidePage() {
           <p className="mt-3 text-sm leading-7 text-ink">
             These counts are for a one-block-thick ring at each diameter, not a
             finished tower. Interior is the approximate diameter minus two.
-            Small sizes do not scale smoothly: 9 uses 32 shell blocks while 11
+            Small sizes do not scale smoothly: 9 uses 24 shell blocks while 11
             uses 28, because of how the stepped outline bends.
           </p>
           <div className="mt-4 overflow-x-auto">
@@ -220,7 +220,7 @@ export default async function MinecraftTowerGuidePage() {
                       51-block landmark
                     </Link>
                   </td>
-                  <td className="px-3 py-2">168</td>
+                  <td className="px-3 py-2">144</td>
                   <td className="px-3 py-2">~49</td>
                   <td className="px-3 py-2">Large landmark</td>
                 </tr>

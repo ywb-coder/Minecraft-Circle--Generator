@@ -19,7 +19,9 @@ async function removeTxt(dir) {
       entry.name !== "__next._tree.txt" &&
       !(
         dir === outDir &&
-        ["llms.txt", "llms-full.txt", "robots.txt"].includes(entry.name)
+        (["llms.txt", "llms-full.txt", "robots.txt"].includes(entry.name) ||
+          // IndexNow key file (32-hex name, content is the key itself)
+          /^[0-9a-f]{32}\.txt$/.test(entry.name))
       )
     ) {
       await rm(full);

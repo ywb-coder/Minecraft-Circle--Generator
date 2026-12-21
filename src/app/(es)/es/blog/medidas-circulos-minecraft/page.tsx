@@ -28,18 +28,18 @@ export const metadata: Metadata = {
 };
 
 const sizeChart = [
-  { d: "5", hollow: "12", filled: "17", stacks: "<1", use: "Detalles pequeños" },
-  { d: "7", hollow: "16", filled: "33", stacks: "<1", use: "Brocales de pozo" },
-  { d: "9", hollow: "32", filled: "57", stacks: "1", use: "Torres de vigilancia" },
-  { d: "11", hollow: "28", filled: "89", stacks: "2", use: "Fuentes" },
-  { d: "15", hollow: "40", filled: "169", stacks: "3", use: "Bases de torre" },
-  { d: "21", hollow: "56", filled: "333", stacks: "6", use: "Arenas" },
-  { d: "31", hollow: "84", filled: "729", stacks: "12", use: "Murallas de castillo" },
-  { d: "41", hollow: "112", filled: "1.293", stacks: "21", use: "Arenas grandes" },
-  { d: "51", hollow: "168", filled: "2.005", stacks: "32", use: "Murallas de ciudad" },
-  { d: "65", hollow: "188", filled: "3.273", stacks: "52", use: "Cúpulas gigantes" },
-  { d: "81", hollow: "264", filled: "5.097", stacks: "80", use: "Estadios" },
-  { d: "101", hollow: "316", filled: "7.957", stacks: "125", use: "Megaconstrucciones" },
+  { d: "5", hollow: "12", filled: "21", stacks: "<1", use: "Detalles pequeños" },
+  { d: "7", hollow: "16", filled: "37", stacks: "<1", use: "Brocales de pozo" },
+  { d: "9", hollow: "24", filled: "69", stacks: "2", use: "Torres de vigilancia" },
+  { d: "11", hollow: "28", filled: "97", stacks: "2", use: "Fuentes" },
+  { d: "15", hollow: "40", filled: "177", stacks: "3", use: "Bases de torre" },
+  { d: "21", hollow: "56", filled: "349", stacks: "6", use: "Arenas" },
+  { d: "31", hollow: "84", filled: "749", stacks: "12", use: "Murallas de castillo" },
+  { d: "41", hollow: "112", filled: "1.313", stacks: "21", use: "Arenas grandes" },
+  { d: "51", hollow: "144", filled: "2.053", stacks: "33", use: "Murallas de ciudad" },
+  { d: "65", hollow: "180", filled: "3.313", stacks: "52", use: "Cúpulas gigantes" },
+  { d: "81", hollow: "228", filled: "5.169", stacks: "81", use: "Estadios" },
+  { d: "101", hollow: "284", filled: "8.021", stacks: "126", use: "Megaconstrucciones" },
 ] as const;
 
 const faqJsonLd = {
@@ -51,7 +51,7 @@ const faqJsonLd = {
       name: "¿Cuántos bloques necesita un círculo de 21 en Minecraft?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Un círculo de 21 bloques usa 56 bloques si es hueco y 333 si es relleno. La columna de pilas redondea hacia arriba la cantidad del relleno, así que necesitas 6 pilas: 5 completas y 13 bloques sueltos.",
+        text: "Un círculo de 21 bloques usa 56 bloques si es hueco y 349 si es relleno. La columna de pilas redondea hacia arriba la cantidad del relleno, así que necesitas 6 pilas: 5 completas y 29 bloques sueltos.",
       },
     },
     {
@@ -67,7 +67,7 @@ const faqJsonLd = {
       name: "¿Cuál es el círculo más grande que conviene construir en supervivencia?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Para la mayoría de builds de supervivencia, 101 bloques ya es un límite práctico: el contorno hueco usa 316 bloques y el relleno 7.957, unas 125 pilas. Puedes hacer círculos mayores, pero prepara materiales y espacio.",
+        text: "Para la mayoría de builds de supervivencia, 101 bloques ya es un límite práctico: el contorno hueco usa 284 bloques y el relleno 8.021, unas 125 pilas. Puedes hacer círculos mayores, pero prepara materiales y espacio.",
       },
     },
   ],
@@ -119,7 +119,7 @@ export default async function MedidasCirculosMinecraftPage() {
               <strong className="text-ink">21 → 56</strong>,{" "}
               <strong className="text-ink">31 → 84</strong>,{" "}
               <strong className="text-ink">41 → 112</strong>,{" "}
-              <strong className="text-ink">101 → 316</strong>.
+              <strong className="text-ink">101 → 284</strong>.
             </p>
           </div>
         </section>
@@ -212,7 +212,7 @@ export default async function MedidasCirculosMinecraftPage() {
             />
             <figcaption className="mt-3 text-sm leading-6 text-muted">
               Diagrama generado, no una captura del juego: el diámetro 101 usa
-              316 bloques de contorno y 7.957 bloques si se rellena. Es un tamaño
+              284 bloques de contorno y 8.021 bloques si se rellena. Es un tamaño
               de proyecto grande, no una decoración rápida.
             </figcaption>
           </figure>
@@ -226,7 +226,7 @@ export default async function MedidasCirculosMinecraftPage() {
             Una pila de Minecraft contiene 64 bloques. Para el círculo hueco,
             divide los bloques entre 64 y redondea hacia arriba; para el relleno,
             usa la columna de pilas directamente. Un círculo de 21, por ejemplo,
-            necesita 56 bloques huecos y 333 rellenos: 5 pilas completas y 13
+            necesita 56 bloques huecos y 349 rellenos: 5 pilas completas y 29
             bloques sueltos, es decir, 6 pilas en total.
           </p>
           <p className="mt-3 text-sm leading-7 text-ink">
@@ -267,8 +267,8 @@ export default async function MedidasCirculosMinecraftPage() {
             </li>
             <li>
               <strong className="text-ink">Materiales:</strong> el relleno crece
-              con el área, no solo con el borde. Un diámetro 31 relleno son 729
-              bloques; uno de 51 son 2.005. En supervivencia, empieza por el
+              con el área, no solo con el borde. Un diámetro 31 relleno son 749
+              bloques; uno de 51 son 2.053. En supervivencia, empieza por el
               anillo y valora si necesitas cerrar el centro.
             </li>
           </ul>
@@ -365,7 +365,7 @@ export default async function MedidasCirculosMinecraftPage() {
             </li>
             <li>
               <strong className="text-ink">Contar el anillo como si fuera el área.</strong>{" "}
-              Un diámetro 51 hueco son 168 bloques; el relleno son 2.005. Son dos
+              Un diámetro 51 hueco son 144 bloques; el relleno son 2.053. Son dos
               presupuestos distintos.
             </li>
             <li>
@@ -416,9 +416,9 @@ export default async function MedidasCirculosMinecraftPage() {
                 ¿Cuántos bloques necesita un círculo de 21 en Minecraft?
               </h3>
               <p className="mt-1 text-sm leading-7 text-muted">
-                Un círculo de 21 bloques usa 56 bloques si es hueco y 333 si es
+                Un círculo de 21 bloques usa 56 bloques si es hueco y 349 si es
                 relleno. La columna de pilas redondea hacia arriba la cantidad del
-                relleno, así que necesitas 6 pilas: 5 completas y 13 bloques
+                relleno, así que necesitas 6 pilas: 5 completas y 29 bloques
                 sueltos.
               </p>
             </div>
@@ -440,8 +440,8 @@ export default async function MedidasCirculosMinecraftPage() {
               </h3>
               <p className="mt-1 text-sm leading-7 text-muted">
                 Para la mayoría de builds de supervivencia, 101 bloques ya es un
-                límite práctico: el contorno hueco usa 316 bloques y el relleno
-                7.957, unas 125 pilas. Puedes hacer círculos mayores, pero prepara
+                límite práctico: el contorno hueco usa 284 bloques y el relleno
+                8.021, unas 125 pilas. Puedes hacer círculos mayores, pero prepara
                 materiales y espacio.
               </p>
             </div>
@@ -484,7 +484,7 @@ export default async function MedidasCirculosMinecraftPage() {
               <Link href="/es/circle/21/" className="pixel-link">
                 Plano de círculo de 21 bloques
               </Link>{" "}
-              — 56 bloques huecos y 333 rellenos.
+              — 56 bloques huecos y 349 rellenos.
             </li>
           </ul>
         </section>
