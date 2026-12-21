@@ -83,7 +83,7 @@ function LayerMini({ points, color }: { points: Point[]; color: string }) {
       width={w}
       height={h}
       viewBox={`0 0 ${w} ${h}`}
-      className="block shrink-0"
+      className="block h-auto max-w-full shrink-0"
       style={{
         backgroundColor: "rgba(5,13,31,0.55)",
         backgroundImage:

@@ -33,6 +33,7 @@ import LayerStack from "./LayerStack";
 import ShapeControls from "./ShapeControls";
 import SizeGuideTable from "./SizeGuideTable";
 import { clamp, DEFAULT_STATE, toInt, type ToolState } from "./tool-state";
+import { interpolate } from "@/lib/i18n/format";
 
 type Tab = "blueprint" | "preview" | "build";
 type MobileTab = "controls" | "preview" | "export";
@@ -118,7 +119,9 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
   const [tab, setTab] = useState<Tab>("blueprint");
   const [mobileTab, setMobileTab] = useState<MobileTab>("controls");
   const [orderIndex, setOrderIndex] = useState(0);
-  const [copied, setCopied] = useState(false);
+  const [toast, setToast] = useState<string | null>(null);
+  const [showAllLayers, setShowAllLayers] = useState(false);
+  const toastTimer = useRef<number | undefined>(undefined);
   const skipFirstWrite = useRef(true);
 
   useEffect(() => {
@@ -253,8 +256,22 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
       style: state.style,
       start: state.start,
       span: state.span,
+      thickness: clamp(state.thickness, 1, 6),
     });
   }, [shapeType, state.d, state.w, state.h, state.dp, state.t, state.thickness, state.inner, state.style, state.start, state.span]);
+
+  const [prevShapeType, setPrevShapeType] = useState(shapeType);
+  if (prevShapeType !== shapeType) {
+    setPrevShapeType(shapeType);
+    setToast(null);
+    setShowAllLayers(false);
+    if (shape.layers.length > 0) {
+      setState((s) => ({
+        ...s,
+        layerIndex: Math.floor((shape.layers.length - 1) / 2),
+      }));
+    }
+  }
 
   const layerIndex =
     shape.layers.length > 0
@@ -348,10 +365,14 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
     setOrderIndex(prev);
   };
 
-  const showCopied = () => {
-    setCopied(true);
-    window.setTimeout(() => setCopied(false), 2000);
+  const showToast = (message: string) => {
+    window.clearTimeout(toastTimer.current);
+    setToast(message);
+    toastTimer.current = window.setTimeout(() => setToast(null), 2500);
   };
+  const showCopied = () => showToast(dict.tool.copied);
+  const showDownloaded = (file: string) =>
+    showToast(interpolate(dict.tool.downloaded, { file }));
 
   const filename = `${state.type}-${
     state.type === "oval" ? `${state.w}x${state.h}` : state.type === "ellipsoid" ? `${state.w}x${state.h}x${state.dp}` : state.type === "torus" ? `${state.d}x${state.t}` : state.d
@@ -413,14 +434,17 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
   const handlePng = () => {
     trackEvent("download_png", { shape: state.type, blocks: points.length });
     downloadGridPng(points, color, `${filename}.png`);
+    showDownloaded(`${filename}.png`);
   };
   const handleSvg = () => {
     trackEvent("download_svg", { shape: state.type, blocks: points.length });
     downloadText(`${filename}.svg`, toSVG(points, color), "image/svg+xml");
+    showDownloaded(`${filename}.svg`);
   };
   const handleCsv = () => {
     trackEvent("download_csv", { shape: state.type, blocks: points.length });
     downloadText(`${filename}.csv`, pointsToCSV(points), "text/csv");
+    showDownloaded(`${filename}.csv`);
   };
   const handleJson = () => {
     trackEvent("download_json", { shape: state.type, blocks: points.length });
@@ -429,6 +453,7 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
       pointsToJSON(points, shapeExportMeta(shape)),
       "application/json"
     );
+    showDownloaded(`${filename}.json`);
   };
   const handleCopyBlocks = () =>
     copyToClipboard(blocksText(points), "copy_blocks", {
@@ -619,7 +644,35 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
           </>
         ) : (
           <>
+            {state.style === "chart" && state.type !== "arc" && (
+              <p className="max-w-xl text-center font-pixel text-[10px] leading-relaxed text-muted">
+                {dict.tool.chartNote}
+              </p>
+            )}
+            {state.type === "arc" && (
+              <p className="max-w-xl text-center font-pixel text-[10px] leading-relaxed text-muted">
+                {dict.tool.arcLegend}
+              </p>
+            )}
             {shape.layers.length > 0 ? (
+              <>
+              <button
+                type="button"
+                aria-pressed={showAllLayers}
+                className={`mc-btn px-2! py-1! ${showAllLayers ? "mc-btn-selected" : ""}`}
+                onClick={() => setShowAllLayers((v) => !v)}
+              >
+                {dict.tool.allLayers} ({shape.totalBlockCount})
+              </button>
+              {showAllLayers && (
+                <p className="max-w-xl text-center font-terminal text-sm leading-6 text-muted">
+                  {shape.layers.map((layer, i) => (
+                    <span key={layer.z} className="mx-1 inline-block">
+                      {dict.tool.layer} {i + 1}: {layer.points.length}
+                    </span>
+                  ))}
+                </p>
+              )}
               <LayerStack
                 layers={shape.layers}
                 activeIndex={layerIndex}
@@ -627,6 +680,7 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
                 dict={dict}
                 onSelect={(i) => setState((s) => ({ ...s, layerIndex: i }))}
               />
+              </>
             ) : null}
             <BlueprintGrid
               points={points}
@@ -646,14 +700,18 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
           {blockCount} {dict.tool.blocksCount}
           {shape.layers.length > 0 && (
             <span className="ml-3 text-xl text-muted">
-              {dict.tool.allLayers}: {shape.totalBlockCount} {dict.tool.blocksCount}
+              {dict.tool.layer} {layerIndex + 1}/{shape.layers.length}
+              {layerIndex === Math.floor((shape.layers.length - 1) / 2)
+                ? ` (${dict.tool.equator})`
+                : ""}{" "}
+              · {dict.tool.allLayers}: {shape.totalBlockCount} {dict.tool.blocksCount}
             </span>
           )}
         </p>
       </div>
 
-      {copied && (
-        <p className="font-pixel text-[10px] text-accent">{dict.tool.copied}</p>
+      {toast && (
+        <p role="status" className="font-pixel text-[10px] text-accent">{toast}</p>
       )}
 
       <div className="flex flex-wrap gap-1.5">
@@ -730,8 +788,8 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
           </button>
         )}
       </div>
-      {copied && (
-        <p className="font-pixel text-[10px] text-accent">{dict.tool.copied}</p>
+      {toast && (
+        <p role="status" className="font-pixel text-[10px] text-accent">{toast}</p>
       )}
     </div>
   );
@@ -748,7 +806,7 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
           {mt === "controls"
             ? dict.nav.tool
             : mt === "preview"
-              ? dict.tool.preview
+              ? dict.tool.blueprint
               : dict.tool.exportPng}
         </button>
       ))}

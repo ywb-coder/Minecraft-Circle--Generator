@@ -4,15 +4,16 @@
   "nav": {
     "tool": "Generator",
     "about": "Über uns",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "guides": "Anleitungen"
   },
   "hero": {
     "title": "Baue perfekte Kreise in Minecraft",
-    "subtitle": "CircleGen ist ein kostenloser Minecraft-Kreisgenerator, der jeden Durchmesser von 5 bis 256 Blöcken in einen Block-für-Block-Bauplan für Kreise, Ovale, Kugeln und Kuppeln verwandelt — mit 3D-Vorschau, Bau-Reihenfolge und PNG-Downloads für Java und Bedrock."
+    "subtitle": "CircleGen ist ein kostenloser Minecraft-Kreisgenerator, der jeden Durchmesser von 5 bis 512 Blöcken in einen Block-für-Block-Bauplan für Kreise, Ovale, Kugeln und Kuppeln verwandelt — mit 3D-Vorschau, Bau-Reihenfolge und PNG-Downloads für Java und Bedrock."
   },
   "home": {
     "answerTitle": "Was ist ein Minecraft-Kreisgenerator?",
-    "answer1": "Ein Minecraft-Kreisgenerator ist ein kostenloses Online-Tool, das jeden Durchmesser in einen Block-für-Block-Bauplan verwandelt, den du direkt ins Spiel übertragen kannst. Wähle eine Größe von 5 bis 256 Blöcken und eine Form, und der Generator zeichnet das exakte Raster - jede Reihe, jeder Block - für Kreise, Ovale, Kugeln, Kuppeln und Bögen in Java und Bedrock.",
+    "answer1": "Ein Minecraft-Kreisgenerator ist ein kostenloses Online-Tool, das jeden Durchmesser in einen Block-für-Block-Bauplan verwandelt, den du direkt ins Spiel übertragen kannst. Wähle eine Größe von 5 bis 512 Blöcken und eine Form, und der Generator zeichnet das exakte Raster - jede Reihe, jeder Block - für Kreise, Ovale, Kugeln, Kuppeln und Bögen in Java und Bedrock.",
     "answer2": "Der Kreisgenerator nutzt dieselbe diskrete Kreismathematik wie der Midpoint-Kreisalgorithmus - deshalb ergeben ungerade Durchmesser immer einen sauberen, symmetrischen Ring. Keine Downloads, keine Konten, und der Bauplan ist immer kostenlos.",
     "sourcesTitle": "Quellen",
     "sourcesIntro": "CircleGen ist ein kostenloser Minecraft-Kreisgenerator nach der auf Wikipedia und im Minecraft Wiki beschriebenen diskreten Kreismathematik. Jede Blockanzahl wurde 2026 anhand dieser öffentlichen Quellen geprüft:",
@@ -78,7 +79,13 @@
     "sizeGuide": "Größentabelle",
     "generate": "Generieren",
     "copied": "In die Zwischenablage kopiert!",
-    "invalidSize": "Die Größe muss zwischen {min} und {max} liegen."
+    "invalidSize": "Die Größe muss zwischen {min} und {max} liegen.",
+    "downloaded": "{file} heruntergeladen",
+    "chartNote": "Der Chart-Stil lässt die Mittelspalte als Referenzlücke offen und braucht daher weniger Blöcke als Gefüllt.",
+    "arcLegend": "Helle Blöcke sind der gewählte Bogen; blasse Blöcke zeigen den ganzen Kreis als Referenz.",
+    "example": "Beispiel",
+    "equator": "Äquatorschicht",
+    "innerNote": "Innenausschnitt und Umrissdicke sind Alternativen: Eine Änderung setzt die andere zurück."
   },
   "sizeGuide": {
     "title": "Häufige Größen und ihre Verwendung",
@@ -243,15 +250,15 @@
       },
       {
         "q": "Wie viele Blöcke hat ein 21-Block-Minecraft-Kreis?",
-        "a": "Ein 21-Block-Minecraft-Kreis verwendet 56 Blöcke."
+        "a": "Ein 21-Block-Minecraft-Kreis verwendet 56 Blöcke (Gefüllt: 349)."
       },
       {
         "q": "Wie viele Blöcke hat ein 33-Block-Minecraft-Kreis?",
-        "a": "Ein 33-Block-Minecraft-Kreis verwendet 92 Blöcke."
+        "a": "Ein 33-Block-Minecraft-Kreis verwendet 92 Blöcke (Gefüllt: 861)."
       },
       {
         "q": "Wie viele Blöcke hat ein 101-Block-Minecraft-Kreis?",
-        "a": "Ein 101-Block-Minecraft-Kreis verwendet 284 Blöcke."
+        "a": "Ein 101-Block-Minecraft-Kreis verwendet 284 Blöcke (Gefüllt: 8.021)."
       }
     ],
     "intro": "Ein Minecraft-Kreisgenerator ist ein Online-Tool, das einen Durchmesser in einen Block-für-Block-Bauplan verwandelt. Das sind die häufigsten Fragen von Spielern:"

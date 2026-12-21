@@ -4,15 +4,16 @@
   "nav": {
     "tool": "Gerador",
     "about": "Sobre",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "guides": "Guias"
   },
   "hero": {
     "title": "Construa círculos perfeitos no Minecraft",
-    "subtitle": "O CircleGen é um gerador de círculos Minecraft gratuito que transforma qualquer diâmetro de 5 a 256 blocos em uma planta bloco a bloco para círculos, ovais, esferas e cúpulas — com prévia 3D, ordem de construção e downloads PNG para Java e Bedrock."
+    "subtitle": "O CircleGen é um gerador de círculos Minecraft gratuito que transforma qualquer diâmetro de 5 a 512 blocos em uma planta bloco a bloco para círculos, ovais, esferas e cúpulas — com prévia 3D, ordem de construção e downloads PNG para Java e Bedrock."
   },
   "home": {
     "answerTitle": "O que é um gerador de círculos para Minecraft?",
-    "answer1": "Um gerador de círculos para Minecraft é uma ferramenta gratuita online que transforma qualquer diâmetro em uma planta pixel a pixel que você pode copiar direto para o jogo. Escolha um tamanho de 5 a 256 blocos e uma forma, e o gerador desenha a grade exata - cada linha, cada bloco - para círculos, ovais, esferas, cúpulas e arcos no Java e no Bedrock.",
+    "answer1": "Um gerador de círculos para Minecraft é uma ferramenta gratuita online que transforma qualquer diâmetro em uma planta pixel a pixel que você pode copiar direto para o jogo. Escolha um tamanho de 5 a 512 blocos e uma forma, e o gerador desenha a grade exata - cada linha, cada bloco - para círculos, ovais, esferas, cúpulas e arcos no Java e no Bedrock.",
     "answer2": "O gerador usa a mesma matemática de círculo discreto do algoritmo do ponto médio; por isso, diâmetros ímpares produzem sempre um anel limpo e simétrico. Sem downloads, sem contas, e a planta é sempre gratuita.",
     "sourcesTitle": "Fontes",
     "sourcesIntro": "O CircleGen é um gerador de círculos Minecraft gratuito baseado na matemática de círculos discretos descrita na Wikipédia e na Minecraft Wiki. Cada contagem de blocos foi conferida com estas referências públicas em 2026:",
@@ -78,7 +79,13 @@
     "sizeGuide": "Guia de tamanhos",
     "generate": "Gerar",
     "copied": "Copiado para a área de transferência!",
-    "invalidSize": "O tamanho deve estar entre {min} e {max}."
+    "invalidSize": "O tamanho deve estar entre {min} e {max}.",
+    "downloaded": "{file} baixado",
+    "chartNote": "O estilo gráfico deixa a coluna central aberta como referência, usando menos blocos que Preenchido.",
+    "arcLegend": "Os blocos claros são o arco escolhido; os apagados mostram o círculo completo como referência.",
+    "example": "Exemplo",
+    "equator": "Camada equatorial",
+    "innerNote": "O recorte interno e a espessura do contorno são alternativas: alterar um redefine o outro."
   },
   "sizeGuide": {
     "title": "Tamanhos comuns e suas utilizações",
@@ -141,7 +148,7 @@
     "usageTitle": "O que construir com ele",
     "usageIntro": "{shape} de {d} blocos funciona bem para:",
     "faqQ1": "Quantos blocos tem {shape} de Minecraft com {d} blocos?",
-    "faqA1": "Uma planta de {shape} Minecraft com {d} blocos usa {blocks} blocos. Isso equivale a {stacks} pilha(s) de 64, e posicioná-los leva cerca de {time} minutos no Java ou no Bedrock.",
+    "faqA1": "Uma planta de {shape} Minecraft com {d} blocos usa {blocks} blocos. Isso equivale a {stacks} pilhas de 64, e posicioná-los leva cerca de {time} minutos no Java ou no Bedrock.",
     "faqQ2": "O que posso construir com {shape} de {d} blocos?",
     "faqA2": "{shape} de {d} blocos funciona bem para {use}. Compare os tamanhos próximos na tabela acima antes de construir: um passo maior adiciona um anel inteiro de blocos.",
     "faqQ3": "As plantas funcionam no Java e no Bedrock?",
@@ -209,7 +216,7 @@
         "torus": "O anel interno usa menos blocos que o tubo externo, então planeje primeiro o tamanho do buraco.",
         "ellipsoid": "Os três eixos são diferentes - o anel mais largo é horizontal, enquanto os eixos de altura e profundidade moldam o resto."
       },
-      "summary": "{shape} Minecraft de {d} blocos é um projeto de {blocks} blocos: você precisa de {stacks} pilha(s) de 64 e cerca de {time} minutos para posicioná-los."
+      "summary": "{shape} Minecraft de {d} blocos é um projeto de {blocks} blocos: você precisa de {stacks} pilhas de 64 e cerca de {time} minutos para posicioná-los."
     },
     "howToIntro": "Construir {shape} Minecraft de {d} blocos é um processo de cinco etapas: {blocks} blocos no total e cerca de {time} minutos para posicionar.",
     "relatedGuides": "Guias relacionados"
@@ -243,15 +250,15 @@
       },
       {
         "q": "Quantos blocos tem um círculo Minecraft de 21 blocos?",
-        "a": "Um círculo Minecraft de 21 blocos usa 56 blocos."
+        "a": "Um círculo Minecraft de 21 blocos usa 56 blocos (Preenchido: 349)."
       },
       {
         "q": "Quantos blocos tem um círculo Minecraft de 33 blocos?",
-        "a": "Um círculo Minecraft de 33 blocos usa 92 blocos."
+        "a": "Um círculo Minecraft de 33 blocos usa 92 blocos (Preenchido: 861)."
       },
       {
         "q": "Quantos blocos tem um círculo Minecraft de 101 blocos?",
-        "a": "Um círculo Minecraft de 101 blocos usa 284 blocos."
+        "a": "Um círculo Minecraft de 101 blocos usa 284 blocos (Preenchido: 8.021)."
       }
     ],
     "intro": "Um gerador de círculos Minecraft é uma ferramenta online que transforma um diâmetro em uma planta bloco a bloco. Estas são as perguntas mais comuns:"
@@ -283,7 +290,7 @@
   },
   "meta": {
     "title": "Gerador de Círculos Minecraft — Planos Gratuitos",
-    "description": "Gere círculos, ovais, esferas e cúpulas de Minecraft bloco a bloco. Escolha de 5 a 256 blocos e baixe o plano em PNG. Grátis e sem cadastro."
+    "description": "Gere círculos, ovais, esferas e cúpulas de Minecraft bloco a bloco. Escolha de 5 a 512 blocos e baixe o plano em PNG. Grátis e sem cadastro."
   },
   "hub": {
     "allSizes": "todos os tamanhos",

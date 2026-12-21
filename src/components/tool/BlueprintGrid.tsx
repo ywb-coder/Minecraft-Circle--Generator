@@ -47,7 +47,6 @@ function BlueprintGridBase({
 
   const svgMode = sizeW * sizeH > 2048;
   const scale = zoom ? zoom / 24 : 1;
-  const origin = scale >= 1 ? "top left" : "center";
   if (svgMode) {
     const cell = Math.max(1, Math.min(24, Math.floor(448 / sizeW)));
     const ox = Math.floor(sizeW / 2);
@@ -86,11 +85,8 @@ function BlueprintGridBase({
           width={gw + gx + gxr}
           height={gh + gy}
           viewBox={`${-gx} ${-gy} ${gw + gx + gxr} ${gh + gy}`}
-          className="mx-auto block max-w-full"
-          style={{
-            transform: `scale(${scale})`,
-            transformOrigin: origin,
-          }}
+          className="mx-auto block h-auto"
+          style={{ width: `${Math.round(scale * 100)}%`, maxWidth: "none" }}
         >
           <path d={gridD} stroke="rgba(148,163,184,0.18)" strokeWidth={1} fill="none" />
           {context ? (
@@ -157,8 +153,9 @@ function BlueprintGridBase({
           gridTemplateRows: "auto 1fr",
           rowGap: showCoords ? 4 : 0,
           columnGap: 4,
-          transform: `scale(${scale})`,
-          transformOrigin: origin,
+          width: `${Math.round(scale * 100)}%`,
+          minWidth: "100%",
+          alignItems: "start",
         }}
       >
         {showCoords && (
@@ -168,7 +165,7 @@ function BlueprintGridBase({
               .map((c, row) => (
                 <span
                   key={row}
-                  className="flex min-h-0 flex-1 items-center font-terminal text-[10px] leading-none text-muted"
+                  className="flex min-h-0 min-w-7 flex-1 items-center justify-end pr-1 font-terminal text-[10px] leading-none text-muted"
                 >
                   {c.y}
                 </span>
@@ -196,6 +193,7 @@ function BlueprintGridBase({
             maxWidth: sizeW * cellMaxWidth,
             gridRow: 2,
             gridColumn: showCoords ? 2 : 1,
+            alignSelf: "start",
           }}
         >
           {cells.map((c) => {
@@ -234,7 +232,7 @@ function BlueprintGridBase({
               return (
                 <span
                   key={row}
-                  className="flex min-h-0 flex-1 items-center font-terminal text-[10px] leading-none text-accent"
+                  className="flex min-h-0 min-w-8 flex-1 items-center pl-1 font-terminal text-[10px] leading-none text-accent"
                 >
                   {rowCountsMap[y] ?? 0}
                 </span>

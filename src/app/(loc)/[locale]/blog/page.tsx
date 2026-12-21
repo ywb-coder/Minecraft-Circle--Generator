@@ -93,7 +93,7 @@ export default async function LocaleBlogPage({
                     width={461}
                     height={461}
                     loading="lazy"
-                    className="h-20 w-20 [image-rendering:pixelated]"
+                    className="h-20 w-20 object-contain [image-rendering:pixelated]"
                   />
                 </div>
                 <div>

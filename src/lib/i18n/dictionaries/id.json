@@ -4,15 +4,16 @@
   "nav": {
     "tool": "Generator",
     "about": "Tentang",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "guides": "Panduan"
   },
   "hero": {
     "title": "Bangun Lingkaran Sempurna di Minecraft",
-    "subtitle": "CircleGen adalah generator lingkaran Minecraft gratis yang mengubah diameter 5 hingga 256 blok menjadi cetak biru per blok untuk lingkaran, oval, bola, dan kubah — dengan pratinjau 3D, urutan bangun, dan unduhan PNG untuk Java dan Bedrock."
+    "subtitle": "CircleGen adalah generator lingkaran Minecraft gratis yang mengubah diameter 5 hingga 512 blok menjadi cetak biru per blok untuk lingkaran, oval, bola, dan kubah — dengan pratinjau 3D, urutan bangun, dan unduhan PNG untuk Java dan Bedrock."
   },
   "home": {
     "answerTitle": "Apa itu pembuat lingkaran Minecraft?",
-    "answer1": "Pembuat lingkaran Minecraft adalah alat online gratis yang mengubah diameter apa pun menjadi cetak biru piksel blok demi blok yang bisa langsung Anda salin ke dalam game. Pilih ukuran 5 hingga 256 blok dan bentuk, lalu generator menggambar kisi yang tepat - setiap baris, setiap blok - untuk lingkaran, oval, bola, kubah, dan busur di Java dan Bedrock.",
+    "answer1": "Pembuat lingkaran Minecraft adalah alat online gratis yang mengubah diameter apa pun menjadi cetak biru piksel blok demi blok yang bisa langsung Anda salin ke dalam game. Pilih ukuran 5 hingga 512 blok dan bentuk, lalu generator menggambar kisi yang tepat - setiap baris, setiap blok - untuk lingkaran, oval, bola, kubah, dan busur di Java dan Bedrock.",
     "answer2": "Generator menggunakan matematika lingkaran diskret yang sama dengan algoritme titik tengah, itulah sebabnya diameter ganjil selalu menghasilkan cincin yang rapi dan simetris. Tanpa unduhan, tanpa akun, dan cetak birunya selalu gratis.",
     "sourcesTitle": "Sumber",
     "sourcesIntro": "CircleGen adalah generator lingkaran Minecraft gratis berdasarkan matematika lingkaran diskret yang dijelaskan di Wikipedia dan Minecraft Wiki. Setiap jumlah blok diperiksa terhadap referensi publik ini pada 2026:",
@@ -78,7 +79,13 @@
     "sizeGuide": "Panduan ukuran",
     "generate": "Buat",
     "copied": "Disalin ke papan klip!",
-    "invalidSize": "Ukuran harus antara {min} dan {max}."
+    "invalidSize": "Ukuran harus antara {min} dan {max}.",
+    "downloaded": "{file} diunduh",
+    "chartNote": "Gaya bagan membiarkan kolom tengah terbuka sebagai celah referensi, sehingga bloknya lebih sedikit daripada Terisi.",
+    "arcLegend": "Blok terang adalah busur terpilih; blok redup menunjukkan lingkaran penuh sebagai referensi.",
+    "example": "Contoh",
+    "equator": "Lapisan ekuator",
+    "innerNote": "Potongan dalam dan ketebalan garis luar adalah alternatif: mengubah satu mengatur ulang yang lain."
   },
   "sizeGuide": {
     "title": "Ukuran umum dan kegunaannya",
@@ -243,15 +250,15 @@
       },
       {
         "q": "Berapa blok dalam lingkaran Minecraft 21 blok?",
-        "a": "Lingkaran Minecraft 21 blok menggunakan 56 blok."
+        "a": "Lingkaran Minecraft 21 blok menggunakan 56 blok (Penuh: 349)."
       },
       {
         "q": "Berapa blok dalam lingkaran Minecraft 33 blok?",
-        "a": "Lingkaran Minecraft 33 blok menggunakan 92 blok."
+        "a": "Lingkaran Minecraft 33 blok menggunakan 92 blok (Penuh: 861)."
       },
       {
         "q": "Berapa blok dalam lingkaran Minecraft 101 blok?",
-        "a": "Lingkaran Minecraft 101 blok menggunakan 284 blok."
+        "a": "Lingkaran Minecraft 101 blok menggunakan 284 blok (Penuh: 8.021)."
       }
     ],
     "intro": "Generator lingkaran Minecraft adalah alat online yang mengubah diameter menjadi cetak biru per blok. Berikut pertanyaan yang paling sering diajukan pemain:"

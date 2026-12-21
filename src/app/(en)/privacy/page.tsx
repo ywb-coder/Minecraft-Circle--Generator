@@ -195,12 +195,11 @@ export default async function PrivacyPage() {
                 .
               </p>
               <p className="mt-2">
-                If you are in the European Economic Area, the United Kingdom or
-                Switzerland, personalised advertising is only enabled after you
-                give consent through the consent message shown on the site
-                (served by a Google-certified consent management platform). You
-                can change or withdraw that choice at any time through the
-                Privacy settings link in the footer.
+                If personalised advertising is enabled for visitors in the
+                European Economic Area, the United Kingdom or Switzerland, it
+                will only run after consent through a Google-certified consent
+                management platform. Until such a consent message is shown,
+                personalised advertising is not enabled for those visitors.
               </p>
             </div>
 

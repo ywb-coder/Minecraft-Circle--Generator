@@ -439,12 +439,13 @@ function rowRuns(points: { x: number; y: number }[]) {
     .sort((a, b) => a[0] - b[0])
     .map(([, xs], index) => {
       xs.sort((a, b) => a - b);
-      return {
-        row: index + 1,
-        blocks: xs.length,
-        from: xs[0],
-        to: xs[xs.length - 1],
-      };
+      const runs: [number, number][] = [];
+      for (const x of xs) {
+        const last = runs[runs.length - 1];
+        if (last && x === last[1] + 1) last[1] = x;
+        else runs.push([x, x]);
+      }
+      return { row: index + 1, blocks: xs.length, runs };
     });
 }
 
@@ -486,7 +487,7 @@ function RowChart({
             <td className="py-1 pr-3 font-terminal text-sm text-muted">{r.row}</td>
             <td className="py-1 pr-3 font-terminal text-sm text-accent">{r.blocks}</td>
             <td className="py-1 font-terminal text-sm text-cyan">
-              {r.from}&ndash;{r.to}
+              {r.runs.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(", ")}
             </td>
           </tr>
         ))}
@@ -611,7 +612,7 @@ export default async function ShapePage(
   const others = otherShapeLinks(locale, resolved.type, d);
   const guides = guideLinks(locale, resolved.type);
   const stacks = facts.stackCount;
-  const time = Math.max(1, Math.ceil(blocks / 240));
+  const time = Math.max(1, Math.ceil(blocks / 60));
   const vars = {
     shape: shapeName,
     dimensions,
@@ -822,6 +823,11 @@ export default async function ShapePage(
         <section className="mc-panel pixel-corners mt-10 p-5">
           <div className="flex flex-wrap items-start gap-6">
             <BlueprintGrid shape={shape} />
+            {layered && (
+              <p className="font-pixel text-[10px] text-muted">
+                {dict.tool.equator} · {dict.perSize.blocks}: {blocks}
+              </p>
+            )}
             <p className="font-terminal text-xl text-accent">
               {blocks} {dict.perSize.blocks}
             </p>

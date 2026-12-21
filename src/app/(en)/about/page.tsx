@@ -56,7 +56,7 @@ export default async function AboutPage() {
           </h2>
           <p className="mt-3 text-sm leading-7 text-ink">
             CircleGen is a free Minecraft circle generator. It turns any
-            diameter from 5 to 256 blocks into a block-by-block pixel blueprint
+            diameter from 5 to 512 blocks into a block-by-block pixel blueprint
             for circles, ovals, spheres, domes and arcs. Every blueprint works
             identically in Java Edition and Bedrock Edition, and everything on
             this site is free – no accounts, no paywalls.

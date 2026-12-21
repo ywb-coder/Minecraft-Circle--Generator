@@ -4,15 +4,16 @@
   "nav": {
     "tool": "Generator",
     "about": "O nas",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "guides": "Poradniki"
   },
   "hero": {
     "title": "Buduj idealne koła w Minecraft",
-    "subtitle": "CircleGen to darmowy generator kół do Minecrafta, który zamienia dowolną średnicę od 5 do 256 bloków w plan blok po bloku dla kół, owali, sfer i kopuł — z podglądem 3D, kolejnością budowy i plikami PNG dla Java i Bedrock."
+    "subtitle": "CircleGen to darmowy generator kół do Minecrafta, który zamienia dowolną średnicę od 5 do 512 bloków w plan blok po bloku dla kół, owali, sfer i kopuł — z podglądem 3D, kolejnością budowy i plikami PNG dla Java i Bedrock."
   },
   "home": {
     "answerTitle": "Czym jest generator kół do Minecrafta?",
-    "answer1": "Generator kół do Minecrafta to darmowe narzędzie online, które zamienia dowolną średnicę na plan piksel po pikselu, blok po bloku, do skopiowania prosto do gry. Wybierz rozmiar od 5 do 256 bloków i kształt, a generator narysuje dokładną siatkę - każdy rząd, każdy blok - dla kół, owali, sfer, kopuł i łuków w Java i Bedrock.",
+    "answer1": "Generator kół do Minecrafta to darmowe narzędzie online, które zamienia dowolną średnicę na plan piksel po pikselu, blok po bloku, do skopiowania prosto do gry. Wybierz rozmiar od 5 do 512 bloków i kształt, a generator narysuje dokładną siatkę - każdy rząd, każdy blok - dla kół, owali, sfer, kopuł i łuków w Java i Bedrock.",
     "answer2": "Generator używa tej samej matematyki dyskretnego koła co algorytm punktu środkowego, dlatego nieparzyste średnice zawsze dają czysty, symetryczny pierścień. Bez pobierania, bez kont, a plan jest zawsze darmowy.",
     "sourcesTitle": "Źródła",
     "sourcesIntro": "CircleGen to darmowy generator kół do Minecrafta oparty na matematyce dyskretnego okręgu opisanej w Wikipedii i Minecraft Wiki. Każdą liczbę bloków sprawdzono z tymi publicznymi źródłami w 2026 roku:",
@@ -78,7 +79,13 @@
     "sizeGuide": "Przewodnik rozmiarów",
     "generate": "Generuj",
     "copied": "Skopiowano do schowka!",
-    "invalidSize": "Rozmiar musi wynosić od {min} do {max}."
+    "invalidSize": "Rozmiar musi wynosić od {min} do {max}.",
+    "downloaded": "Pobrano {file}",
+    "chartNote": "Styl schematu zostawia środkową kolumnę otwartą jako punkt odniesienia, więc używa mniej bloków niż Wypełniony.",
+    "arcLegend": "Jasne bloki to wybrany łuk; blade pokazują pełne koło jako odniesienie.",
+    "example": "Przykład",
+    "equator": "Warstwa równikowa",
+    "innerNote": "Wewnętrzne wycięcie i grubość obrysu to alternatywy: zmiana jednego resetuje drugie."
   },
   "sizeGuide": {
     "title": "Typowe rozmiary i ich zastosowanie",
@@ -243,15 +250,15 @@
       },
       {
         "q": "Ile bloków ma koło Minecraft o średnicy 21 bloków?",
-        "a": "Koło Minecraft o średnicy 21 bloków używa 56 bloków."
+        "a": "Koło Minecraft o średnicy 21 bloków używa 56 bloków (Wypełnione: 349)."
       },
       {
         "q": "Ile bloków ma koło Minecraft o średnicy 33 bloków?",
-        "a": "Koło Minecraft o średnicy 33 bloków używa 92 bloków."
+        "a": "Koło Minecraft o średnicy 33 bloków używa 92 bloków (Wypełnione: 861)."
       },
       {
         "q": "Ile bloków ma koło Minecraft o średnicy 101 bloków?",
-        "a": "Koło Minecraft o średnicy 101 bloków używa 284 bloków."
+        "a": "Koło Minecraft o średnicy 101 bloków używa 284 bloków (Wypełnione: 8 021)."
       }
     ],
     "intro": "Generator kół do Minecrafta to narzędzie online, które zamienia średnicę w plan blok po bloku. Oto najczęstsze pytania graczy:"
@@ -283,7 +290,7 @@
   },
   "meta": {
     "title": "Generator Okręgów Minecraft — Darmowe Schematy PNG",
-    "description": "Generuj okręgi, owale, kule i kopuły w Minecraft blok po bloku. Wybierz od 5 do 256 bloków i pobierz schemat w PNG. Darmowy, bez rejestracji."
+    "description": "Generuj okręgi, owale, kule i kopuły w Minecraft blok po bloku. Wybierz od 5 do 512 bloków i pobierz schemat w PNG. Darmowy, bez rejestracji."
   },
   "hub": {
     "allSizes": "wszystkie rozmiary",

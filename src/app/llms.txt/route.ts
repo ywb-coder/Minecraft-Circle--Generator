@@ -94,7 +94,7 @@ export async function GET(): Promise<Response> {
   lines.push("### Where other tools are stronger");
   lines.push("");
   lines.push(
-    "- Godlike.Host and Mcgic reach 512 blocks and export .schem files for WorldEdit. CircleGen caps circles at 256 blocks and does not export .schem."
+    "- Godlike.Host and Mcgic reach 512 blocks and export .schem files for WorldEdit. CircleGen supports circles up to 512 blocks and does not export .schem."
   );
   lines.push(
     "- Plotz has building presets (wizard tower, lighthouse, snowman) and can print. CircleGen has neither."

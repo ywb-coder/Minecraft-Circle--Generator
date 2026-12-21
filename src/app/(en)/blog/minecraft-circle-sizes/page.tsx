@@ -53,7 +53,7 @@ const faqJsonLd = {
       name: "What is the biggest practical circle in Minecraft?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Diameter 101 (filled: 8,021 blocks, ~125 stacks) is a realistic upper limit for most survival builds. Larger diameters like 125+ are possible but require significant resource gathering. In creative mode, there is no practical limit — diameter 255 is the maximum for a single plane.",
+        text: "Diameter 101 (filled: 8,021 blocks, ~125 stacks) is a realistic upper limit for most survival builds. Larger diameters like 125+ are possible but require significant resource gathering. In creative mode, there is no practical limit — the generator supports diameters up to 512.",
       },
     },
   ],
@@ -445,7 +445,7 @@ export default async function MinecraftCircleSizesPage() {
                 realistic upper limit for most survival builds. Larger
                 diameters like 125+ are possible but require significant
                 resource gathering. In creative mode, there is no practical
-                limit — diameter 255 is the maximum for a single plane.
+                limit — the generator supports diameters up to 512.
               </p>
             </div>
           </div>

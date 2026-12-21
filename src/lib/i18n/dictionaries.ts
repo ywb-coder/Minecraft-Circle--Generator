@@ -11,6 +11,7 @@ export interface Dictionary {
     tool: string;
     about: string;
     faq: string;
+    guides: string;
   };
   hero: {
     title: string;
@@ -80,6 +81,12 @@ export interface Dictionary {
     allLayers: string;
     presets: string;
     depth: string;
+    downloaded: string;
+    chartNote: string;
+    arcLegend: string;
+    example: string;
+    equator: string;
+    innerNote: string;
   };
   sizeGuide: {
     title: string;

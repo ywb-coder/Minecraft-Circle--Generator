@@ -4,15 +4,16 @@
   "nav": {
     "tool": "Generator",
     "about": "About",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "guides": "Guides"
   },
   "hero": {
     "title": "Minecraft Circle Generator",
-    "subtitle": "CircleGen is a free Minecraft circle generator that turns any diameter from 5 to 256 blocks into a block-by-block blueprint for circles, ovals, spheres and domes — with 3D preview, build order and PNG downloads for Java and Bedrock."
+    "subtitle": "CircleGen is a free Minecraft circle generator that turns any diameter from 5 to 512 blocks into a block-by-block blueprint for circles, ovals, spheres and domes — with 3D preview, build order and PNG downloads for Java and Bedrock."
   },
   "home": {
     "answerTitle": "What is a Minecraft circle generator?",
-    "answer1": "A Minecraft circle generator is a free online tool that turns any diameter into a block-by-block pixel blueprint you can copy directly into the game. Pick a size from 5 to 256 blocks, choose a shape, and the generator draws the exact grid - every row, every block - for circles, ovals, spheres, domes and arcs in both Java and Bedrock editions.",
+    "answer1": "A Minecraft circle generator is a free online tool that turns any diameter into a block-by-block pixel blueprint you can copy directly into the game. Pick a size from 5 to 512 blocks, choose a shape, and the generator draws the exact grid - every row, every block - for circles, ovals, spheres, domes and arcs in both Java and Bedrock editions.",
     "answer2": "The circle generator uses the same discrete-circle math as the midpoint circle algorithm, which is why odd diameters produce a clean, symmetric ring every time. No downloads, no accounts, and the blueprint is always free.",
     "sourcesTitle": "Sources",
     "sourcesIntro": "CircleGen is a free Minecraft circle generator based on standard discrete-circle math, according to Wikipedia and the Minecraft Wiki. Every block count was checked against these public references in 2026:",
@@ -78,7 +79,13 @@
     "sizeGuide": "Size guide",
     "generate": "Generate",
     "copied": "Copied to clipboard!",
-    "invalidSize": "Size must be between {min} and {max}."
+    "invalidSize": "Size must be between {min} and {max}.",
+    "downloaded": "Downloaded {file}",
+    "chartNote": "Chart style leaves the center column open as a reference gap, so it uses fewer blocks than Filled.",
+    "arcLegend": "Bright blocks are the selected arc; faint blocks show the full circle for reference.",
+    "example": "Example",
+    "equator": "Equator layer",
+    "innerNote": "Inner cutout and outline thickness are alternatives: changing one resets the other."
   },
   "sizeGuide": {
     "title": "Common sizes and what to use them for",
@@ -141,7 +148,7 @@
     "usageTitle": "What to build with it",
     "usageIntro": "A {d}-block {shape} works well for:",
     "faqQ1": "How many blocks are in a {d}-block Minecraft {shape}?",
-    "faqA1": "A {d} Minecraft {shape} blueprint is a block-by-block placement plan that uses {blocks} blocks — {stacks} stack(s) of 64 — and takes about {time} minute(s) to place in Java or Bedrock.",
+    "faqA1": "A {d} Minecraft {shape} blueprint is a block-by-block placement plan that uses {blocks} blocks — {stacks} stacks of 64 — and takes about {time} minutes to place in Java or Bedrock.",
     "faqQ2": "What can I build with a {d}-block {shape}?",
     "faqA2": "A {d} {shape} is a good fit for {use}. For example, one size larger adds another full ring of blocks, so compare the nearby sizes in the table above before you build.",
     "faqQ3": "Do the blueprints work in Java and Bedrock?",
@@ -209,9 +216,9 @@
         "torus": "The inner ring uses fewer blocks than the outer tube, so plan the hole size first.",
         "ellipsoid": "All three axes are different - the widest ring is horizontal, while the height and depth axes shape the rest."
       },
-      "summary": "A {d} Minecraft {shape} build is a {blocks}-block project: you need {stacks} stack(s) of 64 and about {time} minute(s) to place them."
+      "summary": "A {d} Minecraft {shape} build is a {blocks}-block project: you need {stacks} stacks of 64 and about {time} minutes to place them."
     },
-    "howToIntro": "Building a {d} Minecraft {shape} is a five-step process that uses {blocks} blocks and takes about {time} minute(s) to place.",
+    "howToIntro": "Building a {d} Minecraft {shape} is a five-step process that uses {blocks} blocks and takes about {time} minutes to place.",
     "relatedGuides": "Related guides"
   },
   "faq": {

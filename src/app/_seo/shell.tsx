@@ -4,6 +4,7 @@ import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale, type Locale } from "@/lib/i18n/locales";
 import SiteFooter from "@/components/SiteFooter";
 import ConsentGate from "@/components/ConsentGate";
+import { blogIndexPath } from "@/lib/blog-content";
 
 export default function SeoShell({
   dict,
@@ -27,6 +28,14 @@ export default function SeoShell({
               {dict.siteName}
             </span>
           </Link>
+          <nav className="flex items-center gap-3 sm:gap-4">
+            <Link href={home} className="font-pixel text-[10px] text-ink hover:text-accent">
+              {dict.nav.tool}
+            </Link>
+            <Link href={blogIndexPath(locale)} className="font-pixel text-[10px] text-ink hover:text-accent">
+              {dict.nav.guides}
+            </Link>
+          </nav>
         </div>
       </header>
       <main className="flex-1">

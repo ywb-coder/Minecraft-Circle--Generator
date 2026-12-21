@@ -4,15 +4,16 @@
   "nav": {
     "tool": "Generador",
     "about": "Acerca de",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "guides": "Guías"
   },
   "hero": {
     "title": "Construye círculos perfectos en Minecraft",
-    "subtitle": "CircleGen es un generador de círculos de Minecraft gratuito que convierte cualquier diámetro de 5 a 256 bloques en un plano bloque a bloque para círculos, óvalos, esferas y cúpulas, con vista previa 3D, orden de construcción y descargas PNG para Java y Bedrock."
+    "subtitle": "CircleGen es un generador de círculos de Minecraft gratuito que convierte cualquier diámetro de 5 a 512 bloques en un plano bloque a bloque para círculos, óvalos, esferas y cúpulas, con vista previa 3D, orden de construcción y descargas PNG para Java y Bedrock."
   },
   "home": {
     "answerTitle": "¿Qué es un generador de círculos de Minecraft?",
-    "answer1": "Un generador de círculos de Minecraft es una herramienta gratuita en línea que convierte cualquier diámetro en un plano píxel a píxel que puedes copiar directamente en el juego. Elige un tamaño de 5 a 256 bloques y una forma, y el generador dibuja la cuadrícula exacta - cada fila, cada bloque - para círculos, óvalos, esferas, cúpulas y arcos en Java y Bedrock.",
+    "answer1": "Un generador de círculos de Minecraft es una herramienta gratuita en línea que convierte cualquier diámetro en un plano píxel a píxel que puedes copiar directamente en el juego. Elige un tamaño de 5 a 512 bloques y una forma, y el generador dibuja la cuadrícula exacta - cada fila, cada bloque - para círculos, óvalos, esferas, cúpulas y arcos en Java y Bedrock.",
     "answer2": "El generador usa la misma matemática de círculo discreto que el algoritmo de punto medio; por eso los diámetros impares producen siempre un anillo limpio y simétrico. Sin descargas, sin cuentas, y el plano siempre es gratis.",
     "sourcesTitle": "Fuentes",
     "sourcesIntro": "CircleGen es un generador de círculos de Minecraft gratuito basado en la matemática de círculos discretos descrita en Wikipedia y la Minecraft Wiki. Cada número de bloques se comprobó con estas referencias públicas en 2026:",
@@ -78,7 +79,13 @@
     "sizeGuide": "Guía de tamaños",
     "generate": "Generar",
     "copied": "¡Copiado al portapapeles!",
-    "invalidSize": "El tamaño debe estar entre {min} y {max}."
+    "invalidSize": "El tamaño debe estar entre {min} y {max}.",
+    "downloaded": "Descargado {file}",
+    "chartNote": "El estilo gráfico deja abierta la columna central como referencia, por lo que usa menos bloques que Relleno.",
+    "arcLegend": "Los bloques brillantes son el arco elegido; los tenues muestran el círculo completo como referencia.",
+    "example": "Ejemplo",
+    "equator": "Capa ecuatorial",
+    "innerNote": "El recorte interior y el grosor del contorno son alternativas: cambiar uno restablece el otro."
   },
   "sizeGuide": {
     "title": "Tamaños comunes y para qué usarlos",
@@ -141,7 +148,7 @@
     "usageTitle": "Qué construir con él",
     "usageIntro": "Un {shape} de {d} bloques funciona bien para:",
     "faqQ1": "¿Cuántos bloques tiene un {shape} de Minecraft de {d} bloques?",
-    "faqA1": "Un plano de {shape} Minecraft de {d} bloques usa {blocks} bloques. Son {stacks} pila(s) de 64 y colocarlos lleva unos {time} minutos en Java o Bedrock.",
+    "faqA1": "Un plano de {shape} Minecraft de {d} bloques usa {blocks} bloques. Son {stacks} pilas de 64 y colocarlos lleva unos {time} minutos en Java o Bedrock.",
     "faqQ2": "¿Qué puedo construir con un {shape} de {d} bloques?",
     "faqA2": "Un {shape} de {d} bloques va bien para {use}. Compara los tamaños cercanos de la tabla de arriba antes de construir: un paso más añade un anillo completo de bloques.",
     "faqQ3": "¿Los planos funcionan en Java y Bedrock?",
@@ -209,7 +216,7 @@
         "torus": "El anillo interior usa menos bloques que el tubo exterior, así que planifica primero el tamaño del agujero.",
         "ellipsoid": "Los tres ejes son diferentes: el anillo más ancho es horizontal, mientras que los ejes de altura y profundidad dan forma al resto."
       },
-      "summary": "Un {shape} de Minecraft de {d} bloques es un proyecto de {blocks} bloques: necesitas {stacks} pila(s) de 64 y unos {time} minutos para colocarlos."
+      "summary": "Un {shape} de Minecraft de {d} bloques es un proyecto de {blocks} bloques: necesitas {stacks} pilas de 64 y unos {time} minutos para colocarlos."
     },
     "howToIntro": "Construir un {shape} de Minecraft de {d} bloques es un proceso de cinco pasos: {blocks} bloques en total y unos {time} minutos para colocarlos.",
     "relatedGuides": "Guías relacionadas"
@@ -243,15 +250,15 @@
       },
       {
         "q": "¿Cuántos bloques tiene un círculo de Minecraft de 21 bloques?",
-        "a": "Un círculo de Minecraft de 21 bloques usa 56 bloques."
+        "a": "Un círculo de Minecraft de 21 bloques usa 56 bloques (Relleno: 349)."
       },
       {
         "q": "¿Cuántos bloques tiene un círculo de Minecraft de 33 bloques?",
-        "a": "Un círculo de Minecraft de 33 bloques usa 92 bloques."
+        "a": "Un círculo de Minecraft de 33 bloques usa 92 bloques (Relleno: 861)."
       },
       {
         "q": "¿Cuántos bloques tiene un círculo de Minecraft de 101 bloques?",
-        "a": "Un círculo de Minecraft de 101 bloques usa 284 bloques."
+        "a": "Un círculo de Minecraft de 101 bloques usa 284 bloques (Relleno: 8.021)."
       }
     ],
     "intro": "Un generador de círculos de Minecraft es una herramienta en línea que convierte un diámetro en un plano bloque a bloque. Estas son las preguntas más frecuentes:"
@@ -283,7 +290,7 @@
   },
   "meta": {
     "title": "Generador de Círculos Minecraft — Planos Gratis en PNG",
-    "description": "Genera círculos, óvalos, esferas y cúpulas de Minecraft bloque a bloque. Elige de 5 a 256 bloques y descarga el plano en PNG. Gratis y sin registro."
+    "description": "Genera círculos, óvalos, esferas y cúpulas de Minecraft bloque a bloque. Elige de 5 a 512 bloques y descarga el plano en PNG. Gratis y sin registro."
   },
   "hub": {
     "allSizes": "todos los tamaños",

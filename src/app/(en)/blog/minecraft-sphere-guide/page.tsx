@@ -412,6 +412,15 @@ export default async function MinecraftSphereGuidePage() {
           </div>
         </section>
 
+        <section className="mc-panel pixel-corners mt-6 p-5">
+          <h2 className="font-pixel text-[10px] text-cyan">Related Guides</h2>
+          <div className="mt-3 flex flex-wrap gap-2">
+            <Link href="/blog/minecraft-dome-guide/" className="mc-btn px-3! py-1!">Dome guide</Link>
+            <Link href="/blog/minecraft-circle-guide/" className="mc-btn px-3! py-1!">Circle guide</Link>
+            <Link href="/sphere/21/" className="mc-btn px-3! py-1!">21x21 sphere blueprint</Link>
+          </div>
+        </section>
+
         <div className="mt-8">
           <Link href="/blog/" className="pixel-link text-sm">
             ← Back to Blog

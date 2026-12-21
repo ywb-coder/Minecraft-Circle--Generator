@@ -25,7 +25,7 @@ const SHAPES: ShapeType[] = [
   "ellipsoid",
 ];
 const STYLES: CircleStyle[] = ["outline", "chart", "filled"];
-const PRESETS = [16, 32, 64, 128, 256];
+const PRESETS = [15, 21, 33, 65, 101, 255];
 
 /**
  * Number field that tolerates intermediate typing: clearing the field or
@@ -105,7 +105,7 @@ export default function ShapeControls({
   const isLayered = type === "sphere" || type === "dome" || type === "torus" || type === "ellipsoid";
   const isTorus = type === "torus";
   const isEllipsoid = type === "ellipsoid";
-  const showThickness = type === "circle" || type === "oval";
+  const showThickness = type === "circle" || type === "oval" || type === "arc";
   const showInner = type === "circle";
   const showPresets = !isOval && !isEllipsoid;
 
@@ -158,16 +158,44 @@ export default function ShapeControls({
           onCommit={(n) => set({ [key]: n })}
           className="w-20 border-2 border-mc-border bg-panel px-2 py-1 font-terminal text-xl text-ink"
         />
-        <input
-          type="range"
-          min={min}
-          max={max}
-          step={1}
-          value={clamp(value, min, max)}
-          onChange={(e) => set({ [key]: Number(e.target.value) })}
-          className="w-full"
-          style={{ accentColor: "var(--accent)" }}
-        />
+        {max / Math.max(1, min) > 20 ? (
+          <input
+            type="range"
+            min={0}
+            max={1000}
+            step={1}
+            aria-label={label}
+            value={Math.round(
+              ((Math.log(clamp(value, min, max)) - Math.log(min)) /
+                (Math.log(max) - Math.log(min))) *
+                1000
+            )}
+            onChange={(e) =>
+              set({
+                [key]: Math.round(
+                  Math.exp(
+                    Math.log(min) +
+                      (Number(e.target.value) / 1000) *
+                        (Math.log(max) - Math.log(min))
+                  )
+                ),
+              })
+            }
+            className="w-full"
+            style={{ accentColor: "var(--accent)" }}
+          />
+        ) : (
+          <input
+            type="range"
+            min={min}
+            max={max}
+            step={1}
+            value={clamp(value, min, max)}
+            onChange={(e) => set({ [key]: Number(e.target.value) })}
+            className="w-full"
+            style={{ accentColor: "var(--accent)" }}
+          />
+        )}
       </div>
     </label>
   );
@@ -285,7 +313,7 @@ export default function ShapeControls({
             max={6}
             step={1}
             value={state.thickness}
-            onChange={(e) => set({ thickness: Number(e.target.value) })}
+            onChange={(e) => set({ thickness: Number(e.target.value), inner: 0 })}
             className="w-full"
             style={{ accentColor: "var(--accent)" }}
           />
@@ -303,11 +331,15 @@ export default function ShapeControls({
             max={Math.max(0, state.d - 4)}
             step={2}
             value={clamp(state.inner, 0, Math.max(0, state.d - 4))}
-            onChange={(e) => set({ inner: Number(e.target.value) })}
+            onChange={(e) => set({ inner: Number(e.target.value), thickness: 1 })}
             className="w-full"
             style={{ accentColor: "var(--accent)" }}
           />
         </label>
+      )}
+
+      {showInner && (
+        <p className="font-pixel text-[10px] leading-relaxed text-muted">{dict.tool.innerNote}</p>
       )}
 
       {showPresets && (

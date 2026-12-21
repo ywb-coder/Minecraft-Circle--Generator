@@ -4,15 +4,16 @@
   "nav": {
     "tool": "Oluşturucu",
     "about": "Hakkında",
-    "faq": "SSS"
+    "faq": "SSS",
+    "guides": "Kılavuzlar"
   },
   "hero": {
     "title": "Minecraft'ta Mükemmel Daireler İnşa Edin",
-    "subtitle": "CircleGen, 5 ile 256 blok arasındaki her çapı daireler, ovaller, küreler ve kubbeler için blok blok bir plana dönüştüren ücretsiz bir Minecraft daire oluşturucudur — 3D önizleme, inşa sırası ve Java ile Bedrock için PNG indirmeleriyle."
+    "subtitle": "CircleGen, 5 ile 512 blok arasındaki her çapı daireler, ovaller, küreler ve kubbeler için blok blok bir plana dönüştüren ücretsiz bir Minecraft daire oluşturucudur — 3D önizleme, inşa sırası ve Java ile Bedrock için PNG indirmeleriyle."
   },
   "home": {
     "answerTitle": "Minecraft daire oluşturucu nedir?",
-    "answer1": "Minecraft daire oluşturucu, herhangi bir çapı doğrudan oyuna kopyalayabileceğiniz blok blok piksel planına dönüştüren ücretsiz bir çevrimiçi araçtır. 5 ile 256 blok arasında bir boyut ve bir şekil seçin; oluşturucu daireler, ovaller, küreler, kubbeler ve yaylar için tam ızgarayı - her satırı, her bloğu - Java ve Bedrock'ta çizer.",
+    "answer1": "Minecraft daire oluşturucu, herhangi bir çapı doğrudan oyuna kopyalayabileceğiniz blok blok piksel planına dönüştüren ücretsiz bir çevrimiçi araçtır. 5 ile 512 blok arasında bir boyut ve bir şekil seçin; oluşturucu daireler, ovaller, küreler, kubbeler ve yaylar için tam ızgarayı - her satırı, her bloğu - Java ve Bedrock'ta çizer.",
     "answer2": "Oluşturucu, orta nokta daire algoritmasıyla aynı ayrık daire matematiğini kullanır; bu yüzden tek sayılı çaplar her zaman temiz ve simetrik bir halka üretir. İndirme yok, hesap yok ve plan her zaman ücretsizdir.",
     "sourcesTitle": "Kaynaklar",
     "sourcesIntro": "CircleGen, Wikipedia ve Minecraft Wiki'de anlatılan ayrık daire matematiğine dayanan ücretsiz bir Minecraft daire oluşturucudur. Her blok sayısı 2026'da bu herkese açık kaynaklarla karşılaştırıldı:",
@@ -78,7 +79,13 @@
     "sizeGuide": "Boyut rehberi",
     "generate": "Oluştur",
     "copied": "Panoya kopyalandı!",
-    "invalidSize": "Boyut {min} ile {max} arasında olmalı."
+    "invalidSize": "Boyut {min} ile {max} arasında olmalı.",
+    "downloaded": "{file} indirildi",
+    "chartNote": "Şema stili merkez sütunu referans boşluğu olarak açık bırakır, bu yüzden Dolgudan daha az blok kullanır.",
+    "arcLegend": "Parlak bloklar seçilen yaydır; soluk bloklar referans için tam daireyi gösterir.",
+    "example": "Örnek",
+    "equator": "Ekvator katmanı",
+    "innerNote": "İç oyuk ve dış hat kalınlığı alternatiftir: birini değiştirmek diğerini sıfırlar."
   },
   "sizeGuide": {
     "title": "Yaygın boyutlar ve kullanım alanları",
@@ -243,15 +250,15 @@
       },
       {
         "q": "21 blokluk Minecraft dairesinde kaç blok var?",
-        "a": "21 blokluk Minecraft dairesi 56 blok kullanır."
+        "a": "21 blokluk Minecraft dairesi 56 blok kullanır (Dolu: 349)."
       },
       {
         "q": "33 blokluk Minecraft dairesinde kaç blok var?",
-        "a": "33 blokluk Minecraft dairesi 92 blok kullanır."
+        "a": "33 blokluk Minecraft dairesi 92 blok kullanır (Dolu: 861)."
       },
       {
         "q": "101 blokluk Minecraft dairesinde kaç blok var?",
-        "a": "101 blokluk Minecraft dairesi 284 blok kullanır."
+        "a": "101 blokluk Minecraft dairesi 284 blok kullanır (Dolu: 8.021)."
       }
     ],
     "intro": "Minecraft daire oluşturucu, bir çapı blok blok plana dönüştüren çevrimiçi bir araçtır. Oyuncuların en çok sorduğu sorular şunlardır:"

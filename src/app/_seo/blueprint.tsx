@@ -31,7 +31,11 @@ function buildPathData(points: Point[], minX: number, minY: number, cell: number
  * so HTML size stays proportional to the outline instead of the area.
  */
 export function BlueprintGrid({ shape }: { shape: ShapeResult }) {
-  const { minX, maxX, minY, maxY } = boundsOf(shape.points);
+  const displayPoints =
+    shape.layers.length > 0
+      ? shape.layers[Math.floor((shape.layers.length - 1) / 2)].points
+      : shape.points;
+  const { minX, maxX, minY, maxY } = boundsOf(displayPoints);
   const width = maxX - minX + 1;
   const height = maxY - minY + 1;
   const cell = Math.max(1, Math.min(24, Math.floor(448 / width)));
@@ -45,14 +49,14 @@ export function BlueprintGrid({ shape }: { shape: ShapeResult }) {
         viewBox={`0 0 ${w} ${h}`}
         role="img"
         aria-label={`${shape.width}x${shape.height} blueprint`}
-        className="block"
+        className="block h-auto max-w-full"
         style={{
           backgroundImage:
             "linear-gradient(rgba(148,163,184,0.18) 1px, transparent 1px), linear-gradient(90deg, rgba(148,163,184,0.18) 1px, transparent 1px)",
           backgroundSize: `${cell}px ${cell}px`,
         }}
       >
-        <path d={buildPathData(shape.points, minX, minY, cell)} fill={FILLED} />
+        <path d={buildPathData(displayPoints, minX, minY, cell)} fill={FILLED} />
       </svg>
     </div>
   );

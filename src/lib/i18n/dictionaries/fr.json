@@ -4,15 +4,16 @@
   "nav": {
     "tool": "Générateur",
     "about": "À propos",
-    "faq": "FAQ"
+    "faq": "FAQ",
+    "guides": "Guides"
   },
   "hero": {
     "title": "Construisez des cercles parfaits dans Minecraft",
-    "subtitle": "CircleGen est un générateur de cercles Minecraft gratuit qui transforme tout diamètre de 5 à 256 blocs en plan bloc par bloc pour cercles, ovales, sphères et dômes — avec aperçu 3D, ordre de construction et téléchargements PNG pour Java et Bedrock."
+    "subtitle": "CircleGen est un générateur de cercles Minecraft gratuit qui transforme tout diamètre de 5 à 512 blocs en plan bloc par bloc pour cercles, ovales, sphères et dômes — avec aperçu 3D, ordre de construction et téléchargements PNG pour Java et Bedrock."
   },
   "home": {
     "answerTitle": "Qu'est-ce qu'un générateur de cercles Minecraft ?",
-    "answer1": "Un générateur de cercles Minecraft est un outil gratuit en ligne qui transforme n'importe quel diamètre en plan pixel par pixel à copier directement dans le jeu. Choisissez une taille de 5 à 256 blocs et une forme, et le générateur dessine la grille exacte - chaque rangée, chaque bloc - pour cercles, ovales, sphères, dômes et arcs dans Java et Bedrock.",
+    "answer1": "Un générateur de cercles Minecraft est un outil gratuit en ligne qui transforme n'importe quel diamètre en plan pixel par pixel à copier directement dans le jeu. Choisissez une taille de 5 à 512 blocs et une forme, et le générateur dessine la grille exacte - chaque rangée, chaque bloc - pour cercles, ovales, sphères, dômes et arcs dans Java et Bedrock.",
     "answer2": "Le générateur utilise la même mathématique de cercle discret que l'algorithme du point médian : c'est pourquoi les diamètres impairs produisent toujours un anneau propre et symétrique. Sans téléchargement, sans compte, et le plan est toujours gratuit.",
     "sourcesTitle": "Sources",
     "sourcesIntro": "CircleGen est un générateur de cercles Minecraft gratuit fondé sur les mathématiques du cercle discret décrites sur Wikipédia et le Minecraft Wiki. Chaque nombre de blocs a été vérifié avec ces références publiques en 2026 :",
@@ -78,7 +79,13 @@
     "sizeGuide": "Guide des tailles",
     "generate": "Générer",
     "copied": "Copié dans le presse-papiers !",
-    "invalidSize": "La taille doit être comprise entre {min} et {max}."
+    "invalidSize": "La taille doit être comprise entre {min} et {max}.",
+    "downloaded": "{file} téléchargé",
+    "chartNote": "Le style graphique laisse la colonne centrale ouverte comme repère, il utilise donc moins de blocs que Plein.",
+    "arcLegend": "Les blocs lumineux sont l'arc choisi ; les blocs pâles montrent le cercle complet en référence.",
+    "example": "Exemple",
+    "equator": "Couche équatoriale",
+    "innerNote": "La découpe intérieure et l'épaisseur du contour sont des alternatives : modifier l'une réinitialise l'autre."
   },
   "sizeGuide": {
     "title": "Tailles courantes et leurs usages",
@@ -141,7 +148,7 @@
     "usageTitle": "Que construire avec",
     "usageIntro": "{shape} de {d} blocs convient bien pour :",
     "faqQ1": "Combien de blocs compte {shape} Minecraft de {d} blocs ?",
-    "faqA1": "Un plan de {shape} Minecraft de {d} blocs utilise {blocks} blocs. Cela représente {stacks} pile(s) de 64, et les poser prend environ {time} minutes en Java ou Bedrock.",
+    "faqA1": "Un plan de {shape} Minecraft de {d} blocs utilise {blocks} blocs. Cela représente {stacks} piles de 64, et les poser prend environ {time} minutes en Java ou Bedrock.",
     "faqQ2": "Que puis-je construire avec {shape} de {d} blocs ?",
     "faqA2": "{shape} de {d} blocs convient bien pour {use}. Comparez les tailles voisines dans le tableau ci-dessus avant de construire : un cran de plus ajoute un anneau complet de blocs.",
     "faqQ3": "Les plans fonctionnent-ils dans Java et Bedrock ?",
@@ -209,7 +216,7 @@
         "torus": "L'anneau intérieur utilise moins de blocs que le tube extérieur, donc planifiez d'abord la taille du trou.",
         "ellipsoid": "Les trois axes sont différents - l'anneau le plus large est horizontal, tandis que les axes de hauteur et de profondeur façonnent le reste."
       },
-      "summary": "{shape} Minecraft de {d} blocs est un projet de {blocks} blocs : il faut {stacks} pile(s) de 64 et environ {time} minutes pour les poser."
+      "summary": "{shape} Minecraft de {d} blocs est un projet de {blocks} blocs : il faut {stacks} piles de 64 et environ {time} minutes pour les poser."
     },
     "howToIntro": "Construire {shape} Minecraft de {d} blocs est un processus en cinq étapes : {blocks} blocs au total et environ {time} minutes de pose.",
     "relatedGuides": "Guides associés"
@@ -243,15 +250,15 @@
       },
       {
         "q": "Combien de blocs dans un cercle Minecraft de 21 blocs ?",
-        "a": "Un cercle Minecraft de 21 blocs utilise 56 blocs."
+        "a": "Un cercle Minecraft de 21 blocs utilise 56 blocs (Plein: 349)."
       },
       {
         "q": "Combien de blocs dans un cercle Minecraft de 33 blocs ?",
-        "a": "Un cercle Minecraft de 33 blocs utilise 92 blocs."
+        "a": "Un cercle Minecraft de 33 blocs utilise 92 blocs (Plein: 861)."
       },
       {
         "q": "Combien de blocs dans un cercle Minecraft de 101 blocs ?",
-        "a": "Un cercle Minecraft de 101 blocs utilise 284 blocs."
+        "a": "Un cercle Minecraft de 101 blocs utilise 284 blocs (Plein: 8 021)."
       }
     ],
     "intro": "Un générateur de cercles Minecraft est un outil en ligne qui transforme un diamètre en plan bloc par bloc. Voici les questions les plus fréquentes :"

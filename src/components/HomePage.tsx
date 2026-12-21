@@ -18,6 +18,7 @@ import FrenchGuide from "./FrenchGuide";
 import ComparisonSection from "./ComparisonSection";
 import SiteFooter from "./SiteFooter";
 import ConsentGate from "./ConsentGate";
+import { blogIndexPath } from "@/lib/blog-content";
 
 export default function HomePage({
   dict,
@@ -102,9 +103,12 @@ export default function HomePage({
             </span>
           </Link>
           <nav className="flex items-center gap-3 sm:gap-4">
-            <a href="#tool" className="hidden font-pixel text-[10px] text-ink hover:text-accent sm:inline">
+            <a href="#tool" className="font-pixel text-[10px] text-ink hover:text-accent">
               {dict.nav.tool}
             </a>
+            <Link href={blogIndexPath(locale)} className="font-pixel text-[10px] text-ink hover:text-accent">
+              {dict.nav.guides}
+            </Link>
             <a href="#faq" className="hidden font-pixel text-[10px] text-ink hover:text-accent sm:inline">
               {dict.nav.faq}
             </a>
@@ -127,7 +131,7 @@ export default function HomePage({
           <h2 className="font-pixel text-sm text-ink pixel-shadow">
             {dict.tool.shape}
           </h2>
-          <nav aria-label={dict.tool.shape} className="mt-4 flex flex-wrap gap-2">
+          <nav aria-label={dict.tool.shape} className="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
             {HUB_SHAPES.map((shapeType) => {
               const shape = dict.tool[shapeType];
               const href =
@@ -136,7 +140,7 @@ export default function HomePage({
                 <Link
                   key={shapeType}
                   href={href}
-                  className="mc-btn px-3! py-1!"
+                  className="mc-btn w-full px-3! py-1! text-center"
                 >
                   <span className="font-pixel text-[10px]">
                     Minecraft {shape}
@@ -147,6 +151,13 @@ export default function HomePage({
                 </Link>
               );
             })}
+            <a
+              href={`${hrefFor(locale)}?t=arc&d=25`}
+              className="mc-btn w-full px-3! py-1! text-center"
+            >
+              <span className="font-pixel text-[10px]">Minecraft {dict.tool.arc}</span>
+              <span className="ml-2 font-terminal text-xs text-muted">{dict.nav.tool}</span>
+            </a>
           </nav>
         </section>
 
@@ -166,7 +177,7 @@ export default function HomePage({
             >
               <img
                 src="/shape-pngs/circle-33.png"
-                alt="Minecraft circle blueprint — 33 block diameter"
+                alt={`${dict.tool.example}: Minecraft ${dict.tool.circle} 33x33`}
                 width={449}
                 height={449}
                 loading="eager"
@@ -174,7 +185,8 @@ export default function HomePage({
                 className="h-36 w-36"
               />
             </Link>
-            <div className="flex flex-wrap gap-3">
+            <div className="flex flex-wrap items-center gap-3">
+              <span className="font-pixel text-[10px] text-muted">{dict.tool.example} 33x33</span>
               {sizeButtons.map((entry) => (
                 <Link
                   key={entry.size}

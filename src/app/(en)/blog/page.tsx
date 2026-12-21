@@ -46,7 +46,7 @@ export default async function BlogPage() {
                   width={461}
                   height={461}
                   loading="lazy"
-                  className="h-20 w-20 [image-rendering:pixelated]"
+                  className="h-20 w-20 object-contain [image-rendering:pixelated]"
                 />
               </div>
               <div>
@@ -98,7 +98,7 @@ export default async function BlogPage() {
                   width={461}
                   height={461}
                   loading="lazy"
-                  className="h-20 w-20 [image-rendering:pixelated]"
+                  className="h-20 w-20 object-contain [image-rendering:pixelated]"
                 />
               </div>
               <div>
@@ -124,7 +124,7 @@ export default async function BlogPage() {
                   width={461}
                   height={461}
                   loading="lazy"
-                  className="h-20 w-20 [image-rendering:pixelated]"
+                  className="h-20 w-20 object-contain [image-rendering:pixelated]"
                 />
               </div>
               <div>
@@ -150,7 +150,7 @@ export default async function BlogPage() {
                   width={380}
                   height={380}
                   loading="lazy"
-                  className="h-20 w-20 [image-rendering:pixelated]"
+                  className="h-20 w-20 object-contain [image-rendering:pixelated]"
                 />
               </div>
               <div>
@@ -177,7 +177,7 @@ export default async function BlogPage() {
                   width={461}
                   height={461}
                   loading="lazy"
-                  className="h-20 w-20 [image-rendering:pixelated]"
+                  className="h-20 w-20 object-contain [image-rendering:pixelated]"
                 />
               </div>
               <div>

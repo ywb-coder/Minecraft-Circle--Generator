@@ -127,7 +127,7 @@ export function generateShape(params: ShapeParams): ShapeResult {
     const d = params.d ?? 25;
     const start = params.start ?? 0;
     const span = params.span ?? 90;
-    return flatResult(type, arcPoints(d, start, span), d, d);
+    return flatResult(type, arcPoints(d, start, span, params.thickness ?? 1), d, d);
   }
 
   if (type === "sphere") {
