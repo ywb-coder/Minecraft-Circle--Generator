@@ -22,7 +22,7 @@ export const metadata: Metadata = {
       "Aprende a hacer círculos perfectos en Minecraft: elige el diámetro, sigue el patrón de bloques y usa la tabla de tamaños. Funciona en Java y Bedrock.",
     path: "/es/blog/como-hacer-circulos-minecraft/",
     locale: "es",
-    image: "/shape-pngs/circle-15.webp",
+    image: "/shape-pngs/circle-15.png",
     type: "article",
   }),
 };
@@ -96,9 +96,9 @@ export default async function ComoHacerCirculosMinecraftPage() {
         path="/es/blog/como-hacer-circulos-minecraft/"
         locale="es"
         images={[
-          "/shape-pngs/circle-15.webp",
-          "/shape-pngs/circle-21.webp",
-          "/shape-pngs/circle-33.webp",
+          "/shape-pngs/circle-15.png",
+          "/shape-pngs/circle-21.png",
+          "/shape-pngs/circle-33.png",
         ]}
         published="2026-10-21"
         updated="2026-10-26"
@@ -171,7 +171,7 @@ export default async function ComoHacerCirculosMinecraftPage() {
           </p>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-15.webp"
+              src="/shape-pngs/circle-15.png"
               alt="Plano generado de un círculo de Minecraft de 15 bloques de diámetro con un único bloque central"
               width={380}
               height={380}
@@ -222,7 +222,7 @@ export default async function ComoHacerCirculosMinecraftPage() {
           </ol>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-21.webp"
+              src="/shape-pngs/circle-21.png"
               alt="Plano generado de un círculo de Minecraft de 21 bloques de diámetro con los cuatro cuadrantes simétricos"
               width={461}
               height={461}
@@ -353,7 +353,7 @@ export default async function ComoHacerCirculosMinecraftPage() {
           </ul>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-33.webp"
+              src="/shape-pngs/circle-33.png"
               alt="Plano generado de un círculo de Minecraft de 33 bloques de diámetro"
               width={449}
               height={449}

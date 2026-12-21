@@ -40,7 +40,7 @@ export default async function BlogEsPage() {
             <div className="flex gap-4">
               <div className="shrink-0 border-2 border-mc-border bg-panel-2">
                 <img
-                  src="/shape-pngs/circle-31.webp"
+                  src="/shape-pngs/circle-31.png"
                   alt="Miniatura de un diagrama de cúpula de 31 bloques sobre base plana"
                   width={454}
                   height={454}
@@ -70,7 +70,7 @@ export default async function BlogEsPage() {
             <div className="flex gap-4">
               <div className="shrink-0 border-2 border-mc-border bg-panel-2">
                 <img
-                  src="/shape-pngs/circle-21.webp"
+                  src="/shape-pngs/circle-21.png"
                   alt="Miniatura de un círculo de 21 bloques usado como huella de torre"
                   width={461}
                   height={461}
@@ -100,7 +100,7 @@ export default async function BlogEsPage() {
             <div className="flex gap-4">
               <div className="shrink-0 border-2 border-mc-border bg-panel-2">
                 <img
-                  src="/shape-pngs/oval-21-9.webp"
+                  src="/shape-pngs/oval-21-9.png"
                   alt="Miniatura del plano generado de un óvalo de 21 por 9 bloques"
                   width={461}
                   height={209}
@@ -130,7 +130,7 @@ export default async function BlogEsPage() {
             <div className="flex gap-4">
               <div className="shrink-0 border-2 border-mc-border bg-panel-2">
                 <img
-                  src="/shape-pngs/circle-31.webp"
+                  src="/shape-pngs/circle-31.png"
                   alt="Miniatura de un diagrama de círculo de 31 bloques usado como referencia de capas para una esfera"
                   width={454}
                   height={454}
@@ -160,7 +160,7 @@ export default async function BlogEsPage() {
             <div className="flex gap-4">
               <div className="shrink-0 border-2 border-mc-border bg-panel-2">
                 <img
-                  src="/shape-pngs/circle-101.webp"
+                  src="/shape-pngs/circle-101.png"
                   alt="Miniatura de un diagrama de círculo de 101 bloques para la tabla de medidas"
                   width={424}
                   height={424}
@@ -190,7 +190,7 @@ export default async function BlogEsPage() {
             <div className="flex gap-4">
               <div className="shrink-0 border-2 border-mc-border bg-panel-2">
                 <img
-                  src="/shape-pngs/circle-15.webp"
+                  src="/shape-pngs/circle-15.png"
                   alt="Miniatura del plano generado de un círculo de 15 bloques"
                   width={380}
                   height={380}

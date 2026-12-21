@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     path: PATH,
     locale: defaultLocale,
-    image: "/shape-pngs/circle-21.webp",
+    image: "/shape-pngs/circle-21.png",
     type: "article",
   }),
 };
@@ -77,7 +77,7 @@ export default async function MinecraftTowerGuidePage() {
         description={DESCRIPTION}
         path={PATH}
         locale="en"
-        images={["/shape-pngs/circle-21.webp"]}
+        images={["/shape-pngs/circle-21.png"]}
         published="2026-10-23"
         updated="2026-10-23"
       />
@@ -235,7 +235,7 @@ export default async function MinecraftTowerGuidePage() {
           </p>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-21.webp"
+              src="/shape-pngs/circle-21.png"
               alt="Generated diagram, not an in-game screenshot, of a 21-block circle footprint used as a Minecraft tower base"
               width={461}
               height={461}

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     path: PATH,
     locale: "es",
-    image: "/shape-pngs/circle-21.webp",
+    image: "/shape-pngs/circle-21.png",
     type: "article",
   }),
 };
@@ -76,7 +76,7 @@ export default async function ComoHacerTorreMinecraftPage() {
         description={DESCRIPTION}
         path={PATH}
         locale="es"
-        images={["/shape-pngs/circle-21.webp"]}
+        images={["/shape-pngs/circle-21.png"]}
         published="2026-10-26"
         updated="2026-10-26"
       />
@@ -236,7 +236,7 @@ export default async function ComoHacerTorreMinecraftPage() {
           </p>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-21.webp"
+              src="/shape-pngs/circle-21.png"
               alt="Diagrama generado, no es captura del juego, de un círculo de 21 bloques usado como base de una torre de Minecraft"
               width={461}
               height={461}

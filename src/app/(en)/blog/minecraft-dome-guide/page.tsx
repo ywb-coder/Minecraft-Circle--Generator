@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     path: PATH,
     locale: defaultLocale,
-    image: "/shape-pngs/circle-31.webp",
+    image: "/shape-pngs/circle-31.png",
     type: "article",
   }),
 };
@@ -78,7 +78,7 @@ export default async function MinecraftDomeGuidePage() {
         description={DESCRIPTION}
         path={PATH}
         locale="en"
-        images={["/shape-pngs/circle-31.webp", "/shape-pngs/circle-21.webp"]}
+        images={["/shape-pngs/circle-31.png", "/shape-pngs/circle-21.png"]}
         published="2026-10-21"
         updated="2026-10-21"
       />
@@ -144,7 +144,7 @@ export default async function MinecraftDomeGuidePage() {
           </p>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-31.webp"
+              src="/shape-pngs/circle-31.png"
               alt="Generated diagram (not an in-game screenshot) of a 31-block circle blueprint used as the base footprint for a Minecraft dome"
               width={454}
               height={454}

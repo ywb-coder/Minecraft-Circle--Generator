@@ -134,6 +134,9 @@ async function main() {
   try {
     browser = await chromium.launch({
       headless: true,
+      // CHROMIUM_EXECUTABLE_PATH: use a system/sandboxed Chromium where
+      // Playwright's bundled download is unavailable.
+      executablePath: process.env.CHROMIUM_EXECUTABLE_PATH || undefined,
       args: ["--disable-blink-features=AutomationControlled"],
     });
   } catch (e) {

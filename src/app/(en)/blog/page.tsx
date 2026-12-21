@@ -41,7 +41,7 @@ export default async function BlogPage() {
             <div className="flex gap-4">
               <div className="shrink-0 border-2 border-mc-border bg-panel-2">
                 <img
-                  src="/shape-pngs/circle-21.webp"
+                  src="/shape-pngs/circle-21.png"
                   alt="Generated 21-block circle footprint used as a Minecraft tower base thumbnail"
                   width={461}
                   height={461}
@@ -67,7 +67,7 @@ export default async function BlogPage() {
             <div className="flex gap-4">
               <div className="shrink-0 border-2 border-mc-border bg-panel-2">
                 <img
-                  src="/shape-pngs/oval-21-9.webp"
+                  src="/shape-pngs/oval-21-9.png"
                   alt="Generated 21 by 9 oval outline blueprint thumbnail"
                   width={461}
                   height={209}
@@ -93,7 +93,7 @@ export default async function BlogPage() {
             <div className="flex gap-4">
               <div className="shrink-0 border-2 border-mc-border bg-panel-2">
                 <img
-                  src="/shape-pngs/circle-21.webp"
+                  src="/shape-pngs/circle-21.png"
                   alt="Generated 21-block circle blueprint used as a sphere slice reference thumbnail"
                   width={461}
                   height={461}
@@ -119,7 +119,7 @@ export default async function BlogPage() {
             <div className="flex gap-4">
               <div className="shrink-0 border-2 border-mc-border bg-panel-2">
                 <img
-                  src="/shape-pngs/circle-31.webp"
+                  src="/shape-pngs/circle-31.png"
                   alt="Generated 31-block circle blueprint used as a dome base slice reference thumbnail"
                   width={461}
                   height={461}
@@ -145,7 +145,7 @@ export default async function BlogPage() {
             <div className="flex gap-4">
               <div className="shrink-0 border-2 border-mc-border bg-panel-2">
                 <img
-                  src="/shape-pngs/circle-15.webp"
+                  src="/shape-pngs/circle-15.png"
                   alt="Generated 15-block circle blueprint thumbnail"
                   width={380}
                   height={380}
@@ -172,7 +172,7 @@ export default async function BlogPage() {
             <div className="flex gap-4">
               <div className="shrink-0 border-2 border-mc-border bg-panel-2">
                 <img
-                  src="/shape-pngs/circle-21.webp"
+                  src="/shape-pngs/circle-21.png"
                   alt="Generated 21-block circle blueprint thumbnail"
                   width={461}
                   height={461}
