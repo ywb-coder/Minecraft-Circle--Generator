@@ -27,7 +27,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     path: PATH,
     locale: defaultLocale,
-    image: "/shape-pngs/circle-21.webp",
+    image: "/shape-pngs/circle-21.png",
     type: "article",
   }),
 };
@@ -78,7 +78,7 @@ export default async function MinecraftSphereGuidePage() {
         description={DESCRIPTION}
         path={PATH}
         locale="en"
-        images={["/shape-pngs/circle-21.webp", "/shape-pngs/circle-31.webp"]}
+        images={["/shape-pngs/circle-21.png", "/shape-pngs/circle-31.png"]}
         published="2026-10-21"
         updated="2026-10-21"
       />
@@ -128,7 +128,7 @@ export default async function MinecraftSphereGuidePage() {
           </p>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-21.webp"
+              src="/shape-pngs/circle-21.png"
               alt="Generated diagram (not an in-game screenshot) of a 21-block circle blueprint used as the equator slice reference for a Minecraft sphere"
               width={461}
               height={461}

@@ -32,7 +32,7 @@ import {
 const LAST_MODIFIED = new Date(CONTENT_UPDATED);
 
 function shapeImage(path: string): string {
-  return `${SITE_URL}/shape-pngs/${path.slice(1).replace(/\//g, "-")}.webp`;
+  return `${SITE_URL}/shape-pngs/${path.slice(1).replace(/\//g, "-")}.png`;
 }
 
 function shapeEntry(
@@ -132,21 +132,21 @@ const trustEntries: MetadataRoute.Sitemap = [
 
 /** Thumbnail per guide, per language. */
 const enBlogImage: Record<BlogSlug, string> = {
-  "minecraft-circle-guide": "/shape-pngs/circle-15.webp",
-  "minecraft-circle-sizes": "/shape-pngs/circle-21.webp",
-  "minecraft-sphere-guide": "/shape-pngs/circle-21.webp",
-  "minecraft-dome-guide": "/shape-pngs/circle-31.webp",
-  "minecraft-oval-guide": "/shape-pngs/oval-21-9.webp",
-  "minecraft-tower-guide": "/shape-pngs/circle-21.webp",
+  "minecraft-circle-guide": "/shape-pngs/circle-15.png",
+  "minecraft-circle-sizes": "/shape-pngs/circle-21.png",
+  "minecraft-sphere-guide": "/shape-pngs/circle-21.png",
+  "minecraft-dome-guide": "/shape-pngs/circle-31.png",
+  "minecraft-oval-guide": "/shape-pngs/oval-21-9.png",
+  "minecraft-tower-guide": "/shape-pngs/circle-21.png",
 };
 
 const esBlogImage: Record<BlogSlug, string> = {
-  "minecraft-circle-guide": "/shape-pngs/circle-15.webp",
-  "minecraft-circle-sizes": "/shape-pngs/circle-101.webp",
-  "minecraft-sphere-guide": "/shape-pngs/circle-21.webp",
-  "minecraft-dome-guide": "/shape-pngs/circle-31.webp",
-  "minecraft-oval-guide": "/shape-pngs/oval-21-9.webp",
-  "minecraft-tower-guide": "/shape-pngs/circle-21.webp",
+  "minecraft-circle-guide": "/shape-pngs/circle-15.png",
+  "minecraft-circle-sizes": "/shape-pngs/circle-101.png",
+  "minecraft-sphere-guide": "/shape-pngs/circle-21.png",
+  "minecraft-dome-guide": "/shape-pngs/circle-31.png",
+  "minecraft-oval-guide": "/shape-pngs/oval-21-9.png",
+  "minecraft-tower-guide": "/shape-pngs/circle-21.png",
 };
 
 /**

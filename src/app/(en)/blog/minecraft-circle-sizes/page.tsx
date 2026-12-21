@@ -23,7 +23,7 @@ export const metadata: Metadata = {
       "Find the perfect Minecraft circle size for towers, wells, arenas, and domes. Complete chart with block counts and recommendations.",
     path: "/blog/minecraft-circle-sizes/",
     locale: defaultLocale,
-    image: "/shape-pngs/circle-21.webp",
+    image: "/shape-pngs/circle-21.png",
     type: "article",
   }),
 };
@@ -72,7 +72,7 @@ export default async function MinecraftCircleSizesPage() {
         description="Find the perfect Minecraft circle size for towers, wells, arenas, and domes. Complete chart with block counts and recommendations."
         path="/blog/minecraft-circle-sizes/"
         locale="en"
-        images={["/shape-pngs/circle-21.webp", "/shape-pngs/circle-101.webp"]}
+        images={["/shape-pngs/circle-21.png", "/shape-pngs/circle-101.png"]}
         published="2026-09-10"
         updated="2026-10-21"
       />
@@ -122,7 +122,7 @@ export default async function MinecraftCircleSizesPage() {
           </div>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-21.webp"
+              src="/shape-pngs/circle-21.png"
               alt="Generated blueprint of a 21-block-diameter Minecraft circle for arenas and large rooms"
               width={461}
               height={461}
@@ -303,7 +303,7 @@ export default async function MinecraftCircleSizesPage() {
           </p>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-101.webp"
+              src="/shape-pngs/circle-101.png"
               alt="Generated blueprint of a 101-block-diameter Minecraft circle for megabuilds"
               width={424}
               height={424}

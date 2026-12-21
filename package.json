@@ -4,7 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev",
-    "build": "next build && node scripts/clean-rsc.mjs && node scripts/generate-markdown.mjs",
+    "build": "node scripts/generate-shape-images.mjs && next build && node scripts/clean-rsc.mjs && node scripts/generate-markdown.mjs",
     "start": "npx serve@latest out",
     "lint": "eslint",
     "test": "vitest run",
@@ -18,7 +18,8 @@
     "test:e2e": "node scripts/e2e/run.js",
     "serp": "node scripts/e2e/06-serp-check.js",
     "render-pngs": "node scripts/render-shape-pngs.mjs",
-    "md": "node scripts/generate-markdown.mjs"
+    "md": "node scripts/generate-markdown.mjs",
+    "generate-images": "node scripts/generate-shape-images.mjs"
   },
   "dependencies": {
     "next": "16.3.0",

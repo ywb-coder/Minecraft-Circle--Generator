@@ -22,7 +22,7 @@ export const metadata: Metadata = {
       "Construye una esfera en Minecraft por capas: ecuador primero, diámetros impares, versión hueca o maciza y errores comunes al apilar círculos.",
     path: "/es/blog/como-hacer-esfera-minecraft/",
     locale: "es",
-    image: "/shape-pngs/circle-21.webp",
+    image: "/shape-pngs/circle-21.png",
     type: "article",
   }),
 };
@@ -73,7 +73,7 @@ export default async function ComoHacerEsferaMinecraftPage() {
         description="Construye una esfera en Minecraft por capas: ecuador primero, diámetros impares, versión hueca o maciza y errores comunes al apilar círculos."
         path="/es/blog/como-hacer-esfera-minecraft/"
         locale="es"
-        images={["/shape-pngs/circle-21.webp", "/shape-pngs/circle-31.webp"]}
+        images={["/shape-pngs/circle-21.png", "/shape-pngs/circle-31.png"]}
         published="2026-10-21"
         updated="2026-10-21"
       />
@@ -177,7 +177,7 @@ export default async function ComoHacerEsferaMinecraftPage() {
           </p>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-21.webp"
+              src="/shape-pngs/circle-21.png"
               alt="Diagrama generado del corte ecuatorial de 21 bloques, usado como referencia de capas para una esfera de Minecraft"
               width={461}
               height={461}
@@ -241,7 +241,7 @@ export default async function ComoHacerEsferaMinecraftPage() {
           </ol>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-15.webp"
+              src="/shape-pngs/circle-15.png"
               alt="Diagrama generado de un anillo de 15 bloques usado como capa pequeña de una esfera de Minecraft"
               width={380}
               height={380}

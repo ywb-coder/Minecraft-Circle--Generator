@@ -22,7 +22,7 @@ export const metadata: Metadata = {
       "Tabla de medidas de círculos en Minecraft: bloques huecos y rellenos para diámetros 5 a 101, pilas necesarias y qué tamaño elegir según tu construcción.",
     path: "/es/blog/medidas-circulos-minecraft/",
     locale: "es",
-    image: "/shape-pngs/circle-101.webp",
+    image: "/shape-pngs/circle-101.png",
     type: "article",
   }),
 };
@@ -88,7 +88,7 @@ export default async function MedidasCirculosMinecraftPage() {
         description="Tabla de medidas de círculos en Minecraft: bloques huecos y rellenos para diámetros 5 a 101, pilas necesarias y qué tamaño elegir según tu construcción."
         path="/es/blog/medidas-circulos-minecraft/"
         locale="es"
-        images={["/shape-pngs/circle-21.webp", "/shape-pngs/circle-101.webp"]}
+        images={["/shape-pngs/circle-21.png", "/shape-pngs/circle-101.png"]}
         published="2026-10-21"
         updated="2026-10-26"
       />
@@ -203,7 +203,7 @@ export default async function MedidasCirculosMinecraftPage() {
           </p>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-101.webp"
+              src="/shape-pngs/circle-101.png"
               alt="Diagrama generado de un círculo de Minecraft de 101 bloques de diámetro para megaconstrucciones"
               width={424}
               height={424}

@@ -25,7 +25,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     path: PATH,
     locale: "es",
-    image: "/shape-pngs/oval-21-9.webp",
+    image: "/shape-pngs/oval-21-9.png",
     type: "article",
   }),
 };
@@ -107,7 +107,7 @@ export default async function ComoHacerOvaloMinecraftPage() {
         description={DESCRIPTION}
         path={PATH}
         locale="es"
-        images={["/shape-pngs/oval-21-9.webp"]}
+        images={["/shape-pngs/oval-21-9.png"]}
         published="2026-10-23"
         updated="2026-10-23"
       />
@@ -227,7 +227,7 @@ export default async function ComoHacerOvaloMinecraftPage() {
           </p>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/oval-21-9.webp"
+              src="/shape-pngs/oval-21-9.png"
               alt="Diagrama generado del contorno de un óvalo de 21 por 9 bloques para Minecraft, no una captura del juego"
               width={461}
               height={209}

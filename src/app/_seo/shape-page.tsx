@@ -194,7 +194,7 @@ export async function shapePageMetadata(
   const canonicalUrl = `${SITE_URL}${localizePath(resolved.path, input.locale)}`;
   const shapeImg = `${SITE_URL}/shape-pngs/${resolved.path
     .slice(1)
-    .replace(/\//g, "-")}.webp`;
+    .replace(/\//g, "-")}.png`;
   const social = pageSocialMetadata({
     title: metaTitle,
     description: metaDescription,
@@ -622,7 +622,7 @@ export default async function ShapePage(
     use,
   };
   const shapeSteps = dict.perSize.stepsByShape[resolved.type];
-  const pngName = resolved.path.slice(1).replace(/\//g, "-") + ".webp";
+  const pngName = resolved.path.slice(1).replace(/\//g, "-") + ".png";
   const pngSrc = "/shape-pngs/" + pngName;
   const pngSize = getImageSize(pngSrc);
   const flatType =

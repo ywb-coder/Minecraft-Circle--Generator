@@ -44,12 +44,12 @@ const HUB_GUIDES: Record<HubShape, { slug: BlogSlug; label: string }[]> = {
 };
 
 const SHAPE_IMAGES: Record<HubShape, string> = {
-  circle: "/shape-pngs/circle-33.webp",
-  sphere: "/shape-pngs/sphere-21.webp",
-  dome: "/shape-pngs/dome-21.webp",
-  oval: "/shape-pngs/oval-21-9.webp",
-  torus: "/shape-pngs/torus-21-4.webp",
-  ellipsoid: "/shape-pngs/ellipsoid-15-11-7.webp",
+  circle: "/shape-pngs/circle-33.png",
+  sphere: "/shape-pngs/sphere-21.png",
+  dome: "/shape-pngs/dome-21.png",
+  oval: "/shape-pngs/oval-21-9.png",
+  torus: "/shape-pngs/torus-21-4.png",
+  ellipsoid: "/shape-pngs/ellipsoid-15-11-7.png",
 };
 
 const SHAPE_KEYS: Record<HubShape, keyof Dictionary["tool"]> = {

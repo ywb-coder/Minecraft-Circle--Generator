@@ -26,7 +26,7 @@ export const metadata: Metadata = {
     description: DESCRIPTION,
     path: PATH,
     locale: defaultLocale,
-    image: "/shape-pngs/oval-21-9.webp",
+    image: "/shape-pngs/oval-21-9.png",
     type: "article",
   }),
 };
@@ -77,7 +77,7 @@ export default async function MinecraftOvalGuidePage() {
         description={DESCRIPTION}
         path={PATH}
         locale="en"
-        images={["/shape-pngs/oval-21-9.webp"]}
+        images={["/shape-pngs/oval-21-9.png"]}
         published="2026-10-23"
         updated="2026-10-23"
       />
@@ -225,7 +225,7 @@ export default async function MinecraftOvalGuidePage() {
           </ol>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/oval-21-9.webp"
+              src="/shape-pngs/oval-21-9.png"
               alt="Generated diagram (not an in-game screenshot) of a 21 by 9 oval outline blueprint for Minecraft"
               width={461}
               height={209}

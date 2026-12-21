@@ -165,7 +165,7 @@ export default function HomePage({
               className="shrink-0 border-2 border-mc-border bg-panel-2"
             >
               <img
-                src="/shape-pngs/circle-33.webp"
+                src="/shape-pngs/circle-33.png"
                 alt="Minecraft circle blueprint — 33 block diameter"
                 width={449}
                 height={449}

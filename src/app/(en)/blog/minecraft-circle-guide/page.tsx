@@ -23,7 +23,7 @@ export const metadata: Metadata = {
       "Complete guide to building circles in Minecraft. Learn odd vs even diameters, step-by-step building, and find the perfect size for your build.",
     path: "/blog/minecraft-circle-guide/",
     locale: defaultLocale,
-    image: "/shape-pngs/circle-15.webp",
+    image: "/shape-pngs/circle-15.png",
     type: "article",
   }),
 };
@@ -80,7 +80,7 @@ export default async function MinecraftCircleGuidePage() {
         description="Complete guide to building circles in Minecraft. Learn odd vs even diameters, step-by-step building, and find the perfect size for your build."
         path="/blog/minecraft-circle-guide/"
         locale="en"
-        images={["/shape-pngs/circle-15.webp", "/shape-pngs/circle-33.webp"]}
+        images={["/shape-pngs/circle-15.png", "/shape-pngs/circle-33.png"]}
         published="2026-09-10"
         updated="2026-10-21"
       />
@@ -134,7 +134,7 @@ export default async function MinecraftCircleGuidePage() {
           </p>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-15.webp"
+              src="/shape-pngs/circle-15.png"
               alt="Generated blueprint of a 15-block-diameter Minecraft circle with a single center block"
               width={380}
               height={380}
@@ -185,7 +185,7 @@ export default async function MinecraftCircleGuidePage() {
           </ol>
           <figure className="mt-5 border-2 border-mc-border bg-panel-2 p-3">
             <img
-              src="/shape-pngs/circle-33.webp"
+              src="/shape-pngs/circle-33.png"
               alt="Generated blueprint of a 33-block-diameter Minecraft circle showing the full symmetric ring"
               width={449}
               height={449}

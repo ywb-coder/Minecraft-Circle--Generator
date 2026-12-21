@@ -67,7 +67,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Komplette Anleitung zum Bauen von Kreisen in Minecraft. Lerne gerade vs. ungerade Durchmesser, Schritt für Schritt, und finde die passende Größe für dein Bauwerk.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-15.webp",
+      image: "/shape-pngs/circle-15.png",
       sections: [
         {
           h2: "Warum Kreise in Minecraft schwierig sind",
@@ -110,7 +110,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Vollständige Größentabelle mit Blockzahlen für Kreise, Kugeln, Kuppeln, Ovale und Türme in Minecraft. Wähle die passende Größe für dein Projekt.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-101.webp",
+      image: "/shape-pngs/circle-101.png",
       sections: [
         {
           h2: "Kreise nach Durchmesser",
@@ -153,7 +153,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Lerne, in Minecraft eine Kugel zu bauen. Verwandle Kreis-Scheiben in eine geschichtete Kugel – Schritt für Schritt mit exakten Bauplänen.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-21.webp",
+      image: "/shape-pngs/circle-21.png",
       sections: [
         {
           h2: "Das Prinzip",
@@ -196,7 +196,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Baue in Minecraft eine Kuppel. Wähle einen Basis-Durchmesser und stapel eine Halbkugel als Dach – mit exakten, geschichteten Bauplänen.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-31.webp",
+      image: "/shape-pngs/circle-31.png",
       sections: [
         {
           h2: "Kuppel = untere Hälfte einer Kugel",
@@ -239,7 +239,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Baue in Minecraft ein Oval. Breite und Höhe ergeben gestreckte Kreis-Baupläne – Schritt für Schritt mit exakten Vorlagen.",
       published: P,
       updated: U,
-      image: "/shape-pngs/oval-21-9.webp",
+      image: "/shape-pngs/oval-21-9.png",
       sections: [
         {
           h2: "Oval = gestreckter Kreis",
@@ -282,7 +282,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Plane in Minecraft einen Turm. Wähle den Fußabdruck nach Innenfläche, Wänden und Treppen – mit exakten Kreis-Bauplänen.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-21.webp",
+      image: "/shape-pngs/circle-21.png",
       sections: [
         {
           h2: "Fußabdruck bestimmen",
@@ -327,7 +327,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Guide complet pour construire des cercles dans Minecraft. Diamètres pairs ou impairs, étape par étape, et la taille idéale pour votre construction.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-15.webp",
+      image: "/shape-pngs/circle-15.png",
       sections: [
         {
           h2: "Pourquoi les cercles sont difficiles",
@@ -370,7 +370,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Tableau complet des tailles avec le nombre de blocs pour cercles, sphères, dômes, ovales et tours dans Minecraft. Choisissez la bonne taille.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-101.webp",
+      image: "/shape-pngs/circle-101.png",
       sections: [
         {
           h2: "Cercles par diamètre",
@@ -413,7 +413,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Apprenez à construire une sphère dans Minecraft. Transformez des tranches de cercles en sphère en couches – étape par étape avec plans précis.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-21.webp",
+      image: "/shape-pngs/circle-21.png",
       sections: [
         {
           h2: "Le principe",
@@ -456,7 +456,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Construisez un dôme dans Minecraft. Choisissez un diamètre de base et empilez une demi-sphère comme toit – plans en couches précis.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-31.webp",
+      image: "/shape-pngs/circle-31.png",
       sections: [
         {
           h2: "Dôme = moitié inférieure d'une sphère",
@@ -499,7 +499,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Construisez un ovale dans Minecraft. Largeur et hauteur donnent des plans étirés – étape par étape avec gabarits précis.",
       published: P,
       updated: U,
-      image: "/shape-pngs/oval-21-9.webp",
+      image: "/shape-pngs/oval-21-9.png",
       sections: [
         {
           h2: "Ovale = cercle étiré",
@@ -542,7 +542,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Planifiez une tour dans Minecraft. Choisissez l'emprise selon l'espace, les murs et les escaliers – plans de cercle précis.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-21.webp",
+      image: "/shape-pngs/circle-21.png",
       sections: [
         {
           h2: "Définir l'emprise",
@@ -587,7 +587,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Guia completo para construir círculos no Minecraft. Diâmetros ímpares vs pares, passo a passo, e o tamanho ideal para sua construção.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-15.webp",
+      image: "/shape-pngs/circle-15.png",
       sections: [
         {
           h2: "Por que círculos são difíceis",
@@ -630,7 +630,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Tabela completa de tamanhos com contagem de blocos para círculos, esferas, cúpulas, oval e torres no Minecraft. Escolha o tamanho certo.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-101.webp",
+      image: "/shape-pngs/circle-101.png",
       sections: [
         {
           h2: "Círculos por diâmetro",
@@ -673,7 +673,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Aprenda a construir uma esfera no Minecraft. Transforme fatias de círculos em esfera em camadas – passo a passo com plantas precisas.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-21.webp",
+      image: "/shape-pngs/circle-21.png",
       sections: [
         {
           h2: "O princípio",
@@ -716,7 +716,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Construa uma cúpula no Minecraft. Escolha um diâmetro de base e empilhe meia esfera como teto – plantas em camadas precisas.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-31.webp",
+      image: "/shape-pngs/circle-31.png",
       sections: [
         {
           h2: "Cúpula = metade inferior da esfera",
@@ -759,7 +759,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Construa um oval no Minecraft. Largura e altura geram plantas esticadas – passo a passo com gabaritos precisos.",
       published: P,
       updated: U,
-      image: "/shape-pngs/oval-21-9.webp",
+      image: "/shape-pngs/oval-21-9.png",
       sections: [
         {
           h2: "Oval = círculo esticado",
@@ -802,7 +802,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Planeje uma torre no Minecraft. Escolha a área pela base, paredes e escadas – plantas de círculo precisas.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-21.webp",
+      image: "/shape-pngs/circle-21.png",
       sections: [
         {
           h2: "Definir a área",
@@ -847,7 +847,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Полное руководство по постройке кругов в Minecraft. Нечётные и чётные диаметры, шаг за шагом, и подходящий размер для вашей постройки.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-15.webp",
+      image: "/shape-pngs/circle-15.png",
       sections: [
         {
           h2: "Почему круги сложны в Minecraft",
@@ -890,7 +890,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Полная таблица размеров с числом блоков для кругов, сфер, куполов, овалов и башен в Minecraft. Выберите подходящий размер.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-101.webp",
+      image: "/shape-pngs/circle-101.png",
       sections: [
         {
           h2: "Круги по диаметру",
@@ -933,7 +933,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Узнайте, как построить сферу в Minecraft. Превратите круговые срезы в послойную сферу — шаг за шагом с точными схемами.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-21.webp",
+      image: "/shape-pngs/circle-21.png",
       sections: [
         {
           h2: "Принцип",
@@ -976,7 +976,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Постройте купол в Minecraft. Выберите диаметр основания и выложите полусферу как крышу — точные послойные схемы.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-31.webp",
+      image: "/shape-pngs/circle-31.png",
       sections: [
         {
           h2: "Купол = нижняя половина сферы",
@@ -1019,7 +1019,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Постройте овал в Minecraft. Ширина и высота дают вытянутые схемы — шаг за шагом с точными шаблонами.",
       published: P,
       updated: U,
-      image: "/shape-pngs/oval-21-9.webp",
+      image: "/shape-pngs/oval-21-9.png",
       sections: [
         {
           h2: "Овал = вытянутый круг",
@@ -1062,7 +1062,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         "Спланируйте башню в Minecraft. Выберите основание по площади, стенам и лестницам — точные схемы кругов.",
       published: P,
       updated: U,
-      image: "/shape-pngs/circle-21.webp",
+      image: "/shape-pngs/circle-21.png",
       sections: [
         {
           h2: "Определить основание",

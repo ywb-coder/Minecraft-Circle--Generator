@@ -52,3 +52,6 @@ scripts/e2e/screenshots/
 
 # itch upload artifact
 /CircleGen.zip
+
+# generated at build time by scripts/generate-shape-images.mjs
+/public/shape-pngs/*.png
