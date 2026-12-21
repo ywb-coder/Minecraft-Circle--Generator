@@ -12,14 +12,16 @@ import { localeHref } from "@/lib/i18n/locale-links";
  */
 export default function LanguageLinks({
   locale,
+  label,
   className,
 }: {
   locale: Locale;
+  label: string;
   className?: string;
 }) {
   const pathname = usePathname() || "/";
   return (
-    <nav aria-label="Language" className={className}>
+    <nav aria-label={label} className={className}>
       <ul className="flex flex-wrap justify-center gap-x-4 gap-y-1">
         {locales.map((code) => (
           <li key={code}>

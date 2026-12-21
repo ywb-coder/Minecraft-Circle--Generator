@@ -775,7 +775,7 @@ export default async function ShapePage(
     <SeoShell dict={dict} locale={locale}>
       <div className="mx-auto max-w-3xl">
         <nav
-          aria-label="Breadcrumb"
+          aria-label={dict.a11y.breadcrumb}
           className="mb-4 font-terminal text-xs text-muted"
         >
           <Link href={homeHref} className="pixel-link">

@@ -274,6 +274,11 @@
     "privacy": "Privacy policy",
     "close": "Close"
   },
+  "a11y": {
+    "language": "Language",
+    "breadcrumb": "Breadcrumb",
+    "isoPreview": "Isometric 3D preview of the generated shape - drag to rotate"
+  },
   "meta": {
     "title": "Minecraft Circle Generator: Free Block Blueprints",
     "description": "Use this free Minecraft circle generator for block-by-block circles, ovals, spheres and domes. Copy blocks or export PNG and /setblock for Java and Bedrock."

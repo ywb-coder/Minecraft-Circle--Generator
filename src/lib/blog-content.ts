@@ -99,7 +99,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Wie baue ich eine Kugel in Minecraft?",
-          a: "Eine Kugel ist ein Stapel aus Kreis-Scheiben unterschiedlicher Durchmesser. Beginne mit dem größten Kreis am Äquator und setze darüber und darunter kleinere Scheiben, bis sie oben und unten auf einen Block zulaufen.",
+          a: "Eine Kugel ist ein Stapel aus Kreis-Scheiben unterschiedlicher Durchmesser. Beginne mit dem größten Kreis am Äquator und setze darüber und darunter kleinere Scheiben, bis sie oben und unten in einer kleinen gefüllten Scheibe enden.",
         },
       ],
     },
@@ -121,7 +121,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Kugeln und Kuppeln",
           body: [
-            `Eine 15er Kugel besteht aus mehreren Lagen mit insgesamt ${SPHERE_15_BLOCKS} Blöcken, eine 15er Kuppel aus der unteren Hälfte mit ${DOME_15_BLOCKS} Blöcken. Größere Durchmesser bauen sich Schicht für Schicht.`,
+            `Eine 15er Kugel besteht aus mehreren Lagen mit insgesamt ${SPHERE_15_BLOCKS} Blöcken, eine 15er Kuppel als obere Hälfte mit ${DOME_15_BLOCKS} Blöcken. Größere Durchmesser bauen sich Schicht für Schicht.`,
           ],
         },
         {
@@ -158,7 +158,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Das Prinzip",
           body: [
-            "Eine Kugel ist ein Stapel von Kreis-Scheiben mit variierenden Durchmessern. Die Mitte ist am breitesten, nach oben und unten laufen die Scheiben auf einen Block zu.",
+            "Eine Kugel ist ein Stapel von Kreis-Scheiben mit variierenden Durchmessern. Die Mitte ist am breitesten, nach oben und unten laufen die Scheiben in einer kleinen gefüllten Scheibe aus.",
           ],
         },
         {
@@ -177,7 +177,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       faqs: [
         {
           q: "Wie baue ich eine Kugel in Minecraft?",
-          a: "Stapel Kreis-Scheiben abnehmender Durchmesser. Beginn mit dem größten Kreis als Äquator und arbeite nach oben und unten, bis eine einzelne Block-Spitze erreicht ist.",
+          a: "Stapel Kreis-Scheiben abnehmender Durchmesser. Beginne mit dem größten Kreis als Äquator und arbeite nach oben und unten, bis eine kleine gefüllte Scheibe den Abschluss bildet.",
         },
         {
           q: "Wie viele Blöcke hat eine 15er Kugel?",
@@ -199,9 +199,9 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       image: "/shape-pngs/circle-31.png",
       sections: [
         {
-          h2: "Kuppel = untere Hälfte einer Kugel",
+          h2: "Kuppel = obere Hälfte einer Kugel",
           body: [
-            "Eine Kuppel ist die untere Hälfte einer Kugel. Du baust von der ebenen Basis aus nach oben, die Ringe weiten sich zum Äquator und enden am breitsten Ring.",
+            "Eine Kuppel ist die obere Hälfte einer Kugel. Der breiteste Ring liegt an der Basis, darüber verjüngen sich die Ringe Schicht für Schicht nach oben.",
           ],
         },
         {
@@ -228,7 +228,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Kann ich die Kuppel als Dach nutzen?",
-          a: "Ja. Kuppeln eignen sich hervorragend als Dächer für Rundenhäuser, Tempel oder Arena-Hallen.",
+          a: "Ja. Kuppeln eignen sich hervorragend als Dächer für Rundhäuser, Tempel oder Arena-Hallen.",
         },
       ],
     },
@@ -293,13 +293,13 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Wand und Treppe",
           body: [
-            "Eine dicke Wand (1–6 Blöcke) macht stabile Mauern. Plan Treppen oder Wendeltreppen entlang der Innenseite, damit der Turm begehbar bleibt.",
+            "Eine Wandstärke von 1–6 Blöcken macht stabile Mauern. Plane Treppen oder Wendeltreppen entlang der Innenseite, damit der Turm begehbar bleibt.",
           ],
         },
         {
           h2: "Größe wählen",
           body: [
-            "21–33 für kompakte Türme und Silos, 41–49 für große Türme oder Arena-Ringe. Größere Durchmesser wirken majestatischer.",
+            "21–33 für kompakte Türme und Silos, 41–49 für große Türme oder Arena-Ringe. Größere Durchmesser wirken majestätischer.",
           ],
         },
       ],
@@ -359,7 +359,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Comment construire une sphère dans Minecraft ?",
-          a: "Une sphère est une pile de tranches de cercles de diamètres décroissants. Commencez par le plus grand cercle à l'équateur, puis empilez des cercles plus petits jusqu'à un seul bloc en haut et en bas.",
+          a: "Une sphère est une pile de tranches de cercles de diamètres décroissants. Commencez par le plus grand cercle à l'équateur, puis empilez des cercles plus petits jusqu'à un petit disque plein en haut et en bas.",
         },
       ],
     },
@@ -437,7 +437,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       faqs: [
         {
           q: "Comment construire une sphère dans Minecraft ?",
-          a: "Empilez des tranches de cercles de diamètre décroissant. Commencez par le plus grand cercle à l'équateur et montez/descendez jusqu'à un seul bloc.",
+          a: "Empilez des tranches de cercles de diamètre décroissant. Commencez par le plus grand cercle à l'équateur et montez/descendez jusqu'à un petit disque plein.",
         },
         {
           q: "Combien de blocs pour une sphère de 15 ?",
@@ -459,9 +459,9 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       image: "/shape-pngs/circle-31.png",
       sections: [
         {
-          h2: "Dôme = moitié inférieure d'une sphère",
+          h2: "Dôme = moitié supérieure d'une sphère",
           body: [
-            "Un dôme est la moitié inférieure d'une sphère. On construit depuis la base plane vers le haut, les anneaux s'élargissent jusqu'à l'équateur puis s'arrêtent au cercle le plus large.",
+            "Un dôme est la moitié supérieure d'une sphère. L'anneau le plus large est à la base, puis les anneaux se rétrécissent couche par couche vers le haut.",
           ],
         },
         {
@@ -523,7 +523,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       faqs: [
         {
           q: "Comment construire un ovale dans Minecraft ?",
-          a: "Choisissez largeur et hauteur, lisez le plan et transposer la grille bloc par bloc en partant de l'axe central.",
+          a: "Choisissez largeur et hauteur, lisez le plan et transposez la grille bloc par bloc en partant de l'axe central.",
         },
         {
           q: "Quelle est une bonne mesure d'ovale ?",
@@ -553,7 +553,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Mur et escalier",
           body: [
-            "Un mur épais (1–6 blocs) donne des murs solides. Prévoyez un escalier en colimaçon le long de l'intérieur pour garder la tour accessible.",
+            "Une épaisseur de mur de 1 à 6 blocs donne des murs solides. Prévoyez un escalier en colimaçon le long de l'intérieur pour garder la tour accessible.",
           ],
         },
         {
@@ -619,7 +619,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Como construir uma esfera no Minecraft?",
-          a: "Uma esfera é uma pilha de fatias de círculos de diâmetros decrescentes. Comece pelo maior círculo no equador e empilhe círculos menores até um bloco no topo e embaixo.",
+          a: "Uma esfera é uma pilha de fatias de círculos de diâmetros decrescentes. Comece pelo maior círculo no equador e empilhe círculos menores até um pequeno disco preenchido no topo e embaixo.",
         },
       ],
     },
@@ -678,7 +678,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "O princípio",
           body: [
-            "Uma esfera é uma pilha de fatias de círculos de diâmetros variados. O centro é o mais largo, e as fatias afunilam para um bloco no topo e embaixo.",
+            "Uma esfera é uma pilha de fatias de círculos de diâmetros variados. O centro é o mais largo, e as fatias afunilam para um pequeno disco preenchido no topo e embaixo.",
           ],
         },
         {
@@ -697,7 +697,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       faqs: [
         {
           q: "Como construir uma esfera no Minecraft?",
-          a: "Empilhe fatias de círculos de diâmetro decrescente. Comece pelo maior círculo no equador e suba/desça até um único bloco.",
+          a: "Empilhe fatias de círculos de diâmetro decrescente. Comece pelo maior círculo no equador e suba/desça até um pequeno disco preenchido.",
         },
         {
           q: "Quantos blocos tem uma esfera de 15?",
@@ -711,17 +711,17 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
     },
     "minecraft-dome-guide": {
       slug: "minecraft-dome-guide",
-      title: "Guia da cúpula Minecraft: meia esfera sobre base plana",
+      title: "Guia da cúpula Minecraft: meia-esfera sobre base plana",
       description:
-        "Construa uma cúpula no Minecraft. Escolha um diâmetro de base e empilhe meia esfera como teto – plantas em camadas precisas.",
+        "Construa uma cúpula no Minecraft. Escolha um diâmetro de base e empilhe meia-esfera como teto – plantas em camadas precisas.",
       published: P,
       updated: U,
       image: "/shape-pngs/circle-31.png",
       sections: [
         {
-          h2: "Cúpula = metade inferior da esfera",
+          h2: "Cúpula = metade superior da esfera",
           body: [
-            "Uma cúpula é a metade inferior de uma esfera. Constrói-se da base plana para cima, os anéis alargam até o equador e param no anel mais largo.",
+            "Uma cúpula é a metade superior de uma esfera. O anel mais largo fica na base e os anéis estreitam camada a camada para cima.",
           ],
         },
         {
@@ -744,7 +744,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Como construir uma cúpula no Minecraft?",
-          a: "Escolha um diâmetro de base, coloque o círculo mais largo no chão e empilhe anéis menores até fechar a meia esfera.",
+          a: "Escolha um diâmetro de base, coloque o círculo mais largo no chão e empilhe anéis menores até fechar a meia-esfera.",
         },
         {
           q: "Posso usar a cúpula como teto?",
@@ -786,7 +786,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
           a: "Escolha largura e altura, leia a planta e copie a grade bloco a bloco a partir do eixo central.",
         },
         {
-          q: "Qual uma boa medida de oval?",
+          q: "Qual é uma boa medida de oval?",
           a: "21×9 serve para portas e janelas, 31×15 para salas maiores. Os valores definem o esticamento.",
         },
         {
@@ -813,7 +813,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Parede e escada",
           body: [
-            "Uma parede espessa (1–6 blocos) dá muros sólidos. Planeje uma escada em caracol pela parte interna para manter a torre acessível.",
+            "Uma espessura de parede de 1 a 6 blocos dá muros sólidos. Planeje uma escada em caracol pela parte interna para manter a torre acessível.",
           ],
         },
         {
@@ -870,7 +870,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       ],
       faqs: [
         {
-          q: "Сколько блоков нужно для пустого круга в Minecraft?",
+          q: "Сколько блоков нужно для контурного круга в Minecraft?",
           a: "Зависит от диаметра. Круг 15 занимает 40 блоков, 21 — 56, 31 — 84, 41 — 112. CircleGen даёт точное число для любого диаметра.",
         },
         {
@@ -879,7 +879,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Как построить сферу в Minecraft?",
-          a: "Сфера — это стопка круговых срезов убывающего диаметра. Начните с самого большого круга по экватору и выкладывайте меньшие срезы вверх и вниз до одного блока.",
+          a: "Сфера — это стопка круговых срезов убывающего диаметра. Начните с самого большого круга по экватору и выкладывайте меньшие срезы вверх и вниз до небольшого заполненного диска.",
         },
       ],
     },
@@ -901,13 +901,13 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Сферы и купола",
           body: [
-            `Сфера 15 содержит ${SPHERE_15_BLOCKS} блока в 15 слоях, купол 15 (половина) — ${DOME_15_BLOCKS}. Большие диаметры строятся слой за слоём.`,
+            `Сфера 15 содержит ${SPHERE_15_BLOCKS} блоков в 15 слоях, купол 15 (половина) — ${DOME_15_BLOCKS}. Большие диаметры строятся слой за слоём.`,
           ],
         },
         {
           h2: "Выбрать правильный размер",
           body: [
-            "Сначала определите назначение: декор, основание или мегапостройка. CircleGen сразу показывает число блоков для оценки материалов.",
+            "Сначала определите назначение: декор, база или мегапостройка. CircleGen сразу показывает число блоков для оценки материалов.",
           ],
         },
       ],
@@ -918,7 +918,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         },
         {
           q: "Сколько блоков в сфере 15?",
-          a: `Сфера диаметром 15 требует ${SPHERE_15_BLOCKS} блока в 15 слоях. Соответствующий купол требует ${DOME_15_BLOCKS}.`,
+          a: `Сфера диаметром 15 требует ${SPHERE_15_BLOCKS} блоков в 15 слоях. Соответствующий купол требует ${DOME_15_BLOCKS}.`,
         },
         {
           q: "Какой диаметр для башни?",
@@ -938,7 +938,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Принцип",
           body: [
-            "Сфера — это стопка круговых срезов разного диаметра. В центре она шире всего, к верху и низу срезы сужаются до одного блока.",
+            "Сфера — это стопка круговых срезов разного диаметра. В центре она шире всего, к верху и низу срезы сужаются до небольшого заполненного диска.",
           ],
         },
         {
@@ -957,11 +957,11 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       faqs: [
         {
           q: "Как построить сферу в Minecraft?",
-          a: "Выложите стопку кругов убывающего диаметра. Начните с самого большого круга по экватору и идите вверх и вниз до одного блока.",
+          a: "Выложите стопку кругов убывающего диаметра. Начните с самого большого круга по экватору и идите вверх и вниз до небольшого заполненного диска.",
         },
         {
           q: "Сколько блоков в сфере 15?",
-          a: `Сфера диаметром 15 содержит ${SPHERE_15_BLOCKS} блока в 15 слоях. Генератор даёт точное число.`,
+          a: `Сфера диаметром 15 содержит ${SPHERE_15_BLOCKS} блоков в 15 слоях. Генератор даёт точное число.`,
         },
         {
           q: "Работает в Java и Bedrock?",
@@ -979,9 +979,9 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
       image: "/shape-pngs/circle-31.png",
       sections: [
         {
-          h2: "Купол = нижняя половина сферы",
+          h2: "Купол = верхняя половина сферы",
           body: [
-            "Купол — это нижняя половина сферы. Строим от плоского основания вверх: кольца расширяются к экватору и останавливаются на самом широком кольце.",
+            "Купол — это верхняя половина сферы. Самое широкое кольцо находится у основания, выше кольца слой за слоем сужаются кверху.",
           ],
         },
         {
@@ -1046,7 +1046,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
           a: "Выберите ширину и высоту, прочитайте схему и перенесите сетку блок за блоком, начиная с центральной оси.",
         },
         {
-          q: "Какая хорошая мера овала?",
+          q: "Какой размер овала выбрать?",
           a: "21×9 подходит для дверей и окон, 31×15 — для больших комнат. Значения задают вытянутость.",
         },
         {
@@ -1073,7 +1073,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Стена и лестница",
           body: [
-            "Толстая стена (1–6 блоков) даёт прочные стены. Спланируйте винтовую лестницу по внутреннему краю, чтобы башня оставалась проходимой.",
+            "Толщина стены от 1 до 6 блоков даёт прочные стены. Спланируйте винтовую лестницу по внутреннему краю, чтобы башня оставалась проходимой.",
           ],
         },
         {

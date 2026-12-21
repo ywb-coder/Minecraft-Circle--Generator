@@ -569,7 +569,7 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
 
       <div className="mc-panel-inset pixel-corners flex flex-col items-center gap-4 p-3">
         {tab === "preview" ? (
-          <IsoPreview shape={shape} color={color} />
+          <IsoPreview shape={shape} color={color} label={dict.a11y.isoPreview} />
         ) : tab === "build" ? (
           <>
             <div className="flex w-full flex-wrap items-center gap-2">

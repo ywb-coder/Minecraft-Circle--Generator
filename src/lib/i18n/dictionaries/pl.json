@@ -66,7 +66,7 @@
     "next": "Dalej",
     "prev": "Wstecz",
     "showCoords": "Pokaż współrzędne",
-    "rowCounts": "Liczba rzędów",
+    "rowCounts": "Bloki w rzędzie",
     "zoom": "Powiększenie",
     "fullscreen": "Pełny ekran",
     "setblock": "Kopiuj /setblock",
@@ -120,7 +120,7 @@
   },
   "perSize": {
     "title": "Minecraft {dimensions} {shape} — {blocks} bloków",
-    "desc": "Uzyskaj dokładny wzór bloków dla {shape} Minecraft {dimensions}. Potrzeba {blocks} bloków — działa w Java i Bedrock.",
+    "desc": "Uzyskaj dokładny wzór bloków dla kształtu „{shape}” Minecraft {dimensions}. Potrzeba {blocks} bloków — działa w Java i Bedrock.",
     "blocks": "bloków",
     "layer": "Warstwa",
     "openTool": "Otwórz w generatorze",
@@ -142,12 +142,12 @@
     "usageIntro": "{shape} z {d} bloków świetnie nadaje się do:",
     "faqQ1": "Ile bloków ma {shape} z {d} bloków w Minecraft?",
     "faqA1": "Plan {shape} Minecraft z {d} bloków używa {blocks} bloków. To {stacks} stos(y) po 64, a ich ustawienie zajmuje około {time} minut w Java lub Bedrock.",
-    "faqQ2": "Co mogę zbudować z {shape} z {d} bloków?",
+    "faqQ2": "Co mogę zbudować w kształcie „{shape}” z {d} bloków?",
     "faqA2": "Konstrukcja {shape} z {d} bloków pasuje do: {use}. Porównaj sąsiednie rozmiary w tabeli powyżej — o jeden rozmiar więcej to cały dodatkowy pierścień bloków.",
     "faqQ3": "Czy plany działają w Java i Bedrock?",
     "faqA3": "Tak. Java Edition i Bedrock Edition używają tej samej siatki bloków, więc ten plan {shape} z {d} bloków stawia te same {blocks} bloków w obu wersjach.",
     "setblockTitle": "Kopiuj jako komendy /setblock",
-    "setblockBody": "Otwórz generator i kliknij Kopiuj /setblock, aby uzyskać każdy blok jako komendę Minecrafta. Dodaj współrzędne świata, a cały {shape} stanie dokładnie tam, gdzie chcesz.",
+    "setblockBody": "Otwórz generator i kliknij Kopiuj /setblock, aby uzyskać każdy blok jako komendę Minecrafta. Dodaj współrzędne świata, a cały kształt „{shape}” stanie dokładnie tam, gdzie chcesz.",
     "thicknessTip": "Potrzebujesz grubszej ściany? Ustaw grubość obrysu na 3-6: pierścień z {d} bloków z grubym obrysem jest znacznie solidniejszy dla murów i baz.",
     "innerTip": "Potrzebujesz pustego pierścienia? Użyj wewnętrznego wycięcia, aby usunąć środek koła: idealne do fos, aren i okrągłych wież.",
     "builderTip": "Buduj blok po bloku: włącz tryb budowniczego, zaznaczaj każdy blok kliknięciem, przeglądaj Dalej/Wstecz lub naciśnij Odtwórz.",
@@ -197,7 +197,7 @@
     },
     "materials": {
       "title": "Potrzebne materiały",
-      "intro": "Do zbudowania tego {shape} będziesz potrzebować:",
+      "intro": "Do zbudowania kształtu „{shape}” będziesz potrzebować:",
       "blocks": "{blocks} bloków",
       "stacks": "{stacks} stosów po 64",
       "time": "około {time} minut",
@@ -211,7 +211,7 @@
       },
       "summary": "Projekt {shape} Minecraft z {d} bloków to {blocks} bloków: potrzebujesz {stacks} stos(y) po 64 i około {time} minut na ustawienie."
     },
-    "howToIntro": "Budowa {shape} Minecraft z {d} bloków to proces w pięciu krokach: łącznie {blocks} bloków i około {time} minut na ustawienie."
+    "howToIntro": "Budowa kształtu „{shape}” Minecraft z {d} bloków to proces w pięciu krokach: łącznie {blocks} bloków i około {time} minut na ustawienie."
   },
   "faq": {
     "title": "Częste pytania",
@@ -273,6 +273,11 @@
     "settings": "Ustawienia prywatności",
     "privacy": "Polityka prywatności",
     "close": "Zamknij"
+  },
+  "a11y": {
+    "language": "Język",
+    "breadcrumb": "Ścieżka nawigacji",
+    "isoPreview": "Izometryczny podgląd 3D wygenerowanego kształtu – przeciągnij, aby obrócić"
   },
   "meta": {
     "title": "Generator Okręgów Minecraft — Darmowe Schematy PNG",

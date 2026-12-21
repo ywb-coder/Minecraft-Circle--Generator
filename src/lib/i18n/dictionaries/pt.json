@@ -66,7 +66,7 @@
     "next": "Próximo",
     "prev": "Anterior",
     "showCoords": "Mostrar coordenadas",
-    "rowCounts": "Contagem de linhas",
+    "rowCounts": "Blocos por linha",
     "zoom": "Zoom",
     "fullscreen": "Tela cheia",
     "setblock": "Copiar /setblock",
@@ -120,7 +120,7 @@
   },
   "perSize": {
     "title": "Minecraft {dimensions} {shape} — {blocks} blocos",
-    "desc": "Obtenha o padrão exato de blocos para um {shape} Minecraft {dimensions}. {blocks} blocos necessários — funciona em Java e Bedrock.",
+    "desc": "Obtenha o padrão exato de blocos para {shape} Minecraft {dimensions}. {blocks} blocos necessários — funciona em Java e Bedrock.",
     "blocks": "blocos",
     "layer": "Camada",
     "openTool": "Abrir no gerador",
@@ -136,18 +136,18 @@
     "span": "Colunas",
     "compareTitle": "Comparado com tamanhos próximos",
     "difference": "Diferença",
-    "definition": "Um {shape} de Minecraft com {d} blocos usa {blocks} blocos.",
+    "definition": "{shape} de Minecraft com {d} blocos usa {blocks} blocos.",
     "howToTitle": "Como construir",
     "usageTitle": "O que construir com ele",
-    "usageIntro": "Um {shape} de {d} blocos funciona bem para:",
-    "faqQ1": "Quantos blocos tem um {shape} de Minecraft com {d} blocos?",
+    "usageIntro": "{shape} de {d} blocos funciona bem para:",
+    "faqQ1": "Quantos blocos tem {shape} de Minecraft com {d} blocos?",
     "faqA1": "Uma planta de {shape} Minecraft com {d} blocos usa {blocks} blocos. Isso equivale a {stacks} pilha(s) de 64, e posicioná-los leva cerca de {time} minutos no Java ou no Bedrock.",
-    "faqQ2": "O que posso construir com um {shape} de {d} blocos?",
-    "faqA2": "Um {shape} de {d} blocos funciona bem para {use}. Compare os tamanhos próximos na tabela acima antes de construir: um passo maior adiciona um anel inteiro de blocos.",
+    "faqQ2": "O que posso construir com {shape} de {d} blocos?",
+    "faqA2": "{shape} de {d} blocos funciona bem para {use}. Compare os tamanhos próximos na tabela acima antes de construir: um passo maior adiciona um anel inteiro de blocos.",
     "faqQ3": "As plantas funcionam no Java e no Bedrock?",
     "faqA3": "Sim. Java Edition e Bedrock Edition usam a mesma grade de blocos, então esta planta de {shape} com {d} blocos coloca os mesmos {blocks} blocos nas duas versões.",
     "setblockTitle": "Copiar como comandos /setblock",
-    "setblockBody": "Abra o gerador e clique em Copiar /setblock para obter cada bloco como um comando do Minecraft. Adicione suas coordenadas do mundo e todo o {shape} ficará exatamente onde você quiser.",
+    "setblockBody": "Abra o gerador e clique em Copiar /setblock para obter cada bloco como um comando do Minecraft. Adicione suas coordenadas do mundo e toda a forma ({shape}) ficará exatamente onde você quiser.",
     "thicknessTip": "Precisa de uma parede mais grossa? Coloque a espessura do contorno em 3-6: um anel de {d} blocos com contorno grosso é muito mais resistente para muros e bases.",
     "innerTip": "Precisa de um anel oco? Use o recorte interno para remover o centro do círculo: perfeito para fossos, arenas e torres redondas.",
     "builderTip": "Construa bloco a bloco: ative o modo Construtor para marcar cada posição com um clique, avance com Próximo/Anterior ou pressione Play.",
@@ -197,7 +197,7 @@
     },
     "materials": {
       "title": "Materiais necessários",
-      "intro": "Para construir este {shape}, você vai precisar de:",
+      "intro": "Para construir {shape}, você vai precisar de:",
       "blocks": "{blocks} blocos",
       "stacks": "{stacks} pilhas de 64",
       "time": "cerca de {time} minutos",
@@ -209,9 +209,9 @@
         "torus": "O anel interno usa menos blocos que o tubo externo, então planeje primeiro o tamanho do buraco.",
         "ellipsoid": "Os três eixos são diferentes - o anel mais largo é horizontal, enquanto os eixos de altura e profundidade moldam o resto."
       },
-      "summary": "Um {shape} Minecraft de {d} blocos é um projeto de {blocks} blocos: você precisa de {stacks} pilha(s) de 64 e cerca de {time} minutos para posicioná-los."
+      "summary": "{shape} Minecraft de {d} blocos é um projeto de {blocks} blocos: você precisa de {stacks} pilha(s) de 64 e cerca de {time} minutos para posicioná-los."
     },
-    "howToIntro": "Construir um {shape} Minecraft de {d} blocos é um processo de cinco etapas: {blocks} blocos no total e cerca de {time} minutos para posicionar."
+    "howToIntro": "Construir {shape} Minecraft de {d} blocos é um processo de cinco etapas: {blocks} blocos no total e cerca de {time} minutos para posicionar."
   },
   "faq": {
     "title": "Perguntas frequentes",
@@ -268,11 +268,16 @@
   "consent": {
     "title": "Sua escolha de privacidade",
     "description": "O Google Analytics só é usado com o seu consentimento, para entender o uso agregado do site. Você pode mudar sua escolha a qualquer momento nas configurações de privacidade no rodapé.",
-    "accept": "Aceitar análise",
+    "accept": "Aceitar cookies de análise",
     "reject": "Recusar",
     "settings": "Configurações de privacidade",
     "privacy": "Política de privacidade",
     "close": "Fechar"
+  },
+  "a11y": {
+    "language": "Idioma",
+    "breadcrumb": "Trilha de navegação",
+    "isoPreview": "Pré-visualização 3D isométrica da forma gerada: arraste para girar"
   },
   "meta": {
     "title": "Gerador de Círculos Minecraft — Planos Gratuitos",

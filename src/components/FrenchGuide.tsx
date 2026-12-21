@@ -35,7 +35,7 @@ export default function FrenchGuide() {
         </p>
         <p className="mt-3 text-sm leading-7 text-ink">
           Plus le diamètre est grand, plus la courbe est régulière. Un contour
-          de 15 blocs utilise 40 blocs, un de 21 en utilise 56 et un de 33 en
+          de diamètre 15 utilise 40 blocs, un de 21 en utilise 56 et un de 33 en
           utilise 92. Pour un puits ou une cheminée, 7–9 suffit ; pour une
           base de tour, 15–21 ; pour une arène ou des remparts, 31–51.
         </p>

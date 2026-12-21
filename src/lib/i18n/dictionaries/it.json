@@ -66,7 +66,7 @@
     "next": "Avanti",
     "prev": "Indietro",
     "showCoords": "Mostra coordinate",
-    "rowCounts": "Conteggio righe",
+    "rowCounts": "Blocchi per riga",
     "zoom": "Zoom",
     "fullscreen": "Schermo intero",
     "setblock": "Copia /setblock",
@@ -120,7 +120,7 @@
   },
   "perSize": {
     "title": "Minecraft {dimensions} {shape} — {blocks} blocchi",
-    "desc": "Ottieni il modello esatto di blocchi per un {shape} Minecraft {dimensions}. {blocks} blocchi necessari — funziona in Java e Bedrock.",
+    "desc": "Ottieni il modello esatto di blocchi per {shape} Minecraft {dimensions}. {blocks} blocchi necessari — funziona in Java e Bedrock.",
     "blocks": "blocchi",
     "layer": "Livello",
     "openTool": "Apri nel generatore",
@@ -136,18 +136,18 @@
     "span": "Colonne",
     "compareTitle": "Confronto con le dimensioni vicine",
     "difference": "Differenza",
-    "definition": "Un {shape} Minecraft da {d} blocchi usa {blocks} blocchi.",
+    "definition": "{shape} Minecraft da {d} blocchi usa {blocks} blocchi.",
     "howToTitle": "Come costruirlo",
     "usageTitle": "Cosa costruire",
-    "usageIntro": "Un {shape} da {d} blocchi funziona bene per:",
-    "faqQ1": "Quanti blocchi ha un {shape} Minecraft da {d} blocchi?",
+    "usageIntro": "{shape} da {d} blocchi funziona bene per:",
+    "faqQ1": "Quanti blocchi ha {shape} Minecraft da {d} blocchi?",
     "faqA1": "Un progetto di {shape} Minecraft da {d} blocchi usa {blocks} blocchi. Sono {stacks} pila/e da 64 e posizionarli richiede circa {time} minuti in Java o Bedrock.",
-    "faqQ2": "Cosa posso costruire con un {shape} da {d} blocchi?",
-    "faqA2": "Un {shape} da {d} blocchi è adatto per {use}. Confronta le dimensioni vicine nella tabella qui sopra prima di costruire: un passo in più aggiunge un anello intero di blocchi.",
+    "faqQ2": "Cosa posso costruire con {shape} da {d} blocchi?",
+    "faqA2": "{shape} da {d} blocchi è adatto per {use}. Confronta le dimensioni vicine nella tabella qui sopra prima di costruire: un passo in più aggiunge un anello intero di blocchi.",
     "faqQ3": "I progetti funzionano in Java e Bedrock?",
     "faqA3": "Sì. Java Edition e Bedrock Edition usano la stessa griglia di blocchi, quindi questo progetto di {shape} da {d} blocchi posiziona gli stessi {blocks} blocchi in entrambe le versioni.",
     "setblockTitle": "Copia come comandi /setblock",
-    "setblockBody": "Apri il generatore e premi Copia /setblock per ottenere ogni blocco come comando di Minecraft. Aggiungi le tue coordinate del mondo e l'intero {shape} sarà esattamente dove vuoi.",
+    "setblockBody": "Apri il generatore e premi Copia /setblock per ottenere ogni blocco come comando di Minecraft. Aggiungi le tue coordinate del mondo e l'intera forma ({shape}) sarà esattamente dove vuoi.",
     "thicknessTip": "Serve un muro più spesso? Imposta lo spessore del contorno su 3-6: un anello di {d} blocchi con contorno spesso è molto più robusto per mura e basi.",
     "innerTip": "Serve un anello cavo? Usa il ritaglio interno per rimuovere il centro del cerchio: perfetto per fossati, arene e torri rotonde.",
     "builderTip": "Costruisci blocco per blocco: attiva la modalità costruttore per marcare ogni posizione con un clic, avanza con Avanti/Indietro o premi Play.",
@@ -197,7 +197,7 @@
     },
     "materials": {
       "title": "Materiali necessari",
-      "intro": "Per costruire questo {shape} ti serviranno:",
+      "intro": "Per costruire {shape} ti serviranno:",
       "blocks": "{blocks} blocchi",
       "stacks": "{stacks} pile da 64",
       "time": "circa {time} minuti",
@@ -209,9 +209,9 @@
         "torus": "L'anello interno usa meno blocchi del tubo esterno, quindi pianifica prima la dimensione del buco.",
         "ellipsoid": "I tre assi sono tutti diversi: l'anello più largo è orizzontale, mentre gli assi di altezza e profondità danno forma al resto."
       },
-      "summary": "Un {shape} Minecraft da {d} blocchi è un progetto da {blocks} blocchi: servono {stacks} pila/e da 64 e circa {time} minuti per posizionarli."
+      "summary": "{shape} Minecraft da {d} blocchi è un progetto da {blocks} blocchi: servono {stacks} pila/e da 64 e circa {time} minuti per posizionarli."
     },
-    "howToIntro": "Costruire un {shape} Minecraft da {d} blocchi è un processo in cinque passi: {blocks} blocchi in totale e circa {time} minuti per posizionarli."
+    "howToIntro": "Costruire {shape} Minecraft da {d} blocchi è un processo in cinque passi: {blocks} blocchi in totale e circa {time} minuti per posizionarli."
   },
   "faq": {
     "title": "Domande frequenti",
@@ -268,14 +268,19 @@
   "consent": {
     "title": "La tua scelta sulla privacy",
     "description": "Google Analytics viene usato solo con il tuo consenso, per capire l'utilizzo aggregato del sito. Puoi cambiare la tua scelta in qualsiasi momento dalle impostazioni privacy nel footer.",
-    "accept": "Accetta analisi",
+    "accept": "Accetta i cookie di analisi",
     "reject": "Rifiuta",
     "settings": "Impostazioni privacy",
     "privacy": "Informativa sulla privacy",
     "close": "Chiudi"
   },
+  "a11y": {
+    "language": "Lingua",
+    "breadcrumb": "Percorso di navigazione",
+    "isoPreview": "Anteprima 3D isometrica della forma generata: trascina per ruotare"
+  },
   "meta": {
-    "title": "Generatore di Cerchi Minecraft — Blueprint Gratis",
+    "title": "Generatore di Cerchi Minecraft — Schemi Gratuiti",
     "description": "Genera cerchi, ovali, sfere e cupole di Minecraft blocco per blocco. Scegli da 5 a 256 blocchi e scarica lo schema in PNG. Gratis e senza registrazione."
   },
   "hub": {

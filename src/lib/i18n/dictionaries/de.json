@@ -3,7 +3,7 @@
   "tagline": "Minecraft Kreisgenerator",
   "nav": {
     "tool": "Generator",
-    "about": "Über",
+    "about": "Über uns",
     "faq": "FAQ"
   },
   "hero": {
@@ -66,7 +66,7 @@
     "next": "Weiter",
     "prev": "Zurück",
     "showCoords": "Koordinaten anzeigen",
-    "rowCounts": "Reihenanzahl",
+    "rowCounts": "Anzahl pro Reihe",
     "zoom": "Zoom",
     "fullscreen": "Vollbild",
     "setblock": "/setblock kopieren",
@@ -120,7 +120,7 @@
   },
   "perSize": {
     "title": "Minecraft {dimensions} {shape} — {blocks} Blöcke",
-    "desc": "Erhalte das exakte Blockmuster für einen Minecraft {dimensions} {shape}. {blocks} Blöcke benötigt — funktioniert in Java und Bedrock.",
+    "desc": "Erhalte das exakte Blockmuster für Minecraft {dimensions} {shape}. {blocks} Blöcke benötigt — funktioniert in Java und Bedrock.",
     "blocks": "Blöcke",
     "layer": "Ebene",
     "openTool": "Im Generator öffnen",
@@ -136,18 +136,18 @@
     "span": "Spalten",
     "compareTitle": "Vergleich mit benachbarten Größen",
     "difference": "Unterschied",
-    "definition": "Ein {shape} aus {d} Blöcken in Minecraft benötigt {blocks} Blöcke.",
+    "definition": "{shape} aus {d} Blöcken in Minecraft benötigt {blocks} Blöcke.",
     "howToTitle": "So baust du es",
     "usageTitle": "Was du damit bauen kannst",
-    "usageIntro": "Ein {shape} aus {d} Blöcken eignet sich gut für:",
-    "faqQ1": "Wie viele Blöcke hat ein {shape} aus {d} Blöcken in Minecraft?",
+    "usageIntro": "{shape} aus {d} Blöcken eignet sich gut für:",
+    "faqQ1": "Wie viele Blöcke braucht {shape} aus {d} Blöcken in Minecraft?",
     "faqA1": "Ein {shape} Minecraft-Bauplan mit {d} Blöcken braucht {blocks} Blöcke. Das sind {stacks} Stapel à 64, und das Platzieren dauert etwa {time} Minute(n) in Java oder Bedrock.",
-    "faqQ2": "Was kann ich mit einem {shape} aus {d} Blöcken bauen?",
-    "faqA2": "Ein {shape} mit {d} Blöcken eignet sich gut für {use}. Vergleiche vor dem Bau die benachbarten Größen in der Tabelle oben, denn eine Stufe größer bedeutet einen ganzen zusätzlichen Blockring.",
+    "faqQ2": "Was kann ich mit {shape} aus {d} Blöcken bauen?",
+    "faqA2": "{shape} mit {d} Blöcken eignet sich gut für {use}. Vergleiche vor dem Bau die benachbarten Größen in der Tabelle oben, denn eine Stufe größer bedeutet einen ganzen zusätzlichen Blockring.",
     "faqQ3": "Funktionieren die Baupläne in Java und Bedrock?",
     "faqA3": "Ja. Java Edition und Bedrock Edition nutzen dasselbe Blockraster, daher setzt dieser {shape}-Bauplan mit {d} Blöcken in beiden Versionen dieselben {blocks} Blöcke.",
     "setblockTitle": "Als /setblock-Befehle kopieren",
-    "setblockBody": "Öffne den Generator und klicke auf /setblock kopieren, um jeden Block als Minecraft-Befehl zu erhalten. Füge deine Weltkoordinaten hinzu und der ganze {shape} sitzt exakt dort, wo du ihn haben willst.",
+    "setblockBody": "Öffne den Generator und klicke auf /setblock kopieren, um jeden Block als Minecraft-Befehl zu erhalten. Füge deine Weltkoordinaten hinzu und die ganze Form ({shape}) sitzt exakt dort, wo du ihn haben willst.",
     "thicknessTip": "Brauchst du eine dickere Wand? Stelle die Umrissdicke im Generator auf 3-6 - ein {d}-Block-Ring mit dickerem Umriss ist viel stabiler für Burgmauern und Basen.",
     "innerTip": "Brauchst du einen hohlen Ring? Nutze den Innenausschnitt, um die Mitte des Kreises zu entfernen - perfekt für Burggräben, Arenen und runde Türme.",
     "builderTip": "Baue Block für Block: Schalte im Generator den Builder-Modus ein, markiere jede Platzierung mit einem Klick, navigiere mit Weiter/Zurück oder drücke Play für automatisches Voranschreiten.",
@@ -197,7 +197,7 @@
     },
     "materials": {
       "title": "Benötigte Materialien",
-      "intro": "Um diesen {shape} zu bauen, benötigst du:",
+      "intro": "Für den Bau von {shape} benötigst du:",
       "blocks": "{blocks} Blöcke",
       "stacks": "{stacks} Stapel (je 64 Stück)",
       "time": "etwa {time} Minuten",
@@ -209,9 +209,9 @@
         "torus": "Der innere Ring braucht weniger Blöcke als das äußere Rohr - plane die Lochgröße also zuerst.",
         "ellipsoid": "Alle drei Achsen sind unterschiedlich - der breiteste Ring ist horizontal, während die Höhen- und Tiefenachse den Rest formen."
       },
-      "summary": "Ein {shape} Minecraft-Projekt mit {d} Blöcken braucht {blocks} Blöcke — {stacks} Stapel à 64 — und etwa {time} Minuten zum Platzieren."
+      "summary": "Minecraft-Projekt {shape} mit {d} Blöcken braucht {blocks} Blöcke — {stacks} Stapel à 64 — und etwa {time} Minuten zum Platzieren."
     },
-    "howToIntro": "Ein {shape} Minecraft-Bauplan mit {d} Blöcken ist ein Fünf-Schritt-Prozess: {blocks} Blöcke insgesamt, etwa {time} Minuten zum Platzieren."
+    "howToIntro": "Minecraft-Bauplan für {shape} mit {d} Blöcken in fünf Schritten: {blocks} Blöcke insgesamt, etwa {time} Minuten zum Platzieren."
   },
   "faq": {
     "title": "Häufige Fragen",
@@ -273,6 +273,11 @@
     "settings": "Datenschutz-Einstellungen",
     "privacy": "Datenschutzerklärung",
     "close": "Schließen"
+  },
+  "a11y": {
+    "language": "Sprache",
+    "breadcrumb": "Brotkrümelnavigation",
+    "isoPreview": "Isometrische 3D-Vorschau der erzeugten Form – zum Drehen ziehen"
   },
   "meta": {
     "title": "Minecraft Kreisgenerator — Kostenlose Block-Vorlagen",

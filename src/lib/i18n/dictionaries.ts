@@ -169,6 +169,11 @@ export interface Dictionary {
     privacy: string;
     close: string;
   };
+  a11y: {
+    language: string;
+    breadcrumb: string;
+    isoPreview: string;
+  };
   meta: {
     title: string;
     description: string;
