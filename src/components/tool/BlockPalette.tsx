@@ -20,8 +20,8 @@ export default function BlockPalette({
           <button
             key={block.id}
             type="button"
-            title={block.name}
-            aria-label={block.name}
+            title={dict.blocks[block.id] ?? block.name}
+            aria-label={dict.blocks[block.id] ?? block.name}
             aria-pressed={value === block.id}
             onClick={() => onChange(block.id)}
             className={`h-7 w-7 border-2 border-mc-border ${value === block.id ? "mc-btn-selected" : ""}`}

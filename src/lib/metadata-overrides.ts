@@ -39,9 +39,9 @@ const OVERRIDES: Record<string, MetadataOverride> = {
       "Plano exacto del círculo de Minecraft 15x15: 40 bloques de contorno, patrón fila por fila y materiales. Descarga PNG gratis, Java y Bedrock.",
   },
   "/circle/33/": {
-    title: "Minecraft 33x33 Circle Blueprint: 112 Block Ring",
+    title: "Minecraft 33x33 Circle Blueprint: 92 Block Ring",
     description:
-      "See the exact 33x33 Minecraft circle blueprint with 112 outline blocks, row-by-row placement and layer guidance. Export PNG, SVG or /setblock.",
+      "See the exact 33x33 Minecraft circle blueprint with 92 outline blocks, row-by-row placement and layer guidance. Export PNG, SVG or /setblock.",
   },
   // 967 impr CTR 0.93% pos 7.83.
   "/circle/21/": {
@@ -50,9 +50,9 @@ const OVERRIDES: Record<string, MetadataOverride> = {
       "Exact 21x21 Minecraft circle blueprint: 56 outline blocks, row-by-row chart and materials. Free PNG download, works in Java and Bedrock.",
   },
   "/fr/circle/33/": {
-    title: "Cercle Minecraft 33x33 : plan de 112 blocs",
+    title: "Cercle Minecraft 33x33 : plan de 92 blocs",
     description:
-      "Plan exact d'un cercle Minecraft 33x33 avec 112 blocs de contour, placement ligne par ligne et repères de construction. Export PNG et /setblock.",
+      "Plan exact d'un cercle Minecraft 33x33 avec 92 blocs de contour, placement ligne par ligne et repères de construction. Export PNG et /setblock.",
   },
 };
 

@@ -1,5 +1,6 @@
 import { memo } from "react";
 import type { Point } from "@/lib/shapes";
+import { gridRowY, gridTopY } from "@/lib/grid";
 
 function BlueprintGridBase({
   points,
@@ -50,7 +51,6 @@ function BlueprintGridBase({
   if (svgMode) {
     const cell = Math.max(1, Math.min(24, Math.floor(448 / sizeW)));
     const ox = Math.floor(sizeW / 2);
-    const oy = Math.floor(sizeH / 2);
     const gw = sizeW * cell;
     const gh = sizeH * cell;
     // Gutters for labels: left (y coords), top (x coords), right (row counts)
@@ -66,11 +66,12 @@ function BlueprintGridBase({
     let gridD = "";
     for (let i = 0; i <= sizeW; i++) gridD += `M${i * cell} 0V${gh}`;
     for (let j = 0; j <= sizeH; j++) gridD += `M0 ${j * cell}H${gw}`;
+    const topY = gridTopY(sizeH);
     const pathFor = (pts: Point[]) => {
       let d = "";
       for (const p of pts) {
         const x = (p.x + ox) * cell;
-        const y = (p.y + oy) * cell;
+        const y = (topY - p.y) * cell;
         d += `M${x} ${y}h${cell}v${cell}h-${cell}z`;
       }
       return d;
@@ -110,7 +111,7 @@ function BlueprintGridBase({
               ))}
               {Array.from({ length: sizeH }, (_, j) => (
                 <text key={j} x={-10} y={j * cell + cell / 2} textAnchor="end">
-                  {j - oy}
+                  {topY - j}
                 </text>
               ))}
             </g>
@@ -124,7 +125,7 @@ function BlueprintGridBase({
             >
               {Array.from({ length: sizeH }, (_, j) => (
                 <text key={j} x={gw + 6} y={j * cell + cell / 2} textAnchor="start">
-                  {rowCountsMap[j - oy] ?? 0}
+                  {rowCountsMap[topY - j] ?? 0}
                 </text>
               ))}
             </g>
@@ -229,7 +230,7 @@ function BlueprintGridBase({
             style={{ gridRow: 2, gridColumn: showCoords ? 3 : 2 }}
           >
             {Array.from({ length: sizeH }, (_, row) => {
-              const y = Math.floor(sizeH / 2) - row;
+              const y = gridRowY(sizeH, row);
               return (
                 <span
                   key={row}

@@ -144,6 +144,7 @@ export interface Dictionary {
     thicknessTip: string;
     innerTip: string;
     builderTip: string;
+    relatedGuides: string;
   };
   faq: {
     title: string;
@@ -159,6 +160,7 @@ export interface Dictionary {
     privacy: string;
     terms: string;
     blog: string;
+    disclaimer: string;
   };
   consent: {
     title: string;
@@ -178,6 +180,35 @@ export interface Dictionary {
     title: string;
     description: string;
   };
+  comparison: {
+    heading: string;
+    intro: string;
+    tool: string;
+    shapes: string;
+    languages: string;
+    perSizePages: string;
+    exports: string;
+    preview3d: string;
+    yes: string;
+    no: string;
+    strongerTitle: string;
+    strongerIntro: string;
+    stronger1: string;
+    stronger2: string;
+    stronger3: string;
+    stronger4: string;
+    noteTitle: string;
+    noteBody: string;
+    matrixTitle: string;
+    layerSlicing: string;
+    buildAnimation: string;
+    worldCoords: string;
+    blockCount: string;
+    print: string;
+    presets: string;
+    matrixNote: string;
+  };
+  blocks: Record<string, string>;
 }
 
 const dictionaries: Record<Locale, () => Promise<Dictionary>> = {

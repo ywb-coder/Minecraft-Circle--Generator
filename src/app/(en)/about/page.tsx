@@ -147,6 +147,7 @@ export default async function AboutPage() {
       </div>
 
       <ComparisonSection
+        dict={dict}
         heading="How CircleGen compares"
         intro="Specs below come from each tool's own published documentation, checked October 2026. We list where the other tools are stronger too — the comparison is only useful if it is accurate."
       />

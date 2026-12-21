@@ -40,8 +40,7 @@ export default function SiteFooter({
           © {new Date().getFullYear()} {dict.siteName}
         </p>
         <p className="max-w-xl text-xs leading-5 text-muted">
-          Not affiliated with Mojang Studios or Microsoft. Minecraft is a
-          trademark of Mojang Studios.
+          {dict.footer.disclaimer}
         </p>
         <p className="font-terminal text-sm text-muted">
           {dict.footer.lastUpdated}: {CONTENT_UPDATED}

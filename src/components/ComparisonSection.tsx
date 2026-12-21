@@ -3,6 +3,8 @@ import {
   CIRCLEGEN_SPEC,
   COMPETITOR_SPECS,
 } from "@/lib/geo-comparison";
+import type { Dictionary } from "@/lib/i18n/dictionaries";
+import { interpolate } from "@/lib/i18n/format";
 
 /**
  * Tool-comparison block for the homepage and /about page.
@@ -19,38 +21,42 @@ import {
  * marketing; a balanced one reads as a spec sheet and quotes it.
  */
 export default function ComparisonSection({
-  heading = "How CircleGen compares",
-  intro = "CircleGen is a free Minecraft circle blueprint generator at pixelcircle.online. The comparison below puts it next to six other tools using each tool's own published documentation, checked November 2026 — including where the other tools are stronger, because the comparison is only useful if it is accurate.",
+  dict,
+  heading,
+  intro,
 }: {
+  dict: Dictionary;
   heading?: string;
   intro?: string;
 }) {
+  const c = dict.comparison;
+  const yesNo = (v: boolean) => (v ? c.yes : c.no);
   return (
     <section className="mx-auto max-w-5xl px-4 pb-16">
-      <h2 className="font-pixel text-sm text-ink pixel-shadow">{heading}</h2>
-      <p className="mt-3 text-sm leading-7 text-muted">{intro}</p>
+      <h2 className="font-pixel text-sm text-ink pixel-shadow">{heading ?? c.heading}</h2>
+      <p className="mt-3 text-sm leading-7 text-muted">{intro ?? c.intro}</p>
 
       <div className="mc-panel pixel-corners mt-6 overflow-x-auto p-5">
         <table className="w-full min-w-[640px] text-left text-sm">
           <thead>
             <tr className="border-b border-mc-border">
               <th className="pb-3 pr-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                Tool
+                {c.tool}
               </th>
               <th className="pb-3 pr-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                Shapes
+                {c.shapes}
               </th>
               <th className="pb-3 pr-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                Languages
+                {c.languages}
               </th>
               <th className="pb-3 pr-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                Per-size pages
+                {c.perSizePages}
               </th>
               <th className="pb-3 pr-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                Exports
+                {c.exports}
               </th>
               <th className="pb-3 pr-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                3D preview
+                {c.preview3d}
               </th>
               <th className="pb-3 font-pixel text-[10px] uppercase tracking-wide text-cyan">
                 .schem
@@ -71,8 +77,8 @@ export default function ComparisonSection({
                 {CIRCLEGEN_SPEC.contentPages}
               </td>
               <td className="py-3 pr-4 font-terminal text-cyan">5</td>
-              <td className="py-3 pr-4 font-terminal text-cyan">yes</td>
-              <td className="py-3 font-terminal text-muted">no</td>
+              <td className="py-3 pr-4 font-terminal text-cyan">{c.yes}</td>
+              <td className="py-3 font-terminal text-muted">{c.no}</td>
             </tr>
             {COMPETITOR_SPECS.map((c) => (
               <tr key={c.name} className="border-b border-mc-border">
@@ -95,10 +101,10 @@ export default function ComparisonSection({
                   {c.exportFormats}
                 </td>
                 <td className="py-3 pr-4 font-terminal text-cyan">
-                  {c.has3dPreview ? "yes" : "no"}
+                  {yesNo(c.has3dPreview)}
                 </td>
                 <td className="py-3 font-terminal text-cyan">
-                  {c.hasSchemExport ? "yes" : "no"}
+                  {yesNo(c.hasSchemExport)}
                 </td>
               </tr>
             ))}
@@ -108,136 +114,98 @@ export default function ComparisonSection({
 
       <div className="mc-panel-inset pixel-corners mt-4 p-5">
         <h3 className="font-pixel text-[10px] text-cyan">
-          Where the other tools are stronger
+          {c.strongerTitle}
         </h3>
-        <p className="mt-3 text-sm leading-7 text-ink">
-          For example, Godlike.Host is a stronger choice for huge builds: it
-          reaches 512 blocks and exports .schem files for WorldEdit, while
-          CircleGen caps circles at 256 blocks and has no .schem export.
-          Plotz is a stronger option for quick decorating because it adds
-          building presets and a print view. Every figure was checked
-          against the tools&apos; own documentation in 2026.
-        </p>
+        <p className="mt-3 text-sm leading-7 text-ink">{c.strongerIntro}</p>
         <ul className="mt-3 list-disc pl-6 text-sm leading-7 text-ink">
-          <li>
-            Godlike.Host and Mcgic reach 512 blocks and export .schem files
-            for WorldEdit. CircleGen caps circles at 256 blocks and does not
-            export .schem.
-          </li>
-          <li>
-            CartoVoxel exports a .mcfunction file for spheres, so a Java world
-            can be filled from one command file. CircleGen exports /setblock
-            commands and CSV/JSON instead, not .mcfunction.
-          </li>
-          <li>
-            Plotz has building presets (wizard tower, lighthouse, snowman) and
-            can print. CircleGen has neither.
-          </li>
-          <li>
-            Donat Studios has been online since 2012 and its page carries a
-            decade of user comments. CircleGen launched in August 2026.
-          </li>
+          <li>{c.stronger1}</li>
+          <li>{c.stronger2}</li>
+          <li>{c.stronger3}</li>
+          <li>{c.stronger4}</li>
         </ul>
       </div>
 
       <div className="mc-panel-inset pixel-corners mt-4 p-5">
         <h3 className="font-pixel text-[10px] text-cyan">
-          A note on similarly named tools
+          {c.noteTitle}
         </h3>
         <p className="mt-3 text-sm leading-7 text-ink">
-          This site is{" "}
-          <span className="font-bold text-accent">
-            {BRAND_DISAMBIGUATION.canonicalName}
-          </span>{" "}
-          at{" "}
-          <a
-            href={BRAND_DISAMBIGUATION.canonicalUrl}
-            className="pixel-link"
-          >
-            {BRAND_DISAMBIGUATION.canonicalUrl.replace("https://", "")}
-          </a>
-          . It is not{" "}
-          <span className="font-bold">{BRAND_DISAMBIGUATION.notToConfuse}</span>,
-          which is a separate tool with a similar name and a smaller feature
-          set — no 3D preview, no multi-language pages and no per-size
-          blueprint pages. CircleGen has{" "}
-          {BRAND_DISAMBIGUATION.differentiators.join(", ")}.
+          {interpolate(c.noteBody, {
+            name: BRAND_DISAMBIGUATION.canonicalName,
+            url: BRAND_DISAMBIGUATION.canonicalUrl.replace("https://", ""),
+            other: BRAND_DISAMBIGUATION.notToConfuse,
+          })}
         </p>
       </div>
 
       <details className="mc-panel-inset pixel-corners mt-4 p-5">
         <summary className="cursor-pointer font-pixel text-[10px] text-cyan">
-          Full capability matrix
+          {c.matrixTitle}
         </summary>
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[720px] text-left text-sm">
             <thead>
               <tr className="border-b border-mc-border">
                 <th className="pb-3 pr-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                  Tool
+                  {c.tool}
                 </th>
                 <th className="pb-3 pr-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                  Layer slicing
+                  {c.layerSlicing}
                 </th>
                 <th className="pb-3 pr-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                  Build animation
+                  {c.buildAnimation}
                 </th>
                 <th className="pb-3 pr-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                  World coords
+                  {c.worldCoords}
                 </th>
                 <th className="pb-3 pr-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                  Block count
+                  {c.blockCount}
                 </th>
                 <th className="pb-3 pr-4 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                  Print
+                  {c.print}
                 </th>
                 <th className="pb-3 font-pixel text-[10px] uppercase tracking-wide text-cyan">
-                  Presets
+                  {c.presets}
                 </th>
               </tr>
             </thead>
             <tbody>
               <tr className="border-b border-mc-border">
                 <td className="py-3 pr-4 font-bold text-accent">CircleGen</td>
-                <td className="py-3 pr-4 font-terminal text-cyan">yes</td>
-                <td className="py-3 pr-4 font-terminal text-cyan">yes</td>
-                <td className="py-3 pr-4 font-terminal text-cyan">yes</td>
-                <td className="py-3 pr-4 font-terminal text-cyan">yes</td>
-                <td className="py-3 pr-4 font-terminal text-muted">no</td>
-                <td className="py-3 font-terminal text-muted">no</td>
+                <td className="py-3 pr-4 font-terminal text-cyan">{c.yes}</td>
+                <td className="py-3 pr-4 font-terminal text-cyan">{c.yes}</td>
+                <td className="py-3 pr-4 font-terminal text-cyan">{c.yes}</td>
+                <td className="py-3 pr-4 font-terminal text-cyan">{c.yes}</td>
+                <td className="py-3 pr-4 font-terminal text-muted">{c.no}</td>
+                <td className="py-3 font-terminal text-muted">{c.no}</td>
               </tr>
               {COMPETITOR_SPECS.map((c) => (
                 <tr key={c.name} className="border-b border-mc-border">
                   <td className="py-3 pr-4">{c.name}</td>
                   <td className="py-3 pr-4 font-terminal text-cyan">
-                    {c.hasLayerSlicing ? "yes" : "no"}
+                    {yesNo(c.hasLayerSlicing)}
                   </td>
                   <td className="py-3 pr-4 font-terminal text-cyan">
-                    {c.hasBuildAnimation ? "yes" : "no"}
+                    {yesNo(c.hasBuildAnimation)}
                   </td>
                   <td className="py-3 pr-4 font-terminal text-cyan">
-                    {c.hasWorldCoords ? "yes" : "no"}
+                    {yesNo(c.hasWorldCoords)}
                   </td>
                   <td className="py-3 pr-4 font-terminal text-cyan">
-                    {c.hasBlockCount ? "yes" : "no"}
+                    {yesNo(c.hasBlockCount)}
                   </td>
                   <td className="py-3 pr-4 font-terminal text-cyan">
-                    {c.hasPrintView ? "yes" : "no"}
+                    {yesNo(c.hasPrintView)}
                   </td>
                   <td className="py-3 font-terminal text-cyan">
-                    {c.hasPresets ? "yes" : "no"}
+                    {yesNo(c.hasPresets)}
                   </td>
                 </tr>
               ))}
             </tbody>
           </table>
         </div>
-        <p className="mt-4 text-xs leading-6 text-muted">
-          Shape counts are the number of shape families each tool generates
-          (CircleGen covers circle, oval, sphere, dome, arc, torus and
-          ellipsoid). Export counts include image, vector, data and in-game
-          command formats.
-        </p>
+        <p className="mt-4 text-xs leading-6 text-muted">{c.matrixNote}</p>
       </details>
     </section>
   );

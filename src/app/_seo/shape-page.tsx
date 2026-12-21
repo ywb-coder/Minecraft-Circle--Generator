@@ -1029,7 +1029,7 @@ export default async function ShapePage(
         {guides.length > 0 && (
           <section className="mt-10">
             <h2 className="font-pixel text-[10px] uppercase tracking-wide text-cyan">
-              {locale === "es" ? "Guías relacionadas" : "Related guides"}
+              {dict.perSize.relatedGuides}
             </h2>
             <div className="mt-3 flex flex-wrap gap-2">
               {guides.map((link) => (

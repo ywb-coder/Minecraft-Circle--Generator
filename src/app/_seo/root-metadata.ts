@@ -14,6 +14,7 @@ export const rootMetadata: Metadata = {
   verification: {
     google: "google59dae63d03160853.html",
     yandex: "1d1cf1d346fb3e1b",
+    other: { "p:domain_verify": "e70ca0c0177afd53744c3604b5fa731e" },
   },
   // No "%s | CircleGen" template suffix: shape and blog titles already
   // exceed 60 chars in several locales once the suffix is appended.

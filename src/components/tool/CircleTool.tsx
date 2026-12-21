@@ -266,23 +266,11 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
   const color = getBlock(state.block).color;
   const blockId = getBlock(state.block).id;
 
-  const bounds = useMemo(() => {
-    let minX = Infinity;
-    let maxX = -Infinity;
-    let minY = Infinity;
-    let maxY = -Infinity;
-    for (const p of points) {
-      if (p.x < minX) minX = p.x;
-      if (p.x > maxX) maxX = p.x;
-      if (p.y < minY) minY = p.y;
-      if (p.y > maxY) maxY = p.y;
-    }
-    if (points.length === 0) return { sizeW: 1, sizeH: 1 };
-    return {
-      sizeW: maxX - minX + 1,
-      sizeH: maxY - minY + 1,
-    };
-  }, [points]);
+  // Grid spans the full shape footprint, not the points' bounding box:
+  // an arc quadrant's points sit in one corner of the diameter grid, and
+  // shrinking the grid to their bbox would shift the coordinate origin
+  // and render the arc outside the visible cells.
+  const bounds = { sizeW: shape.width, sizeH: shape.height };
 
   const order = useMemo(
     () =>
@@ -646,7 +634,7 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
               sizeH={bounds.sizeH}
               color={color}
               label={dict.tool.blueprint}
-              context={state.type === "arc" ? outlineCircle(state.d) : undefined}
+              context={state.type === "arc" ? outlineCircle(clamp(state.d, shapeLimits.arc.min, shapeLimits.arc.max)) : undefined}
               showCoords={state.showCoords}
               rowCounts={state.rowCounts}
               zoom={state.zoom}
@@ -656,6 +644,11 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
         )}
         <p className="font-terminal text-3xl text-accent">
           {blockCount} {dict.tool.blocksCount}
+          {shape.layers.length > 0 && (
+            <span className="ml-3 text-xl text-muted">
+              {dict.tool.allLayers}: {shape.totalBlockCount} {dict.tool.blocksCount}
+            </span>
+          )}
         </p>
       </div>
 
@@ -692,7 +685,7 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
         </button>
         {shape.layers.length > 0 && (
           <button type="button" className="mc-btn px-2! py-1!" onClick={handleSetblockAll}>
-            {dict.tool.allLayers}
+            {dict.tool.allLayers} ({shape.totalBlockCount})
           </button>
         )}
       </div>
@@ -733,7 +726,7 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
         </button>
         {shape.layers.length > 0 && (
           <button type="button" className="mc-btn px-2! py-1!" onClick={handleSetblockAll}>
-            {dict.tool.allLayers}
+            {dict.tool.allLayers} ({shape.totalBlockCount})
           </button>
         )}
       </div>

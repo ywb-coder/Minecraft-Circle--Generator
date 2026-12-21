@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, type Dispatch, type SetStateAction } from "react";
+import { useEffect, useMemo, useRef, useState, type Dispatch, type SetStateAction } from "react";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { interpolate } from "@/lib/i18n/format";
 import {
@@ -13,7 +13,7 @@ import {
   type CircleStyle,
   type ShapeType,
 } from "@/lib/shapes";
-import { clamp, toInt, type ToolState } from "./tool-state";
+import { clamp, type ToolState } from "./tool-state";
 
 const SHAPES: ShapeType[] = [
   "circle",
@@ -26,6 +26,66 @@ const SHAPES: ShapeType[] = [
 ];
 const STYLES: CircleStyle[] = ["outline", "chart", "filled"];
 const PRESETS = [16, 32, 64, 128, 256];
+
+/**
+ * Number field that tolerates intermediate typing: clearing the field or
+ * typing a below-minimum first digit (e.g. "2" on the way to "21") must not
+ * snap to the clamped value, or the next digit appends to the clamp
+ * ("2" -> min 3 -> "31"). Valid in-range values commit immediately;
+ * anything else commits clamped on blur/Enter.
+ */
+function NumberInput({
+  value,
+  min,
+  max,
+  onCommit,
+  className,
+}: {
+  value: number;
+  min: number;
+  max: number;
+  onCommit: (n: number) => void;
+  className?: string;
+}) {
+  const [draft, setDraft] = useState<string | null>(null);
+  const focused = useRef(false);
+  useEffect(() => {
+    if (!focused.current) setDraft(null);
+  }, [value]);
+  const commitDraft = () => {
+    if (draft === null) return;
+    const n = Number.parseInt(draft, 10);
+    onCommit(Number.isNaN(n) ? value : clamp(n, min, max));
+    setDraft(null);
+  };
+  return (
+    <input
+      type="number"
+      min={min}
+      max={max}
+      value={draft ?? value}
+      onFocus={() => {
+        focused.current = true;
+      }}
+      onChange={(e) => {
+        const text = e.target.value;
+        setDraft(text);
+        const n = Number.parseInt(text, 10);
+        if (!Number.isNaN(n) && String(n) === text.trim() && n >= min && n <= max) {
+          onCommit(n);
+        }
+      }}
+      onBlur={() => {
+        focused.current = false;
+        commitDraft();
+      }}
+      onKeyDown={(e) => {
+        if (e.key === "Enter") (e.target as HTMLInputElement).blur();
+      }}
+      className={className}
+    />
+  );
+}
 
 export default function ShapeControls({
   dict,
@@ -91,12 +151,11 @@ export default function ShapeControls({
     <label className="block">
       <span className="font-pixel text-[10px] text-muted">{label}</span>
       <div className="mt-1 flex items-center gap-2">
-        <input
-          type="number"
+        <NumberInput
+          value={value}
           min={min}
           max={max}
-          value={value}
-          onChange={(e) => set({ [key]: clamp(toInt(e.target.value, value), min, max) })}
+          onCommit={(n) => set({ [key]: n })}
           className="w-20 border-2 border-mc-border bg-panel px-2 py-1 font-terminal text-xl text-ink"
         />
         <input
@@ -175,14 +234,11 @@ export default function ShapeControls({
             <label className="block">
               <span className="font-pixel text-[10px] text-muted">{dict.tool.angleStart}</span>
               <div className="mt-1 flex items-center gap-2">
-                <input
-                  type="number"
+                <NumberInput
+                  value={state.start}
                   min={0}
                   max={359}
-                  value={state.start}
-                  onChange={(e) =>
-                    set({ start: clamp(toInt(e.target.value, state.start), 0, 359) })
-                  }
+                  onCommit={(n) => set({ start: n })}
                   className="w-20 border-2 border-mc-border bg-panel px-2 py-1 font-terminal text-xl text-ink"
                 />
                 <input
@@ -296,10 +352,11 @@ export default function ShapeControls({
           {(["centerX", "centerY", "centerZ"] as const).map((key) => (
             <label key={key} className="block">
               <span className="font-pixel text-[10px] text-muted">{dict.tool[key]}</span>
-              <input
-                type="number"
+              <NumberInput
                 value={state[key]}
-                onChange={(e) => set({ [key]: toInt(e.target.value, state[key]) })}
+                min={-30000000}
+                max={30000000}
+                onCommit={(n) => set({ [key]: n })}
                 className="mt-1 w-full border-2 border-mc-border bg-panel px-2 py-1 font-terminal text-lg text-ink"
               />
             </label>

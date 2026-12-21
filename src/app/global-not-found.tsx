@@ -1,4 +1,14 @@
+import type { Metadata } from "next";
 import RootDocument from "@/app/_seo/root-document";
+import { rootMetadata } from "@/app/_seo/root-metadata";
+
+export const metadata: Metadata = {
+  ...rootMetadata,
+  title: "Page not found — CircleGen",
+  description:
+    "This page does not exist. Generate Minecraft circle, oval, sphere and dome blueprints block by block.",
+  robots: { index: false, follow: true },
+};
 import SeoShell from "@/app/_seo/shell";
 import Localized404 from "@/components/Localized404";
 import { getDictionary } from "@/lib/i18n/dictionaries";

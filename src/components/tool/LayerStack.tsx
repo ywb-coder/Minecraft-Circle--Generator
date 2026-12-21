@@ -21,7 +21,7 @@ function layerPath(points: Point[]): { d: string; w: number; h: number; cell: nu
   let d = "";
   for (const p of points) {
     const x = (p.x - minX) * cell;
-    const y = (p.y - minY) * cell;
+    const y = (maxY - p.y) * cell;
     d += `M${x} ${y}h${cell}v${cell}h-${cell}z`;
   }
   return { d, w, h, cell };
@@ -42,8 +42,10 @@ export default memo(function LayerStack({
 }) {
   return (
     <div className="flex w-full max-w-md flex-col gap-1.5">
-      {layers.map((layer, displayIndex) => {
-        const index = layers.length - 1 - displayIndex;
+      {layers
+        .map((layer, index) => ({ layer, index }))
+        .reverse()
+        .map(({ layer, index }) => {
         const active = index === activeIndex;
         return (
           <button
@@ -61,6 +63,9 @@ export default memo(function LayerStack({
               {dict.tool.layer} {index + 1}
             </span>
             <LayerMini points={layer.points} color={color} />
+            <span className="ml-auto shrink-0 font-terminal text-sm text-accent">
+              {layer.points.length}
+            </span>
           </button>
         );
       })}

@@ -252,7 +252,7 @@ export default function HomePage({
           </ul>
         </section>
 
-        <ComparisonSection />
+        <ComparisonSection dict={dict} />
 
         <section id="faq" className="mx-auto max-w-5xl px-4 pb-16">
           <h2 className="font-pixel text-sm text-ink pixel-shadow">
