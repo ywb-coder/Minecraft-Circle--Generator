@@ -78,24 +78,34 @@ function outlineOval(w, h) {
   return edgeFromRows(rows);
 }
 
-/** Top ring of the torus (first layer of torusLayers). */
+/** Top layer of the torus shell (mirror of torusLayers in src/lib/shapes). */
 function torusTopRing(outerD, tube) {
-  const rt = tube / 2;
-  const R = (outerD - tube) / 2;
   const c = shapeCenter(outerD);
-  const z = -Math.round(rt);
-  const chord2 = rt * rt - z * z;
-  const rz = Math.max(0.5, Math.sqrt(Math.max(0, chord2)));
-  const lo = R - rz;
-  const hi = R + rz;
+  const cz = shapeCenter(tube);
+  const R = (outerD - tube) / 2;
+  const rt = tube / 2;
+  const axis = (n) => {
+    const out = [];
+    for (let i = -Math.floor(n / 2); i <= Math.ceil(n / 2) - 1; i++) out.push(i);
+    return out;
+  };
+  const solid = new Set();
+  for (const z of axis(tube))
+    for (const y of axis(outerD))
+      for (const x of axis(outerD)) {
+        const dist = Math.hypot(x - c, y - c);
+        if ((dist - R) ** 2 + (z - cz) ** 2 <= rt * rt) solid.add(`${x},${y},${z}`);
+      }
+  const zTop = axis(tube)[0];
   const points = [];
-  const min = -Math.floor(outerD / 2);
-  const max = Math.ceil(outerD / 2) - 1;
-  for (let y = min; y <= max; y++) {
-    for (let x = min; x <= max; x++) {
-      const dist2 = (x - c) ** 2 + (y - c) ** 2;
-      if (dist2 > lo * lo && dist2 <= hi * hi) points.push({ x, y });
-    }
+  for (const key of solid) {
+    const [x, y, z] = key.split(",").map(Number);
+    if (z !== zTop) continue;
+    const exposed =
+      !solid.has(`${x + 1},${y},${z}`) || !solid.has(`${x - 1},${y},${z}`) ||
+      !solid.has(`${x},${y + 1},${z}`) || !solid.has(`${x},${y - 1},${z}`) ||
+      !solid.has(`${x},${y},${z + 1}`) || !solid.has(`${x},${y},${z - 1}`);
+    if (exposed) points.push({ x, y });
   }
   return points;
 }
@@ -156,12 +166,11 @@ const GRID = [42, 54, 77];
 const BORDER = [5, 13, 31];
 
 function renderPng(points) {
-  const xs = points.map((p) => p.x);
-  const ys = points.map((p) => p.y);
-  const minX = Math.min(...xs);
-  const maxX = Math.max(...xs);
-  const minY = Math.min(...ys);
-  const maxY = Math.max(...ys);
+  let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
+  for (const p of points) {
+    minX = Math.min(minX, p.x); maxX = Math.max(maxX, p.x);
+    minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
+  }
   const w = maxX - minX + 1;
   const h = maxY - minY + 1;
   const cell = Math.max(1, Math.min(24, Math.floor(448 / w)));

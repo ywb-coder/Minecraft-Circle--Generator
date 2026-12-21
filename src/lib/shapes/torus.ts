@@ -1,5 +1,6 @@
-import type { Layer, Point } from "./types";
+import type { Layer } from "./types";
 import { shapeCenter } from "./circle";
+import { axisCells, shellLayers, type Interval, type SliceRows } from "./shell";
 
 export const MIN_TORUS = 15;
 export const MAX_TORUS = 512;
@@ -7,40 +8,46 @@ export const MIN_TUBE = 2;
 export const MAX_TUBE = 64;
 
 /**
- * Torus (donut): a ring of tubes. The centerline radius is R = (outer - tube)/2
- * and the tube half-thickness is tube/2. Each z slice is an annulus whose
- * inner and outer radii shrink toward the top and bottom, producing the
- * curved tube profile.
+ * Torus shell: outer diameter and tube diameter in blocks. A cell is solid
+ * when its center lies inside the tube: (dist_xy - R)^2 + dz^2 <= (tube/2)^2
+ * with R = (outer - tube) / 2. The hollow shell keeps solid cells with a
+ * 6-neighbor outside. Height is exactly the tube diameter and width is
+ * exactly the outer diameter, for both parities.
+ * Canonical counts: 21x7 hollow 724 / solid 1,696; 31x9 hollow 1,564.
  */
-export function torusLayers(outerD: number, tube: number): Layer[] {
-  const rt = tube / 2;
-  const R = (outerD - tube) / 2;
+function torusSlice(outerD: number, tube: number, z: number): SliceRows {
   const c = shapeCenter(outerD);
-  const maxZ = Math.round(rt);
-  const layers: Layer[] = [];
-  for (let z = -maxZ; z <= maxZ; z++) {
-    const chord2 = rt * rt - z * z;
-    if (chord2 < 0) continue;
-    const rz = Math.max(0.5, Math.sqrt(chord2)); // tangent layer keeps the centerline ring
-    // Same center-inside convention as circles: a cell is in the slice
-    // when its center distance is within (R - rz, R + rz]. The old
-    // +-0.5 distance band thickened the ring diagonally.
-    const lo = R - rz;
-    const hi = R + rz;
-    const points: Point[] = [];
-    const min = -Math.floor(outerD / 2);
-    const max = Math.ceil(outerD / 2) - 1;
-    for (let y = min; y <= max; y++) {
-      for (let x = min; x <= max; x++) {
-        const dx = x - c;
-        const dy = y - c;
-        const dist2 = dx * dx + dy * dy;
-        if (dist2 > lo * lo && dist2 <= hi * hi) {
-          points.push({ x, y });
-        }
-      }
+  const cz = shapeCenter(tube);
+  const R = (outerD - tube) / 2;
+  const rest = (tube / 2) ** 2 - (z - cz) ** 2;
+  const rows: SliceRows = new Map();
+  if (rest < 0) return rows;
+  const s = Math.sqrt(rest);
+  const lo = R - s;
+  const hi = R + s;
+  for (const y of axisCells(outerD)) {
+    const dy = y - c;
+    if (Math.abs(dy) > hi) continue;
+    const dxOuter = Math.sqrt(hi * hi - dy * dy);
+    const intervals: Interval[] = [];
+    if (lo <= 0 || Math.abs(dy) >= lo) {
+      intervals.push([Math.ceil(c - dxOuter), Math.floor(c + dxOuter)]);
+    } else {
+      const dxInner = Math.sqrt(lo * lo - dy * dy);
+      intervals.push([Math.ceil(c - dxOuter), Math.floor(c - dxInner)]);
+      intervals.push([Math.ceil(c + dxInner), Math.floor(c + dxOuter)]);
     }
-    layers.push({ z, points, blockCount: points.length });
+    const valid = intervals.filter(([a, b]) => a <= b);
+    if (valid.length > 0) rows.set(y, valid);
   }
-  return layers;
+  return rows;
+}
+
+export function torusLayers(
+  outerD: number,
+  tube: number,
+  filled = false
+): Layer[] {
+  const t = Math.max(1, Math.min(tube, outerD - 1));
+  return shellLayers(axisCells(t), (z) => torusSlice(outerD, t, z), filled);
 }

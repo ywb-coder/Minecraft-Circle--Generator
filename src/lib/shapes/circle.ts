@@ -1,4 +1,5 @@
 import type { CircleStyle, Point } from "./types";
+import { wallPoints, type SliceRows } from "./shell";
 
 export const MIN_DIAMETER = 3;
 export const MAX_DIAMETER = 512;
@@ -143,21 +144,27 @@ function ringFromInnerRadius(d: number, innerR: number): Point[] {
   return cells;
 }
 
-/** Ring of the given wall thickness: disc minus the inner disc. */
+/**
+ * Ring of the given wall thickness: the disc minus itself eroded by
+ * `thickness` cells, so thickness 1 is exactly the outline at every size.
+ * (Disc minus a smaller disc is a radial band that thickens diagonally:
+ * at d=101 it gave 316 cells for a "1-block" wall instead of 284.)
+ */
 export function ringPoints(d: number, thickness: number): Point[] {
   if (d <= 1) return [{ x: 0, y: 0 }];
-  const t = Math.max(1, thickness);
-  const innerR = d / 2 - t;
-  if (innerR <= 0) return filledCircle(d);
-  return ringFromInnerRadius(d, innerR);
+  const rows: SliceRows = new Map(discRows(d).map(({ y, range }) => [y, [range]]));
+  return wallPoints(rows, thickness);
 }
 
-/** Hollow ring: outer disc with an inner disc of diameter innerD removed. */
+/**
+ * Hollow ring: outer disc with an inner disc of diameter innerD removed.
+ * The inner diameter is explicit, so this stays disc-minus-disc; innerD
+ * of 0 removes nothing and 1 removes just the center cell (odd sizes).
+ */
 export function annulusPoints(outerD: number, innerD: number): Point[] {
   if (outerD <= 1) return [{ x: 0, y: 0 }];
-  if (innerD <= 1) return outlineCircle(outerD);
-  const innerR = Math.min(innerD, outerD - 2) / 2;
-  return ringFromInnerRadius(outerD, innerR);
+  if (innerD <= 0) return filledCircle(outerD);
+  return ringFromInnerRadius(outerD, innerD / 2);
 }
 
 /**

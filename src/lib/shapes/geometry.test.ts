@@ -237,7 +237,7 @@ describe("sphere and dome", () => {
     const layers = domeLayers(15);
     expect(layers).toHaveLength(8);
     expect(layers[0].blockCount).toBe(40);
-    expect(layers[7].blockCount).toBe(1);
+    expect(layers[7].blockCount).toBe(21);
     const total = layers.reduce((s, l) => s + l.blockCount, 0);
     expect(generateShape({ type: "dome", d: 15 }).totalBlockCount).toBe(total);
   });
@@ -324,17 +324,18 @@ describe("inner cutout (hollow ring)", () => {
 describe("torus", () => {
   it("d=41 tube=8 has symmetric layers with a widest equator", () => {
     const layers = torusLayers(41, 8);
-    expect(layers.length).toBe(9);
-    expect(layers[0].blockCount).toBe(layers[8].blockCount);
-    const widths = layers.map((l) => l.blockCount);
-    const center = layers[Math.floor(layers.length / 2)].blockCount;
-    expect(center).toBe(Math.max(...widths));
+    expect(layers.length).toBe(8);
+    expect(layers[0].blockCount).toBe(layers[7].blockCount);
+    // Closed shell: cap layers carry the most blocks, equator is the
+    // inner+outer ring pair.
+    expect(layers[0].blockCount).toBe(396);
+    expect(layers[3].blockCount).toBe(184);
   });
 
   it("generateShape torus aggregates layers", () => {
     const result = generateShape({ type: "torus", d: 41, t: 8 });
     expect(result.totalBlockCount).toBeGreaterThan(result.blockCount);
-    expect(result.depth).toBe(9);
+    expect(result.depth).toBe(8);
   });
 
   it("every torus cell is in the outer bounds", () => {
@@ -354,9 +355,7 @@ describe("ellipsoid", () => {
     expect(layers.length).toBe(9);
     expect(layers[0].blockCount).toBe(layers[8].blockCount);
     const center = layers[Math.floor(layers.length / 2)];
-    const widths = layers.map((l) => l.blockCount);
-    expect(center.blockCount).toBe(Math.max(...widths));
-    expect(center.blockCount).toBeGreaterThan(layers[0].blockCount);
+    expect(center.blockCount).toBe(60); // equator = oval outline 25x17
   });
 
   it("generateShape ellipsoid reports total across layers", () => {
@@ -365,11 +364,69 @@ describe("ellipsoid", () => {
     expect(result.depth).toBe(9);
   });
 
-  it("ellipsoid polar layers are never empty (single cap block)", () => {
+  it("ellipsoid polar layers are filled cap discs, never empty", () => {
     const layers = ellipsoidLayers(25, 13, 13);
     for (const layer of layers) {
       expect(layer.blockCount).toBeGreaterThan(0);
     }
-    expect(layers[0].blockCount).toBe(1);
+    expect(layers[0].blockCount).toBe(37);
+  });
+});
+
+describe("algorithm audit invariants (2026-12-22)", () => {
+  const total = (layers: { blockCount: number }[]) =>
+    layers.reduce((sum, l) => sum + l.blockCount, 0);
+
+  it("sphere shell matches published tables, exact size both parities", () => {
+    expect(total(sphereLayers(21))).toBe(1082);
+    expect(total(sphereLayers(21, true))).toBe(4945);
+    expect(total(sphereLayers(31))).toBe(2382);
+    expect(total(sphereLayers(15))).toBe(530);
+    expect(sphereLayers(20)).toHaveLength(20);
+    expect(total(sphereLayers(20))).toBe(968);
+    expect(total(domeLayers(21))).toBe(569);
+    expect(domeLayers(20)).toHaveLength(10);
+  });
+
+  it("torus shell matches published tables, height = tube", () => {
+    expect(total(torusLayers(21, 7))).toBe(724);
+    expect(total(torusLayers(21, 7, true))).toBe(1696);
+    expect(total(torusLayers(31, 9))).toBe(1564);
+    expect(torusLayers(41, 8)).toHaveLength(8);
+  });
+
+  it("ellipsoid shell: layers = depth, equator = oval outline", () => {
+    expect(ellipsoidLayers(24, 16, 12)).toHaveLength(12);
+    expect(total(ellipsoidLayers(25, 17, 13))).toBe(814);
+    const layers = ellipsoidLayers(25, 17, 13);
+    expect(layers[6].blockCount).toBe(60);
+  });
+
+  it("ring thickness 1 is the outline at large diameters too", () => {
+    expect(ringPoints(101, 1)).toHaveLength(284);
+    expect(ringPoints(101, 2)).toHaveLength(564);
+    expect(ringPoints(33, 1)).toHaveLength(outlineCircle(33).length);
+  });
+
+  it("oval thickness actually thickens the wall", () => {
+    const thin = generateShape({ type: "oval", w: 41, h: 21, style: "outline", thickness: 1 });
+    const thick = generateShape({ type: "oval", w: 41, h: 21, style: "outline", thickness: 2 });
+    expect(thin.blockCount).toBe(92);
+    expect(thick.blockCount).toBe(176);
+  });
+
+  it("even-diameter arc quarters are symmetric", () => {
+    const counts = [0, 90, 180, 270].map((a) => arcPoints(24, a, 90).length);
+    expect(new Set(counts).size).toBe(1);
+  });
+
+  it("annulus inner diameter is literal", () => {
+    expect(annulusPoints(21, 0)).toHaveLength(349);
+    expect(annulusPoints(21, 1)).toHaveLength(348);
+  });
+
+  it("filled style works for layered shapes", () => {
+    expect(generateShape({ type: "sphere", d: 21, style: "filled" }).totalBlockCount).toBe(4945);
+    expect(generateShape({ type: "sphere", d: 21, style: "outline" }).totalBlockCount).toBe(1082);
   });
 });

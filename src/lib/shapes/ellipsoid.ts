@@ -1,27 +1,38 @@
 import type { Layer } from "./types";
-import { ovalPoints } from "./oval";
+import { shapeCenter } from "./circle";
+import { axisCells, shellLayers, type SliceRows } from "./shell";
 
 export const MIN_ELLIPSOID = 5;
 export const MAX_ELLIPSOID = 256;
 
 /**
- * Three-axis ellipsoid (scaled sphere): width (x), height (y), depth (z).
- * Each z slice is an oval whose semi-axes scale by sqrt(1 - (z/rz)^2),
- * shrinking from the equator to the poles.
+ * Three-axis ellipsoid shell: width (x), height (y), depth (z). A cell is
+ * solid when its center satisfies the ellipsoid equation; the hollow shell
+ * keeps solid cells with a 6-neighbor outside. Layer count is exactly the
+ * depth and the equator footprint is exactly w x h, for both parities.
  */
-export function ellipsoidLayers(w: number, h: number, dp: number): Layer[] {
-  const rz = (dp - 1) / 2;
-  const maxZ = Math.round(rz);
-  const layers: Layer[] = [];
-  for (let z = -maxZ; z <= maxZ; z++) {
-    const k = Math.sqrt(Math.max(0, 1 - (z * z) / (rz * rz)));
-    // Layer footprint scales with the full width so the equator layer is
-    // exactly w x h (the previous (w-1) scaling made it one block short).
-    const lw = Math.max(1, Math.round(w * k));
-    const lh = Math.max(1, Math.round(h * k));
-    const points =
-      lw <= 1 || lh <= 1 ? [{ x: 0, y: 0 }] : ovalPoints(lw, lh, "outline");
-    layers.push({ z, points, blockCount: points.length });
+function ellipsoidSlice(w: number, h: number, dp: number, z: number): SliceRows {
+  const cx = shapeCenter(w);
+  const cy = shapeCenter(h);
+  const cz = shapeCenter(dp);
+  const rows: SliceRows = new Map();
+  const kz = 1 - ((z - cz) / (dp / 2)) ** 2;
+  if (kz < 0) return rows;
+  for (const y of axisCells(h)) {
+    const rest = kz - ((y - cy) / (h / 2)) ** 2;
+    if (rest < 0) continue;
+    const dx = (w / 2) * Math.sqrt(rest);
+    const range: [number, number] = [Math.ceil(cx - dx), Math.floor(cx + dx)];
+    if (range[0] <= range[1]) rows.set(y, [range]);
   }
-  return layers;
+  return rows;
+}
+
+export function ellipsoidLayers(
+  w: number,
+  h: number,
+  dp: number,
+  filled = false
+): Layer[] {
+  return shellLayers(axisCells(dp), (z) => ellipsoidSlice(w, h, dp, z), filled);
 }

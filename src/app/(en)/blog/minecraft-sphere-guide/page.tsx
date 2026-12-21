@@ -41,7 +41,7 @@ const faqJsonLd = {
       name: "Is a Minecraft sphere just stacked circles?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Yes. A sphere is a stack of horizontal circle slices. The widest slice is the equator, and each slice above and below it gets smaller until the stack ends in a single-block cap at the top and bottom. CircleGen shows each slice as its own ring blueprint.",
+        text: "Yes. A sphere is a stack of horizontal circle slices. The widest slice is the equator, and each slice above and below it gets smaller until the stack ends in a small filled cap disc at the top and bottom. CircleGen shows each slice as its own layer blueprint.",
       },
     },
     {
@@ -49,7 +49,7 @@ const faqJsonLd = {
       name: "Should I use an odd or even diameter for a sphere?",
       acceptedAnswer: {
         "@type": "Answer",
-        text: "Use an odd diameter when you can. Odd diameters keep one center block and match the generator's odd-width slices exactly. Even inputs still work, but the slice math resolves them to the next odd width, so the finished sphere can be one block wider than the number you entered.",
+        text: "Use an odd diameter when you can. Odd diameters keep one center block in every layer. Even diameters also work and stay exact: a diameter-20 sphere is 20 blocks wide and 20 layers tall, centered between the four middle blocks.",
       },
     },
     {
@@ -95,8 +95,8 @@ export default async function MinecraftSphereGuidePage() {
           <p className="mt-3 text-sm leading-7 text-ink">
             Minecraft has no curved blocks, but a sphere does not need curves.
             It needs stacked horizontal circle slices. The widest slice sits at
-            the equator; slices above and below it shrink toward a single-block
-            cap. From the side, the ring edges form a ball.
+            the equator; slices above and below it shrink toward small filled cap discs.
+            The shell is closed on all six sides of every block.
           </p>
           <p className="mt-3 text-sm leading-7 text-muted">
             CircleGen&apos;s sphere mode lists every slice from bottom to top
@@ -117,9 +117,9 @@ export default async function MinecraftSphereGuidePage() {
             Each slice is a circle whose width depends on its distance from the
             equator. At the equator, for an odd diameter, it is the full width.
             Toward a pole, the width drops in odd-numbered steps until the slice
-            becomes a small ring and then a cap. The generator applies the same
-            one-block circle-outline routine used for flat circles and stacks
-            the results in order.
+            becomes a small filled cap disc. A block belongs to the shell when
+            its center lies inside the sphere and at least one of its six
+            neighbors is open air, so there are no diagonal gaps.
           </p>
           <p className="mt-3 text-sm leading-7 text-muted">
             The layer list is more useful than a single sphere picture: it
@@ -154,12 +154,11 @@ export default async function MinecraftSphereGuidePage() {
             where that center column stays easy to track while building.
           </p>
           <p className="mt-3 text-sm leading-7 text-ink">
-            The generator builds every slice from an odd-width circle. Even
-            inputs still work, but resolve to the next odd width: a sphere
-            entered as diameter 20 ends up with a 21-block equator. That is
-            fine for overall scale, but it matters if the sphere must fit an
-            even-width room or an existing 2×2 center. When the footprint has
-            to match a plan, choose an odd diameter.
+            Even diameters stay exact too: the center falls between the four
+            middle blocks, and a diameter-20 sphere is 20 blocks wide, deep
+            and tall. Choose odd when you want a single center column;
+            choose even when the sphere must fit an even-width room or an
+            existing 2×2 center.
           </p>
         </section>
 
@@ -197,7 +196,7 @@ export default async function MinecraftSphereGuidePage() {
             <li>
               <strong className="text-ink">5. Build the upper half.</strong>{" "}
               Return to the equator and follow the list upward until the top
-              cap is one block.
+              cap disc is placed.
             </li>
             <li>
               <strong className="text-ink">6. Close the caps.</strong> Check the
@@ -217,7 +216,7 @@ export default async function MinecraftSphereGuidePage() {
             Hollow vs Solid Spheres
           </h2>
           <p className="mt-3 text-sm leading-7 text-ink">
-            CircleGen&apos;s sphere output is a shell: every layer is a ring,
+            CircleGen&apos;s sphere output is a closed shell: middle layers are rings and the caps are small filled discs,
             and the total counts the shell only. That suits most builds. A
             hollow sphere gives you an interior and uses far fewer blocks.
           </p>
@@ -225,8 +224,8 @@ export default async function MinecraftSphereGuidePage() {
             Solid spheres are decorative. If you want one, place the rings
             first and fill the discs afterward; filling as you go hides the
             center line. For floors, decide heights before building and leave
-            openings for stairs. At the poles, let the smallest ring do its
-            job. A wide flat cap looks chopped; smooth with slabs instead.
+            openings for stairs. At the poles, place the filled cap disc exactly as shown; it is
+            what closes the shell.
           </p>
         </section>
 
@@ -335,8 +334,8 @@ export default async function MinecraftSphereGuidePage() {
             <li>
               <strong className="text-ink">Using an even diameter for an exact
               fit.</strong>{" "}
-              The odd-width slices can make the sphere one block wider than
-              planned.
+              Even diameters are exact, but the center sits between four
+              blocks, so mark a 2×2 center.
             </li>
             <li>
               <strong className="text-ink">Filling the shell too early.</strong>{" "}
@@ -345,7 +344,7 @@ export default async function MinecraftSphereGuidePage() {
             </li>
             <li>
               <strong className="text-ink">Flattening the poles.</strong> The
-              single-block caps are part of the shape. Smooth with slabs rather
+              filled cap discs are part of the shape and close the shell. Smooth with slabs rather
               than widening them.
             </li>
           </ul>
@@ -357,8 +356,8 @@ export default async function MinecraftSphereGuidePage() {
           </h2>
           <p className="mt-3 text-sm leading-7 text-ink">
             This guide is based on CircleGen&apos;s sphere grid math: each
-            layer is an odd-width circle slice, and the stack tapers to the
-            caps. Layer behavior and size guidance were checked against
+            layer is a slice of the closed voxel shell, tapering to filled
+            cap discs. Layer behavior and size guidance were checked against
             generator output and the site&apos;s existing sphere pages, not
             hands-on testing of every build.
           </p>
@@ -382,9 +381,9 @@ export default async function MinecraftSphereGuidePage() {
               <p className="mt-1 text-sm leading-7 text-muted">
                 Yes. A sphere is a stack of horizontal circle slices. The
                 widest slice is the equator, and each slice above and below it
-                gets smaller until the stack ends in a single-block cap at the
-                top and bottom. CircleGen shows each slice as its own ring
-                blueprint.
+                gets smaller until the stack ends in a small filled cap disc
+                at the top and bottom. CircleGen shows each slice as its own
+                layer blueprint.
               </p>
             </div>
             <div>
@@ -393,10 +392,9 @@ export default async function MinecraftSphereGuidePage() {
               </h3>
               <p className="mt-1 text-sm leading-7 text-muted">
                 Use an odd diameter when you can. Odd diameters keep one center
-                block and match the generator&apos;s odd-width slices exactly.
-                Even inputs still work, but the slice math resolves them to the
-                next odd width, so the finished sphere can be one block wider
-                than the number you entered.
+                block in every layer. Even diameters also work and stay exact: a
+                diameter-20 sphere is 20 blocks wide and 20 layers tall,
+                centered between the four middle blocks.
               </p>
             </div>
             <div>

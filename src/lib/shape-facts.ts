@@ -63,13 +63,13 @@ export const SHAPE_DEFINITIONS: Record<ShapeType, ShapeDefinition> = {
   sphere: {
     name: "Sphere",
     geometry:
-      "A pixel shell made from stacked circular outlines that shrink from the equator toward the top and bottom caps.",
+      "A closed one-block voxel shell: a block is in the solid when its center lies inside the sphere, and the shell keeps every solid block with open air on at least one of its six sides (diameter 21: 1,082 blocks hollow, 4,945 solid).",
     countSemantics: "total across all layers",
   },
   dome: {
     name: "Dome",
     geometry:
-      "The upper half of a sphere with a flat base, built from the widest base ring upward through smaller rings to a cap.",
+      "The upper half of the sphere shell with a flat base, built from the widest base ring upward to a filled cap disc (diameter 21: 569 blocks).",
     countSemantics: "total across all layers",
   },
   arc: {
@@ -81,13 +81,13 @@ export const SHAPE_DEFINITIONS: Record<ShapeType, ShapeDefinition> = {
   torus: {
     name: "Torus",
     geometry:
-      "A ring-shaped shell defined by an outer diameter and a tube diameter.",
+      "A closed one-block voxel shell defined by an outer diameter and a tube diameter; height equals the tube diameter (21x7: 724 blocks hollow, 1,696 solid).",
     countSemantics: "total across all layers",
   },
   ellipsoid: {
     name: "Ellipsoid",
     geometry:
-      "A sphere stretched on three axes and built from stacked oval layers.",
+      "A sphere stretched on three axes, built as a closed one-block voxel shell in stacked layers; layer count equals the depth.",
     countSemantics: "total across all layers",
   },
 };

@@ -6,7 +6,7 @@ import {
   MIN_DIAMETER,
   ringPoints,
 } from "./circle";
-import { ovalPoints } from "./oval";
+import { ovalPoints, ovalRingPoints } from "./oval";
 import { domeLayers, sphereLayers, MAX_SPHERE, MIN_SPHERE } from "./sphere";
 import { arcPoints, MAX_ARC, MIN_ARC } from "./arc";
 import { ellipsoidLayers, MAX_ELLIPSOID, MIN_ELLIPSOID } from "./ellipsoid";
@@ -19,6 +19,7 @@ export * from "./sphere";
 export * from "./arc";
 export * from "./ellipsoid";
 export * from "./torus";
+export * from "./shell";
 
 export interface ShapeParams {
   type: ShapeType;
@@ -116,7 +117,7 @@ export function generateShape(params: ShapeParams): ShapeResult {
     const thickness = params.thickness ?? 1;
     const points =
       style === "outline" && thickness > 1
-        ? ovalPoints(w, h, "outline")
+        ? ovalRingPoints(w, h, thickness)
         : ovalPoints(w, h, style);
     void inner;
     return flatResult(type, points, w, h);
@@ -131,26 +132,26 @@ export function generateShape(params: ShapeParams): ShapeResult {
 
   if (type === "sphere") {
     const d = params.d ?? 25;
-    return layeredResult(type, sphereLayers(d), d, d);
+    return layeredResult(type, sphereLayers(d, style === "filled"), d, d);
   }
 
   if (type === "dome") {
     const d = params.d ?? 25;
-    const layers = domeLayers(d);
+    const layers = domeLayers(d, style === "filled");
     return layeredResult(type, layers, d, d);
   }
 
   if (type === "torus") {
     const d = params.d ?? 41;
     const t = params.t ?? 8;
-    const layers = torusLayers(d, t);
+    const layers = torusLayers(d, t, style === "filled");
     return layeredResult(type, layers, d, d);
   }
 
   const w = params.w ?? 25;
   const h = params.h ?? 17;
   const dp = params.dp ?? 13;
-  return layeredResult(type, ellipsoidLayers(w, h, dp), w, h);
+  return layeredResult(type, ellipsoidLayers(w, h, dp, style === "filled"), w, h);
 }
 
 export const shapeLimits = {

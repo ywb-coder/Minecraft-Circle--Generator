@@ -368,8 +368,8 @@ export default async function MinecraftCircleSizesPage() {
             </li>
             <li>
               <strong className="text-ink">Domes multiply the cost.</strong> A
-              full sphere uses roughly 4× the blocks of a single circle slice.
-              A diameter-21 sphere uses about 898 blocks (14 stacks) for
+              full sphere uses roughly 19× the blocks of a single circle slice.
+              A diameter-21 sphere uses 1,082 blocks (17 stacks) for
               the hollow shell.
             </li>
             <li>

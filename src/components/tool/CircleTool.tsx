@@ -213,6 +213,7 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
         w: clamp(state.w, limits.min, limits.max),
         h: clamp(state.h, limits.min, limits.max),
         style: state.style,
+        thickness: clamp(state.thickness, 1, 6),
       });
     }
     if (shapeType === "torus") {
@@ -220,7 +221,8 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
       return generateShape({
         type: "torus",
         d: clamp(state.d, limits.min, limits.max),
-        t: clamp(state.t, 1, 64),
+        t: clamp(state.t, 1, Math.min(64, clamp(state.d, limits.min, limits.max) - 2)),
+        style: state.style,
       });
     }
     if (shapeType === "ellipsoid") {
@@ -230,6 +232,7 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
         w: clamp(state.w, limits.min, limits.max),
         h: clamp(state.h, limits.min, limits.max),
         dp: clamp(state.dp, limits.min, limits.max),
+        style: state.style,
       });
     }
     if (shapeType === "circle" && state.style === "outline") {
