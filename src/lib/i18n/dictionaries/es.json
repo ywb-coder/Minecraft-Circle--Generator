@@ -66,7 +66,7 @@
     "next": "Siguiente",
     "prev": "Anterior",
     "showCoords": "Mostrar coordenadas",
-    "rowCounts": "Conteo de filas",
+    "rowCounts": "Bloques por fila",
     "zoom": "Zoom",
     "fullscreen": "Pantalla completa",
     "setblock": "Copiar /setblock",
@@ -273,6 +273,11 @@
     "settings": "Ajustes de privacidad",
     "privacy": "Política de privacidad",
     "close": "Cerrar"
+  },
+  "a11y": {
+    "language": "Idioma",
+    "breadcrumb": "Migas de pan",
+    "isoPreview": "Vista previa 3D isométrica de la forma generada: arrastra para girar"
   },
   "meta": {
     "title": "Generador de Círculos Minecraft — Planos Gratis en PNG",

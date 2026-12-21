@@ -15,15 +15,15 @@
     "answer1": "Minecraft daire oluşturucu, herhangi bir çapı doğrudan oyuna kopyalayabileceğiniz blok blok piksel planına dönüştüren ücretsiz bir çevrimiçi araçtır. 5 ile 256 blok arasında bir boyut ve bir şekil seçin; oluşturucu daireler, ovaller, küreler, kubbeler ve yaylar için tam ızgarayı - her satırı, her bloğu - Java ve Bedrock'ta çizer.",
     "answer2": "Oluşturucu, orta nokta daire algoritmasıyla aynı ayrık daire matematiğini kullanır; bu yüzden tek sayılı çaplar her zaman temiz ve simetrik bir halka üretir. İndirme yok, hesap yok ve plan her zaman ücretsizdir.",
     "sourcesTitle": "Kaynaklar",
-    "sourcesIntro": "CircleGen, Wikipedia ve Minecraft Wiki'de anlatılan kesikli daire matematiğine dayanan ücretsiz bir Minecraft daire oluşturucudur. Her blok sayısı 2026'da bu herkese açık kaynaklarla karşılaştırıldı:",
+    "sourcesIntro": "CircleGen, Wikipedia ve Minecraft Wiki'de anlatılan ayrık daire matematiğine dayanan ücretsiz bir Minecraft daire oluşturucudur. Her blok sayısı 2026'da bu herkese açık kaynaklarla karşılaştırıldı:",
     "howToTitle": "Nasıl kullanılır",
     "howTo": [
       "Bir şekil ve boyut seçin - tek sayılar gerçek bir merkez blok verir.",
-      "Planı blok blok kopyalayın veya her yerleşimi adım adım görmek için Oluşturucu modunu kullanın.",
+      "Planı blok blok kopyalayın veya her yerleşimi adım adım görmek için İnşa modunu kullanın.",
       "PNG, SVG dışa aktarın veya dünya koordinatlarınızla /setblock komutlarını kopyalayın.",
       "Küreler, kubbeler, halkalar ve elipsoitler için her katmanı aşağıdan yukarıya inşa edin."
     ],
-    "howToIntro": "Minecraft'ta bir daire inşa etmek dört adımlı bir süreçtir: tek bir çap seçin, planı blok blok kopyalayın, blokları yerleştirin ve ardından PNG veya /setblock komutlarını dışa aktarın."
+    "howToIntro": "Minecraft'ta bir daire inşa etmek dört adımlı bir süreçtir: tek sayılı bir çap seçin, planı blok blok kopyalayın, blokları yerleştirin ve ardından PNG veya /setblock komutlarını dışa aktarın."
   },
   "tool": {
     "diameter": "Çap",
@@ -53,7 +53,7 @@
     "copyBlocks": "Blokları kopyala",
     "copyLink": "Bağlantıyı kopyala",
     "permLink": "Kalıcı bağlantıyı kopyala",
-    "torus": "Halka",
+    "torus": "Torus",
     "ellipsoid": "Elipsoit",
     "thickness": "Dış hat kalınlığı",
     "inner": "İç oyuk",
@@ -62,11 +62,11 @@
     "centerX": "Merkez X",
     "centerY": "Merkez Y",
     "centerZ": "Merkez Z",
-    "builder": "Oluşturucu modu",
+    "builder": "İnşa modu",
     "next": "Sonraki",
     "prev": "Önceki",
     "showCoords": "Koordinatları göster",
-    "rowCounts": "Satır sayıları",
+    "rowCounts": "Satır başına blok",
     "zoom": "Yakınlaştır",
     "fullscreen": "Tam ekran",
     "setblock": "/setblock kopyala",
@@ -109,7 +109,7 @@
       },
       {
         "size": "65",
-        "use": "Dev yapı: koltuk amfi, kubbeli salon"
+        "use": "Dev yapı: kolezyum, kubbeli salon"
       },
       {
         "size": "101",
@@ -150,7 +150,7 @@
     "setblockBody": "Oluşturucuyu açın ve /setblock kopyala'ya basın; her blok bir Minecraft komutu olur. Dünya koordinatlarınızı ekleyin, {shape} tam istediğiniz yere otursun.",
     "thicknessTip": "Daha kalın bir duvar mı lazım? Dış hat kalınlığını 3-6 yapın - {d} blokluk kalın konturlu halka, kale duvarları için çok daha sağlamdır.",
     "innerTip": "İçi boş halka mı lazım? Dairenin ortasını kaldırmak için iç oyuğu kullanın - hendekler, arenalar ve yuvarlak kuleler için ideal.",
-    "builderTip": "Blok blok inşa edin: oluşturucuda Oluşturucu modunu açın, her yerleşimi tıklayarak işaretleyin, Sonraki/Önceki ile ilerleyin veya Oynat'a basın.",
+    "builderTip": "Blok blok inşa edin: oluşturucuda İnşa modunu açın, her yerleşimi tıklayarak işaretleyin, Sonraki/Önceki ile ilerleyin veya Oynat'a basın.",
     "stepsByShape": {
       "circle": [
         "Merkez bloğunu işaretleyin, ardından dört eksen bloğunu kuzeye, doğuya, güneye ve batıya yerleştirin.",
@@ -222,7 +222,7 @@
       },
       {
         "q": "Hangi daire boyutunu kullanmalıyım?",
-        "a": "Küçük daireler (5-15 blok) çeşmeler ve pencereler için, 21-49 kuleler ve odalar için, 65 üzeri ise stadyum ve koltuk amfi gibi dev yapılar için uygundur."
+        "a": "Küçük daireler (5-15 blok) çeşmeler ve pencereler için, 21-49 kuleler ve odalar için, 65 üzeri ise stadyum ve kolezyum gibi dev yapılar için uygundur."
       },
       {
         "q": "Planlar Java ve Bedrock'ta çalışıyor mu?",
@@ -237,20 +237,20 @@
         "a": "Evet - /setblock kopyala'ya basarak her bloğu dünya koordinatlarınızla komut olarak alabilirsiniz. Küreler, kubbeler, halkalar ve elipsoitler için Tüm katmanları kopyalayın."
       },
       {
-        "q": "Oluşturucu modu nedir?",
-        "a": "Oluşturucu modu planı adım adım rehbere çevirir: blokları tıklayarak işaretleyin, Sonraki/Önceki ile ilerleyin veya Oynat ile otomatik ilerletin."
+        "q": "İnşa modu nedir?",
+        "a": "İnşa modu planı adım adım rehbere çevirir: blokları tıklayarak işaretleyin, Sonraki/Önceki ile ilerleyin veya Oynat ile otomatik ilerletin."
       },
       {
-        "q": "21 blok Minecraft dairesinde kaç blok var?",
-        "a": "21 blok Minecraft dairesi 56 blok kullanır."
+        "q": "21 blokluk Minecraft dairesinde kaç blok var?",
+        "a": "21 blokluk Minecraft dairesi 56 blok kullanır."
       },
       {
-        "q": "33 blok Minecraft dairesinde kaç blok var?",
-        "a": "33 blok Minecraft dairesi 92 blok kullanır."
+        "q": "33 blokluk Minecraft dairesinde kaç blok var?",
+        "a": "33 blokluk Minecraft dairesi 92 blok kullanır."
       },
       {
-        "q": "101 blok Minecraft dairesinde kaç blok var?",
-        "a": "101 blok Minecraft dairesi 284 blok kullanır."
+        "q": "101 blokluk Minecraft dairesinde kaç blok var?",
+        "a": "101 blokluk Minecraft dairesi 284 blok kullanır."
       }
     ],
     "intro": "Minecraft daire oluşturucu, bir çapı blok blok plana dönüştüren çevrimiçi bir araçtır. Oyuncuların en çok sorduğu sorular şunlardır:"
@@ -273,6 +273,11 @@
     "settings": "Gizlilik ayarları",
     "privacy": "Gizlilik politikası",
     "close": "Kapat"
+  },
+  "a11y": {
+    "language": "Dil",
+    "breadcrumb": "Sayfa yolu",
+    "isoPreview": "Oluşturulan şeklin izometrik 3B önizlemesi - döndürmek için sürükleyin"
   },
   "meta": {
     "title": "Minecraft Daire ve Yuvarlak Oluşturucu — Ücretsiz Şablonlar",

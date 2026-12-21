@@ -66,7 +66,7 @@
     "next": "Berikutnya",
     "prev": "Sebelumnya",
     "showCoords": "Tampilkan koordinat",
-    "rowCounts": "Jumlah baris",
+    "rowCounts": "Blok per baris",
     "zoom": "Zoom",
     "fullscreen": "Layar penuh",
     "setblock": "Salin /setblock",
@@ -209,7 +209,7 @@
         "torus": "Cincin dalam menggunakan lebih sedikit blok daripada tabung luar, jadi rencanakan dulu ukuran lubangnya.",
         "ellipsoid": "Ketiga sumbunya berbeda - cincin terlebar horizontal, sementara sumbu tinggi dan kedalaman membentuk sisanya."
       },
-      "summary": "Proyek {shape} Minecraft {d} blok adalah proyek {blocks} blok: kamu butuh {stacks} tumpukan isi 64 dan sekitar {time} menit untuk memasangnya."
+      "summary": "Proyek {shape} Minecraft {d} blok adalah proyek {blocks} blok: Anda membutuhkan {stacks} tumpukan isi 64 dan sekitar {time} menit untuk memasangnya."
     },
     "howToIntro": "Membangun {shape} Minecraft {d} blok adalah proses lima langkah: total {blocks} blok dan sekitar {time} menit untuk memasangnya."
   },
@@ -267,15 +267,20 @@
   },
   "consent": {
     "title": "Pilihan privasi Anda",
-    "description": "Google Analytics hanya digunakan jika Anda setuju, untuk memahami penggunaan situs secara agregat. Anda dapat mengubah pilihan kapan saja melalui pengaturan privasi di footer.",
+    "description": "Google Analytics hanya digunakan jika Anda setuju, untuk memahami penggunaan situs secara agregat. Anda dapat mengubah pilihan kapan saja melalui pengaturan privasi di bagian bawah halaman.",
     "accept": "Terima analitik",
     "reject": "Tolak",
     "settings": "Pengaturan privasi",
     "privacy": "Kebijakan privasi",
     "close": "Tutup"
   },
+  "a11y": {
+    "language": "Bahasa",
+    "breadcrumb": "Jalur navigasi",
+    "isoPreview": "Pratinjau 3D isometrik bentuk yang dihasilkan - seret untuk memutar"
+  },
   "meta": {
-    "title": "Pembuat Lingkaran Minecraft — Blueprint Gratis",
+    "title": "Pembuat Lingkaran Minecraft — Cetak Biru Gratis",
     "description": "Pembuat lingkaran Minecraft gratis dengan cetak biru blok demi blok untuk lingkaran, oval, bola, kubah, dan busur. Untuk Java dan Bedrock."
   },
   "hub": {

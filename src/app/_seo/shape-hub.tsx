@@ -250,7 +250,7 @@ export default async function ShapeHub({
   return (
     <SeoShell dict={dict} locale={locale}>
       <div className="mx-auto max-w-3xl">
-        <nav aria-label="Breadcrumb" className="mb-4 font-terminal text-xs text-muted">
+        <nav aria-label={dict.a11y.breadcrumb} className="mb-4 font-terminal text-xs text-muted">
           <Link href={homeHref} className="pixel-link">{dict.siteName}</Link>
           <span aria-hidden="true"> / </span>
           <span>{title}</span>

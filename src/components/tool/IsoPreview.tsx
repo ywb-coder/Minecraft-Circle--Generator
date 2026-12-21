@@ -70,9 +70,11 @@ function getSprite(color: string, s: number): HTMLCanvasElement {
 function IsoPreview({
   shape,
   color,
+  label,
 }: {
   shape: ShapeResult;
   color: string;
+  label: string;
 }) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const rotYRef = useRef(0);
@@ -221,7 +223,7 @@ function IsoPreview({
         ref={canvasRef}
         className="h-full w-full"
         role="img"
-        aria-label="Isometric 3D preview of the generated shape - drag to rotate"
+        aria-label={label}
       />
     </div>
   );

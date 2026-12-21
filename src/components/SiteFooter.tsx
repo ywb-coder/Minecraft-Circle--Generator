@@ -35,7 +35,7 @@ export default function SiteFooter({
             </Link>
           )}
         </nav>
-        <LanguageLinks locale={locale} />
+        <LanguageLinks locale={locale} label={dict.a11y.language} />
         <p className="font-pixel text-[10px] text-ink">
           © {new Date().getFullYear()} {dict.siteName}
         </p>
