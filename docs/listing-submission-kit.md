@@ -90,12 +90,12 @@ per-size blueprint pages.
 | Diameter | Outline blocks | Filled blocks | Stacks of 64 (filled) |
 |---|---|---|---|
 | 15 | 40 | 169 | 3 |
-| 21 | 56 | 333 | 6 |
+| 21 | 56 | 349 | 6 |
 | 33 | 112 | 833 | 14 |
 | 41 | 112 | 1,293 | 21 |
 | 49 | 144 | 1,857 | 30 |
 | 65 | 188 | 3,273 | 52 |
-| 101 | 316 | 7,957 | 125 |
+| 101 | 284 | 8,021 | 125 |
 | 201 | 640 | 31,593 | 494 |
 | 256 | 816 | 51,321 | 803 |
 
@@ -197,10 +197,10 @@ circuitos, óvalos, esferas, cúpula, arcos, toros y elipsoides.
 | Diámetro | Contorno | Relleno |
 |---|---|---|
 | 15 | 40 | 169 |
-| 21 | 56 | 333 |
+| 21 | 56 | 349 |
 | 33 | 112 | 833 |
 | 65 | 188 | 3.273 |
-| 101 | 316 | 7.957 |
+| 101 | 284 | 8.021 |
 
 Esfera 15: 15 capas, 482 bloques · Cúpula 15: 8 capas, 261 bloques
 
@@ -245,8 +245,8 @@ coordinates.
 Two things set it apart from the other tools in this category:
 
 1. It ships 3,179 pre-rendered pages, one per size, each publishing the exact
-   engine-computed block count (a 101-block circle outline is exactly 316
-   blocks; the filled form is 7,957). Every number is reproducible from the
+   engine-computed block count (a 101-block circle outline is exactly 284
+   blocks; the filled form is 8,021). Every number is reproducible from the
    public MIT-licensed source.
 
 2. It is the only tool in this category with an 11-language interface

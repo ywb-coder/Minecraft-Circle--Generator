@@ -118,15 +118,57 @@ describe("outlineCircle — exact match with reference site grids", () => {
 });
 
 describe("chartCircle — the classic Minecraft circle chart", () => {
-  it("d=15 has the classic chart row widths", () => {
+  it("d=15 chart is the filled disc minus its center column", () => {
     const widths = rowWidths(chartCircle(15), 15);
-    expect(widths).toEqual([1, 8, 10, 12, 12, 14, 14, 15, 14, 14, 12, 12, 10, 8, 1]);
-    expect(chartCircle(15)).toHaveLength(157);
+    expect(widths).toEqual([5, 8, 10, 12, 12, 14, 14, 15, 14, 14, 12, 12, 10, 8, 5]);
+    expect(chartCircle(15)).toHaveLength(165);
   });
 
-  it("d=15 filled disc has 169 blocks", () => {
-    expect(filledCircle(15)).toHaveLength(169);
-    expect(rowWidths(filledCircle(15), 15)).toEqual([1, 9, 11, 13, 13, 15, 15, 15, 15, 15, 13, 13, 11, 9, 1]);
+  it("d=15 filled disc has 177 blocks", () => {
+    expect(filledCircle(15)).toHaveLength(177);
+    expect(rowWidths(filledCircle(15), 15)).toEqual([5, 9, 11, 13, 13, 15, 15, 15, 15, 15, 13, 13, 11, 9, 5]);
+  });
+});
+
+describe("canonical chart counts (center-inside convention)", () => {
+  // Published Minecraft circle-chart values: a cell is filled when its
+  // center lies inside a circle of the stated diameter; the outline is
+  // the one-block edge of that disc.
+  const cases: Record<number, [number, number]> = {
+    5: [12, 21],
+    9: [24, 69],
+    15: [40, 177],
+    21: [56, 349],
+    31: [84, 749],
+    33: [92, 861],
+    41: [112, 1313],
+    51: [144, 2053],
+    101: [284, 8021],
+  };
+  for (const [d, [outline, filled]] of Object.entries(cases)) {
+    it(`d=${d} outline ${outline} / filled ${filled}`, () => {
+      expect(outlineCircle(Number(d))).toHaveLength(outline);
+      expect(filledCircle(Number(d))).toHaveLength(filled);
+    });
+  }
+
+  it("outline is a subset of the filled disc", () => {
+    for (const d of [9, 21, 33, 50, 101]) {
+      const filled = new Set(filledCircle(d).map((p) => `${p.x},${p.y}`));
+      for (const p of outlineCircle(d)) {
+        expect(filled.has(`${p.x},${p.y}`)).toBe(true);
+      }
+    }
+  });
+
+  it("even diameters are exactly d blocks wide", () => {
+    for (const d of [10, 50, 100]) {
+      const filled = filledCircle(d);
+      const xs = filled.map((p) => p.x);
+      const ys = filled.map((p) => p.y);
+      expect(Math.max(...xs) - Math.min(...xs) + 1).toBe(d);
+      expect(Math.max(...ys) - Math.min(...ys) + 1).toBe(d);
+    }
   });
 });
 
@@ -269,7 +311,7 @@ describe("inner cutout (hollow ring)", () => {
     expect(hollow.length).toBeGreaterThan(0);
     expect(hollow.length).toBeLessThan(filledCircle(15).length);
     for (const p of hollow) {
-      expect(p.x * p.x + p.y * p.y).toBeGreaterThanOrEqual(2.5 * 2.5);
+      expect(p.x * p.x + p.y * p.y).toBeGreaterThan(2.5 * 2.5);
     }
   });
 

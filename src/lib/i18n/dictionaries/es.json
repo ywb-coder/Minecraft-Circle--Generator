@@ -119,7 +119,7 @@
     "intro": "Estos son los tamaños de círculo Minecraft más construidos en 2026: 15 bloques es una fuente, 33 es una torre, 65 es una gran construcción y 101 es un estadio. Todos los diámetros impares de 5 a 255 funcionan en el generador."
   },
   "perSize": {
-    "title": "Minecraft {dimensions} {shape} — Plano PNG de {blocks} bloques",
+    "title": "{shape} Minecraft {dimensions} — Plano PNG de {blocks} bloques",
     "desc": "Plano exacto del {shape} de Minecraft {dimensions}: {blocks} bloques, patrón paso a paso y descarga PNG. Gratis, funciona en Java y Bedrock.",
     "blocks": "bloques",
     "layer": "Capa",
@@ -246,11 +246,11 @@
       },
       {
         "q": "¿Cuántos bloques tiene un círculo de Minecraft de 33 bloques?",
-        "a": "Un círculo de Minecraft de 33 bloques usa 112 bloques."
+        "a": "Un círculo de Minecraft de 33 bloques usa 92 bloques."
       },
       {
         "q": "¿Cuántos bloques tiene un círculo de Minecraft de 101 bloques?",
-        "a": "Un círculo de Minecraft de 101 bloques usa 316 bloques."
+        "a": "Un círculo de Minecraft de 101 bloques usa 284 bloques."
       }
     ],
     "intro": "Un generador de círculos de Minecraft es una herramienta en línea que convierte un diámetro en un plano bloque a bloque. Estas son las preguntas más frecuentes:"

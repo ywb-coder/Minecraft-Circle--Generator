@@ -242,15 +242,15 @@
       },
       {
         "q": "How many blocks for a 21-block circle in Minecraft?",
-        "a": "A 21-block diameter circle needs exactly 56 blocks (outline) or 333 blocks (filled). Perfect for small towers, windows, and decorative builds."
+        "a": "A 21-block diameter circle needs exactly 56 blocks (outline) or 349 blocks (filled). Perfect for small towers, windows, and decorative builds."
       },
       {
         "q": "How many blocks for a 33-block circle in Minecraft?",
-        "a": "A 33-block diameter circle needs 112 blocks (outline) or 833 blocks (filled). Great for medium builds like towers, rooms, and courtyards."
+        "a": "A 33-block diameter circle needs 92 blocks (outline) or 861 blocks (filled). Great for medium builds like towers, rooms, and courtyards."
       },
       {
         "q": "How many blocks for a 101-block circle in Minecraft?",
-        "a": "A 101-block diameter circle needs 316 blocks (outline) or 7,957 blocks (filled). Ideal for stadiums, large temples, and coliseums."
+        "a": "A 101-block diameter circle needs 284 blocks (outline) or 8,021 blocks (filled). Ideal for stadiums, large temples, and coliseums."
       }
     ],
     "intro": "A Minecraft circle generator is an online tool that turns a diameter into a block-by-block blueprint. These are the questions players ask most:"

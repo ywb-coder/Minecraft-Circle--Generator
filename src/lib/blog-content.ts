@@ -115,7 +115,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Kreise nach Durchmesser",
           body: [
-            "Kleine Kreise (5–15) eignen sich für Brunnen und Fenster, 21–49 für Türme und Räume, ab 65 für Stadien und Kolosseen. Ein 15er Außenkreis hat 40 Blöcke, ein 101er 316 Blöcke.",
+            "Kleine Kreise (5–15) eignen sich für Brunnen und Fenster, 21–49 für Türme und Räume, ab 65 für Stadien und Kolosseen. Ein 15er Außenkreis hat 40 Blöcke, ein 101er 284 Blöcke.",
           ],
         },
         {
@@ -375,7 +375,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Cercles par diamètre",
           body: [
-            "Les petits cercles (5–15) conviennent aux fontaines et fenêtres, 21–49 aux tours et pièces, 65+ aux stades et colisées. Un cercle de 15 compte 40 blocs, un de 101 en compte 316.",
+            "Les petits cercles (5–15) conviennent aux fontaines et fenêtres, 21–49 aux tours et pièces, 65+ aux stades et colisées. Un cercle de 15 compte 40 blocs, un de 101 en compte 284.",
           ],
         },
         {
@@ -635,7 +635,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Círculos por diâmetro",
           body: [
-            "Pequenos círculos (5–15) servem para fontes e janelas, 21–49 para torres e salas, 65+ para estádios e coliseus. Um círculo de 15 tem 40 blocos, um de 101 tem 316.",
+            "Pequenos círculos (5–15) servem para fontes e janelas, 21–49 para torres e salas, 65+ para estádios e coliseus. Um círculo de 15 tem 40 blocos, um de 101 tem 284.",
           ],
         },
         {
@@ -895,7 +895,7 @@ export const BLOG_CONTENT: Record<BlogContentLocale, Record<BlogSlug, BlogPost>>
         {
           h2: "Круги по диаметру",
           body: [
-            "Малые круги (5–15) подходят для фонтанов и окон, 21–49 — для башен и комнат, 65+ — для стадионов и колизеев. Круг 15 содержит 40 блоков, 101 — 316.",
+            "Малые круги (5–15) подходят для фонтанов и окон, 21–49 — для башен и комнат, 65+ — для стадионов и колизеев. Круг 15 содержит 40 блоков, 101 — 284.",
           ],
         },
         {

@@ -221,7 +221,7 @@ export default async function ComoHacerTorreMinecraftPage() {
                       monumento de 51
                     </Link>
                   </td>
-                  <td className="px-3 py-2">168</td>
+                  <td className="px-3 py-2">144</td>
                   <td className="px-3 py-2">~49</td>
                   <td className="px-3 py-2">Monumento grande</td>
                 </tr>

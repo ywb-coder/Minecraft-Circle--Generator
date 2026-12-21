@@ -246,11 +246,11 @@
       },
       {
         "q": "Ile bloków ma koło Minecraft o średnicy 33 bloków?",
-        "a": "Koło Minecraft o średnicy 33 bloków używa 112 bloków."
+        "a": "Koło Minecraft o średnicy 33 bloków używa 92 bloków."
       },
       {
         "q": "Ile bloków ma koło Minecraft o średnicy 101 bloków?",
-        "a": "Koło Minecraft o średnicy 101 bloków używa 316 bloków."
+        "a": "Koło Minecraft o średnicy 101 bloków używa 284 bloków."
       }
     ],
     "intro": "Generator kół do Minecrafta to narzędzie online, które zamienia średnicę w plan blok po bloku. Oto najczęstsze pytania graczy:"

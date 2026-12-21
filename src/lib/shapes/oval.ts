@@ -1,23 +1,24 @@
 import type { CircleStyle, Point } from "./types";
+import { edgeFromRows, shapeCenter } from "./circle";
 
 /**
- * Outline oval: cells whose normalized distance (x/rx)^2 + (y/ry)^2 falls in
- * [(1 - 0.5/rmin)^2, (1 + 0.5/rmin)^2), keeping the ring one cell thick in
- * the minor axis.
+ * Same counting convention as circles: width/height are the size in
+ * blocks, a cell is filled when its center satisfies
+ * (dx / (w/2))^2 + (dy / (h/2))^2 <= 1, and the outline is the edge of
+ * the filled oval. Even sizes center between cells, so the footprint is
+ * exactly w x h blocks for both parities.
  */
-export function outlineOval(w: number, h: number): Point[] {
-  const rx = (w - 1) / 2;
-  const ry = (h - 1) / 2;
-  const rmin = Math.min(rx, ry);
-  const lo = (1 - 0.5 / rmin) * (1 - 0.5 / rmin);
-  const hi = (1 + 0.5 / rmin) * (1 + 0.5 / rmin);
+export function filledOval(w: number, h: number): Point[] {
+  const cx = shapeCenter(w);
+  const cy = shapeCenter(h);
+  const rx = w / 2;
+  const ry = h / 2;
   const cells: Point[] = [];
-  for (let y = -Math.round(ry); y <= Math.round(ry); y++) {
-    for (let x = -Math.round(rx); x <= Math.round(rx); x++) {
-      const nx = x / rx;
-      const ny = y / ry;
-      const d2 = nx * nx + ny * ny;
-      if (d2 >= lo && d2 < hi) {
+  for (let y = -Math.floor(h / 2); y <= Math.ceil(h / 2) - 1; y++) {
+    for (let x = -Math.floor(w / 2); x <= Math.ceil(w / 2) - 1; x++) {
+      const nx = (x - cx) / rx;
+      const ny = (y - cy) / ry;
+      if (nx * nx + ny * ny <= 1) {
         cells.push({ x, y });
       }
     }
@@ -25,37 +26,31 @@ export function outlineOval(w: number, h: number): Point[] {
   return cells;
 }
 
-/** Filled oval: every row y, cells |x| <= round(rx * sqrt(1 - (y/ry)^2)). */
-export function filledOval(w: number, h: number): Point[] {
-  const rx = (w - 1) / 2;
-  const ry = (h - 1) / 2;
-  const cells: Point[] = [];
-  for (let y = -Math.round(ry); y <= Math.round(ry); y++) {
-    const ratio = 1 - (y * y) / (ry * ry);
-    const xm = Math.round(rx * Math.sqrt(Math.max(0, ratio)));
-    for (let x = -xm; x <= xm; x++) {
-      cells.push({ x, y });
-    }
+/** Thin outline: the edge of the filled oval, from per-row intervals. */
+export function outlineOval(w: number, h: number): Point[] {
+  const cx = shapeCenter(w);
+  const cy = shapeCenter(h);
+  const rx = w / 2;
+  const ry = h / 2;
+  const rows: { y: number; range: [number, number] }[] = [];
+  for (let y = -Math.floor(h / 2); y <= Math.ceil(h / 2) - 1; y++) {
+    const ny = (y - cy) / ry;
+    const rest = 1 - ny * ny;
+    if (rest < 0) continue;
+    const dx = rx * Math.sqrt(rest);
+    rows.push({ y, range: [Math.ceil(cx - dx), Math.floor(cx + dx)] });
   }
-  return cells;
+  return edgeFromRows(rows);
 }
 
-/** Classic chart oval: the filled oval minus its center column (center row keeps its center cell). */
+/** Classic chart oval: filled oval minus its center column (odd width). */
 export function chartOval(w: number, h: number): Point[] {
-  const rx = (w - 1) / 2;
-  const ry = (h - 1) / 2;
-  const cells: Point[] = [];
-  for (let y = -Math.round(ry); y <= Math.round(ry); y++) {
-    const ratio = 1 - (y * y) / (ry * ry);
-    const xm = Math.round(rx * Math.sqrt(Math.max(0, ratio)));
-    const atCap = Math.abs(y) === Math.round(ry);
-    const isCenterRow = y === 0;
-    for (let x = -xm; x <= xm; x++) {
-      if (!atCap && x === 0 && !isCenterRow) continue;
-      cells.push({ x, y });
-    }
-  }
-  return cells;
+  const filled = filledOval(w, h);
+  if (w % 2 === 0) return filled;
+  const ry = Math.floor(h / 2);
+  return filled.filter(
+    (p) => !(p.x === 0 && p.y !== 0 && Math.abs(p.y) < ry)
+  );
 }
 
 export function ovalPoints(

@@ -14,6 +14,7 @@ import LangSync from "./LangSync";
 import CircleTool from "./tool/CircleTool";
 import SizeGuideTable from "./tool/SizeGuideTable";
 import SpanishGuide from "./SpanishGuide";
+import FrenchGuide from "./FrenchGuide";
 import ComparisonSection from "./ComparisonSection";
 import SiteFooter from "./SiteFooter";
 import ConsentGate from "./ConsentGate";
@@ -137,7 +138,9 @@ export default function HomePage({
                   href={href}
                   className="mc-btn px-3! py-1!"
                 >
-                  <span className="font-pixel text-[10px]">{shape}</span>
+                  <span className="font-pixel text-[10px]">
+                    Minecraft {shape}
+                  </span>
                   <span className="ml-2 font-terminal text-xs text-muted">
                     {dict.hub.allSizes}
                   </span>
@@ -179,7 +182,9 @@ export default function HomePage({
                   title={entry.use}
                   className="mc-btn px-3! py-1!"
                 >
-                  <span className="font-pixel text-[10px]">{entry.size}</span>
+                  <span className="font-pixel text-[10px]">
+                    {entry.size}x{entry.size} {dict.tool.circle}
+                  </span>
                 </Link>
               ))}
             </div>
@@ -187,6 +192,7 @@ export default function HomePage({
         </section>
 
         {locale === "es" && <SpanishGuide />}
+        {locale === "fr" && <FrenchGuide />}
 
         <section className="mx-auto max-w-5xl px-4 pb-10">
           <div className="mc-panel pixel-corners p-5">

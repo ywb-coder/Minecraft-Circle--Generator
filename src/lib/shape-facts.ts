@@ -51,7 +51,7 @@ export const SHAPE_DEFINITIONS: Record<ShapeType, ShapeDefinition> = {
   circle: {
     name: "Circle",
     geometry:
-      "A one-block-thick pixel ring on a square Minecraft block grid, defined by its diameter. The generator prints an exact pixel grid to copy block by block.",
+      "A one-block-thick pixel ring on a square Minecraft block grid, defined by its diameter. A block belongs to the filled disc when its center lies inside a circle of that diameter, and the outline is the one-block edge of that disc — the standard Minecraft circle-chart convention (diameter 21: 56 outline / 349 filled; diameter 101: 284 / 8,021). The generator prints an exact pixel grid to copy block by block.",
     countSemantics: "single-layer outline",
   },
   oval: {
