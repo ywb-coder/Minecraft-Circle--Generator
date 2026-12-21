@@ -1,5 +1,6 @@
 import type { CircleStyle, Point } from "./types";
 import { edgeFromRows, shapeCenter } from "./circle";
+import { wallPoints, type SliceRows } from "./shell";
 
 /**
  * Same counting convention as circles: width/height are the size in
@@ -38,7 +39,8 @@ export function outlineOval(w: number, h: number): Point[] {
     const rest = 1 - ny * ny;
     if (rest < 0) continue;
     const dx = rx * Math.sqrt(rest);
-    rows.push({ y, range: [Math.ceil(cx - dx), Math.floor(cx + dx)] });
+    const range: [number, number] = [Math.ceil(cx - dx), Math.floor(cx + dx)];
+    if (range[0] <= range[1]) rows.push({ y, range });
   }
   return edgeFromRows(rows);
 }
@@ -51,6 +53,22 @@ export function chartOval(w: number, h: number): Point[] {
   return filled.filter(
     (p) => !(p.x === 0 && p.y !== 0 && Math.abs(p.y) < ry)
   );
+}
+
+/** Oval wall of the given thickness (erosion layers; 1 = outline). */
+export function ovalRingPoints(w: number, h: number, thickness: number): Point[] {
+  const cx = shapeCenter(w);
+  const cy = shapeCenter(h);
+  const rows: SliceRows = new Map();
+  for (let y = -Math.floor(h / 2); y <= Math.ceil(h / 2) - 1; y++) {
+    const ny = (y - cy) / (h / 2);
+    const rest = 1 - ny * ny;
+    if (rest < 0) continue;
+    const dx = (w / 2) * Math.sqrt(rest);
+    const range: [number, number] = [Math.ceil(cx - dx), Math.floor(cx + dx)];
+    if (range[0] <= range[1]) rows.set(y, [range]);
+  }
+  return wallPoints(rows, thickness);
 }
 
 export function ovalPoints(

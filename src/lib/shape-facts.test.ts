@@ -22,14 +22,14 @@ describe("shape facts", () => {
     expect(sphere.dimensions.text).toBe("15x15");
     expect(sphere.dimensions.depth).toBe(15);
     expect(sphere.layerCount).toBe(15);
-    expect(sphere.firstLayerBlockCount).toBe(1);
-    expect(sphere.blockCount).toBe(450);
+    expect(sphere.firstLayerBlockCount).toBe(21);
+    expect(sphere.blockCount).toBe(530);
     expect(sphere.outlineBlockCount).toBeNull();
 
     expect(dome.dimensions.text).toBe("15x15");
     expect(dome.dimensions.depth).toBe(8);
     expect(dome.layerCount).toBe(8);
-    expect(dome.blockCount).toBe(245);
+    expect(dome.blockCount).toBe(285);
   });
 
   it("keeps torus diameter and tube separate in the dimension string", () => {
@@ -38,7 +38,7 @@ describe("shape facts", () => {
     expect(torus.dimensions.text).toBe("21x4");
     expect(torus.dimensions.diameter).toBe(21);
     expect(torus.dimensions.tube).toBe(4);
-    expect(torus.dimensions.depth).toBe(5);
+    expect(torus.dimensions.depth).toBe(4);
     expect(torus.layerCount).toBeGreaterThan(0);
     expect(torus.blockCount).toBe(torus.totalBlockCount);
   });

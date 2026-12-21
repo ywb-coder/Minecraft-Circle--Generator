@@ -266,11 +266,10 @@ export default async function MinecraftTowerGuidePage() {
             central mast has to be offset or built as a 2×2 column.
           </p>
           <p className="mt-3 text-sm leading-7 text-ink">
-            A flat circle keeps the diameter you enter, even or odd. The
-            sphere and dome tools are different: they build from odd-width
-            slices, so an even sphere or dome request can resolve one block
-            wider. If the tower must sit on an existing even foundation, check
-            the circle grid first. The{" "}
+            Every shape keeps the diameter you enter, even or odd; even
+            sizes center between the four middle blocks. If the tower must
+            sit on an existing even foundation, check the circle grid first.
+            The{" "}
             <Link href="/blog/minecraft-circle-guide/" className="pixel-link">
               circle guide
             </Link>{" "}

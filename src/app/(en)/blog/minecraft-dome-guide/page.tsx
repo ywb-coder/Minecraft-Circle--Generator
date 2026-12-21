@@ -120,10 +120,9 @@ export default async function MinecraftDomeGuidePage() {
             wall below it for extra height.
           </p>
           <p className="mt-3 text-sm leading-7 text-ink">
-            Use an odd diameter when the base must match a plan. Every slice is
-            an odd-width circle, so an even input resolves to the next odd
-            width: diameter 20 gives a 21-block base. That extra block can
-            throw off a wall or doorway.
+            Odd and even diameters are both exact: diameter 20 gives a
+            20-block base and 10 layers, centered between the four middle
+            blocks. Choose odd when you want a single center block.
           </p>
           <p className="mt-3 text-sm leading-7 text-muted">
             Rings are one block thick. A second inner layer shrinks the
@@ -350,8 +349,8 @@ export default async function MinecraftDomeGuidePage() {
             <li>
               <strong className="text-ink">Using an even diameter for an exact
               fit.</strong>{" "}
-              The odd-width slices can make the base one block wider than
-              planned.
+              Even diameters are exact, but the center sits between four
+              blocks, so mark a 2×2 center.
             </li>
             <li>
               <strong className="text-ink">Cutting openings after the shell is
@@ -373,7 +372,7 @@ export default async function MinecraftDomeGuidePage() {
           </h2>
           <p className="mt-3 text-sm leading-7 text-ink">
             This guide is based on CircleGen&apos;s dome grid math: the base is
-            a full circle, and every layer above it is a smaller odd-width
+            a full circle, and every layer above it is a smaller
             ring. It was checked against generator output and the site&apos;s
             existing dome pages, not hands-on testing of every build.
           </p>

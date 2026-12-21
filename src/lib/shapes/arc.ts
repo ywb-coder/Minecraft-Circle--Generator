@@ -1,5 +1,5 @@
 import type { Point } from "./types";
-import { outlineCircle } from "./circle";
+import { outlineCircle, shapeCenter } from "./circle";
 
 export const MIN_ARC = 7;
 export const MAX_ARC = 256;
@@ -15,11 +15,14 @@ export const ARC_SPANS = [45, 90, 135, 180, 270] as const;
  * arc stays connected.
  */
 export function arcPoints(d: number, start: number, span: number): Point[] {
-  if (span % 360 === 0) return span === 0 ? [] : outlineCircle(d);
-  const r = (d - 1) / 2;
-  const a0 = ((start % 360) * Math.PI) / 180;
-  const a1 = (((start + span) % 360) * Math.PI) / 180;
-  const tol = 0.5 / Math.max(1, r);
+  const clampedSpan = Math.max(0, Math.min(360, span));
+  if (clampedSpan === 0) return [];
+  if (clampedSpan === 360) return outlineCircle(d);
+  const c = shapeCenter(d);
+  const norm = (deg: number) => ((deg % 360) + 360) % 360;
+  const a0 = (norm(start) * Math.PI) / 180;
+  const a1 = (norm(start + clampedSpan) * Math.PI) / 180;
+  const tol = 0.5 / Math.max(1, d / 2);
 
   const inRange = (angle: number) => {
     if (a1 > a0) return angle >= a0 - tol && angle <= a1 + tol;
@@ -27,8 +30,7 @@ export function arcPoints(d: number, start: number, span: number): Point[] {
   };
 
   return outlineCircle(d).filter(({ x, y }) => {
-    if (x === 0 && y === 0) return false;
-    const angle = Math.atan2(y, x);
+    const angle = Math.atan2(y - c, x - c);
     return inRange(angle < 0 ? angle + Math.PI * 2 : angle);
   });
 }

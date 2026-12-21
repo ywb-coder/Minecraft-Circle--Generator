@@ -1,14 +1,23 @@
 import type { Point, ShapeResult } from "@/lib/shapes";
 import { subpathLocales } from "@/lib/i18n/locales";
 
+function boundsOf(points: Point[]) {
+  let minX = Infinity;
+  let maxX = -Infinity;
+  let minY = Infinity;
+  let maxY = -Infinity;
+  for (const p of points) {
+    if (p.x < minX) minX = p.x;
+    if (p.x > maxX) maxX = p.x;
+    if (p.y < minY) minY = p.y;
+    if (p.y > maxY) maxY = p.y;
+  }
+  return { minX, maxX, minY, maxY };
+}
+
 export function toSVG(points: Point[], color: string, cell = 24): string {
-  const xs = points.map((p) => p.x);
-  const ys = points.map((p) => p.y);
-  if (xs.length === 0) return "";
-  const minX = Math.min(...xs);
-  const maxX = Math.max(...xs);
-  const minY = Math.min(...ys);
-  const maxY = Math.max(...ys);
+  if (points.length === 0) return "";
+  const { minX, maxX, minY, maxY } = boundsOf(points);
   const w = (maxX - minX + 1) * cell;
   const h = (maxY - minY + 1) * cell;
   const rects = points
@@ -116,12 +125,7 @@ export function renderGridToCanvas(
   color: string,
   cell = 24
 ): HTMLCanvasElement {
-  const xs = points.map((p) => p.x);
-  const ys = points.map((p) => p.y);
-  const minX = Math.min(...xs);
-  const maxX = Math.max(...xs);
-  const minY = Math.min(...ys);
-  const maxY = Math.max(...ys);
+  const { minX, maxX, minY, maxY } = boundsOf(points);
   const w = (maxX - minX + 1) * cell;
   const h = (maxY - minY + 1) * cell;
   const canvas = document.createElement("canvas");
