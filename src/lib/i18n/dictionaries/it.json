@@ -148,7 +148,7 @@
     "usageTitle": "Cosa costruire",
     "usageIntro": "{shape} da {d} blocchi funziona bene per:",
     "faqQ1": "Quanti blocchi ha {shape} Minecraft da {d} blocchi?",
-    "faqA1": "Un progetto di {shape} Minecraft da {d} blocchi usa {blocks} blocchi. Sono {stacks} pila/e da 64 e posizionarli richiede circa {time} minuti in Java o Bedrock.",
+    "faqA1": "Un progetto di {shape} Minecraft da {d} blocchi usa {blocks} blocchi. Sono {stacksLabel} da 64 e posizionarli richiede circa {timeLabel} in Java o Bedrock.",
     "faqQ2": "Cosa posso costruire con {shape} da {d} blocchi?",
     "faqA2": "{shape} da {d} blocchi è adatto per {use}. Confronta le dimensioni vicine nella tabella qui sopra prima di costruire: un passo in più aggiunge un anello intero di blocchi.",
     "faqQ3": "I progetti funzionano in Java e Bedrock?",
@@ -206,8 +206,8 @@
       "title": "Materiali necessari",
       "intro": "Per costruire {shape} ti serviranno:",
       "blocks": "{blocks} blocchi",
-      "stacks": "{stacks} pile da 64",
-      "time": "circa {time} minuti",
+      "stacks": "{stacksLabel} da 64",
+      "time": "circa {timeLabel}",
       "note": {
         "circle": "Tutti i blocchi sono alla stessa altezza, quindi posa prima l'anello del contorno, poi riempi l'interno.",
         "sphere": "Una sfera usa il maggior numero di blocchi per la sua dimensione: ogni livello sopra terra richiede un'impalcatura o un pilastro centrale temporaneo.",
@@ -216,9 +216,9 @@
         "torus": "L'anello interno usa meno blocchi del tubo esterno, quindi pianifica prima la dimensione del buco.",
         "ellipsoid": "I tre assi sono tutti diversi: l'anello più largo è orizzontale, mentre gli assi di altezza e profondità danno forma al resto."
       },
-      "summary": "{shape} Minecraft da {d} blocchi è un progetto da {blocks} blocchi: servono {stacks} pila/e da 64 e circa {time} minuti per posizionarli."
+      "summary": "{shape} Minecraft da {d} blocchi è un progetto da {blocks} blocchi: servono {stacksLabel} da 64 e circa {timeLabel} per posizionarli."
     },
-    "howToIntro": "Costruire {shape} Minecraft da {d} blocchi è un processo in cinque passi: {blocks} blocchi in totale e circa {time} minuti per posizionarli.",
+    "howToIntro": "Costruire {shape} Minecraft da {d} blocchi è un processo in cinque passi: {blocks} blocchi in totale e circa {timeLabel} per posizionarli.",
     "relatedGuides": "Guide correlate"
   },
   "faq": {

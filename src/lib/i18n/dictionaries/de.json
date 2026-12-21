@@ -148,7 +148,7 @@
     "usageTitle": "Was du damit bauen kannst",
     "usageIntro": "{shape} aus {d} Blöcken eignet sich gut für:",
     "faqQ1": "Wie viele Blöcke braucht {shape} aus {d} Blöcken in Minecraft?",
-    "faqA1": "Ein {shape} Minecraft-Bauplan mit {d} Blöcken braucht {blocks} Blöcke. Das sind {stacks} Stapel à 64, und das Platzieren dauert etwa {time} Minute(n) in Java oder Bedrock.",
+    "faqA1": "Ein {shape} Minecraft-Bauplan mit {d} Blöcken braucht {blocks} Blöcke. Das sind {stacksLabel} à 64, und das Platzieren dauert etwa {timeLabel} in Java oder Bedrock.",
     "faqQ2": "Was kann ich mit {shape} aus {d} Blöcken bauen?",
     "faqA2": "{shape} mit {d} Blöcken eignet sich gut für {use}. Vergleiche vor dem Bau die benachbarten Größen in der Tabelle oben, denn eine Stufe größer bedeutet einen ganzen zusätzlichen Blockring.",
     "faqQ3": "Funktionieren die Baupläne in Java und Bedrock?",
@@ -206,8 +206,8 @@
       "title": "Benötigte Materialien",
       "intro": "Für den Bau von {shape} benötigst du:",
       "blocks": "{blocks} Blöcke",
-      "stacks": "{stacks} Stapel (je 64 Stück)",
-      "time": "etwa {time} Minuten",
+      "stacks": "{stacksLabel} (je 64 Stück)",
+      "time": "etwa {timeLabel}",
       "note": {
         "circle": "Alle Blöcke liegen auf derselben Höhe - lege zuerst den Umrissring und fülle dann das Innere.",
         "sphere": "Eine Kugel braucht für ihre Größe die meisten Blöcke - jede Ebene über dem Boden benötigt ein Gerüst oder eine temporäre Mittelsäule.",
@@ -216,9 +216,9 @@
         "torus": "Der innere Ring braucht weniger Blöcke als das äußere Rohr - plane die Lochgröße also zuerst.",
         "ellipsoid": "Alle drei Achsen sind unterschiedlich - der breiteste Ring ist horizontal, während die Höhen- und Tiefenachse den Rest formen."
       },
-      "summary": "Minecraft-Projekt {shape} mit {d} Blöcken braucht {blocks} Blöcke — {stacks} Stapel à 64 — und etwa {time} Minuten zum Platzieren."
+      "summary": "Minecraft-Projekt {shape} mit {d} Blöcken braucht {blocks} Blöcke — {stacksLabel} à 64 — und etwa {timeLabel} zum Platzieren."
     },
-    "howToIntro": "Minecraft-Bauplan für {shape} mit {d} Blöcken in fünf Schritten: {blocks} Blöcke insgesamt, etwa {time} Minuten zum Platzieren.",
+    "howToIntro": "Minecraft-Bauplan für {shape} mit {d} Blöcken in fünf Schritten: {blocks} Blöcke insgesamt, etwa {timeLabel} zum Platzieren.",
     "relatedGuides": "Passende Anleitungen"
   },
   "faq": {

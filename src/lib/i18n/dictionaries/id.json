@@ -148,7 +148,7 @@
     "usageTitle": "Apa yang bisa dibangun",
     "usageIntro": "{shape} {d} blok cocok untuk:",
     "faqQ1": "Berapa banyak blok dalam {shape} Minecraft {d} blok?",
-    "faqA1": "Cetak biru {shape} Minecraft {d} blok memakai {blocks} blok. Itu sama dengan {stacks} tumpukan isi 64, dan memasangnya membutuhkan sekitar {time} menit di Java atau Bedrock.",
+    "faqA1": "Cetak biru {shape} Minecraft {d} blok memakai {blocks} blok. Itu sama dengan {stacksLabel} isi 64, dan memasangnya membutuhkan sekitar {timeLabel} di Java atau Bedrock.",
     "faqQ2": "Apa yang bisa saya bangun dengan {shape} {d} blok?",
     "faqA2": "Bentuk {shape} {d} blok cocok untuk {use}. Bandingkan ukuran di tabel atas sebelum membangun: satu ukuran lebih besar menambah satu cincin blok penuh.",
     "faqQ3": "Apakah cetak biru berfungsi di Java dan Bedrock?",
@@ -206,8 +206,8 @@
       "title": "Bahan yang dibutuhkan",
       "intro": "Untuk membangun {shape} ini, Anda akan membutuhkan:",
       "blocks": "{blocks} blok",
-      "stacks": "{stacks} tumpukan 64",
-      "time": "sekitar {time} menit",
+      "stacks": "{stacksLabel} 64",
+      "time": "sekitar {timeLabel}",
       "note": {
         "circle": "Semua blok berada di ketinggian yang sama, jadi pasang dulu cincin garis tepinya, lalu isi bagian dalam.",
         "sphere": "Bola menggunakan blok paling banyak untuk ukurannya - setiap lapisan di atas tanah membutuhkan perancah atau tiang tengah sementara.",
@@ -216,9 +216,9 @@
         "torus": "Cincin dalam menggunakan lebih sedikit blok daripada tabung luar, jadi rencanakan dulu ukuran lubangnya.",
         "ellipsoid": "Ketiga sumbunya berbeda - cincin terlebar horizontal, sementara sumbu tinggi dan kedalaman membentuk sisanya."
       },
-      "summary": "Proyek {shape} Minecraft {d} blok adalah proyek {blocks} blok: Anda membutuhkan {stacks} tumpukan isi 64 dan sekitar {time} menit untuk memasangnya."
+      "summary": "Proyek {shape} Minecraft {d} blok adalah proyek {blocks} blok: Anda membutuhkan {stacksLabel} isi 64 dan sekitar {timeLabel} untuk memasangnya."
     },
-    "howToIntro": "Membangun {shape} Minecraft {d} blok adalah proses lima langkah: total {blocks} blok dan sekitar {time} menit untuk memasangnya.",
+    "howToIntro": "Membangun {shape} Minecraft {d} blok adalah proses lima langkah: total {blocks} blok dan sekitar {timeLabel} untuk memasangnya.",
     "relatedGuides": "Panduan terkait"
   },
   "faq": {

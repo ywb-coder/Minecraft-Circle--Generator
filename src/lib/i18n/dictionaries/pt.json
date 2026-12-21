@@ -148,7 +148,7 @@
     "usageTitle": "O que construir com ele",
     "usageIntro": "{shape} de {d} blocos funciona bem para:",
     "faqQ1": "Quantos blocos tem {shape} de Minecraft com {d} blocos?",
-    "faqA1": "Uma planta de {shape} Minecraft com {d} blocos usa {blocks} blocos. Isso equivale a {stacks} pilhas de 64, e posicioná-los leva cerca de {time} minutos no Java ou no Bedrock.",
+    "faqA1": "Uma planta de {shape} Minecraft com {d} blocos usa {blocks} blocos. Isso equivale a {stacksLabel} de 64, e posicioná-los leva cerca de {timeLabel} no Java ou no Bedrock.",
     "faqQ2": "O que posso construir com {shape} de {d} blocos?",
     "faqA2": "{shape} de {d} blocos funciona bem para {use}. Compare os tamanhos próximos na tabela acima antes de construir: um passo maior adiciona um anel inteiro de blocos.",
     "faqQ3": "As plantas funcionam no Java e no Bedrock?",
@@ -206,8 +206,8 @@
       "title": "Materiais necessários",
       "intro": "Para construir {shape}, você vai precisar de:",
       "blocks": "{blocks} blocos",
-      "stacks": "{stacks} pilhas de 64",
-      "time": "cerca de {time} minutos",
+      "stacks": "{stacksLabel} de 64",
+      "time": "cerca de {timeLabel}",
       "note": {
         "circle": "Todos os blocos ficam na mesma altura, então coloque primeiro o anel do contorno e depois preencha o interior.",
         "sphere": "Uma esfera usa a maior quantidade de blocos para o seu tamanho - cada camada acima do chão precisa de andaimes ou de um pilar central temporário.",
@@ -216,9 +216,9 @@
         "torus": "O anel interno usa menos blocos que o tubo externo, então planeje primeiro o tamanho do buraco.",
         "ellipsoid": "Os três eixos são diferentes - o anel mais largo é horizontal, enquanto os eixos de altura e profundidade moldam o resto."
       },
-      "summary": "{shape} Minecraft de {d} blocos é um projeto de {blocks} blocos: você precisa de {stacks} pilhas de 64 e cerca de {time} minutos para posicioná-los."
+      "summary": "{shape} Minecraft de {d} blocos é um projeto de {blocks} blocos: você precisa de {stacksLabel} de 64 e cerca de {timeLabel} para posicioná-los."
     },
-    "howToIntro": "Construir {shape} Minecraft de {d} blocos é um processo de cinco etapas: {blocks} blocos no total e cerca de {time} minutos para posicionar.",
+    "howToIntro": "Construir {shape} Minecraft de {d} blocos é um processo de cinco etapas: {blocks} blocos no total e cerca de {timeLabel} para posicionar.",
     "relatedGuides": "Guias relacionados"
   },
   "faq": {

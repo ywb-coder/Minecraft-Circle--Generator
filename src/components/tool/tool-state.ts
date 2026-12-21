@@ -60,6 +60,19 @@ export function clamp(n: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, n));
 }
 
+/**
+ * Thickness and inner cutout are mutually exclusive in the controls
+ * (touching one resets the other). Deep links and saved state can carry
+ * both (e.g. ?tk=3&in=6); normalize on load the same way the UI does:
+ * an active inner cutout wins and thickness falls back to 1.
+ */
+export function normalizeToolState(state: ToolState): ToolState {
+  if (state.inner > 0 && state.thickness !== 1) {
+    return { ...state, thickness: 1 };
+  }
+  return state;
+}
+
 export function toInt(value: string | null, fallback: number): number {
   if (value === null) return fallback;
   const n = Number.parseInt(value, 10);

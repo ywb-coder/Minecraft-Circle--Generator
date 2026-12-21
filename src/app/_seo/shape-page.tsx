@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import type { ReactNode } from "react";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale, type Locale } from "@/lib/i18n/locales";
-import { interpolate } from "@/lib/i18n/format";
+import { interpolate, minutesLabel, stacksLabel } from "@/lib/i18n/format";
 import { SITE_URL, HREFLANG_MAP } from "@/lib/config";
 import { pageSocialMetadata } from "@/lib/metadata";
 import { metadataOverride } from "@/lib/metadata-overrides";
@@ -619,7 +619,9 @@ export default async function ShapePage(
     d: dimensions,
     blocks,
     stacks,
+    stacksLabel: stacksLabel(locale, stacks),
     time,
+    timeLabel: minutesLabel(locale, time),
     use,
   };
   const shapeSteps = dict.perSize.stepsByShape[resolved.type];
@@ -829,7 +831,7 @@ export default async function ShapePage(
               </p>
             )}
             <p className="font-terminal text-xl text-accent">
-              {blocks} {dict.perSize.blocks}
+              {`${blocks} ${dict.perSize.blocks}`}
             </p>
           </div>
           <img
@@ -974,13 +976,13 @@ export default async function ShapePage(
               </tr>
               <tr>
                 <td className="pr-4 font-terminal text-[10px] text-muted">
-                  {interpolate(dict.perSize.materials.stacks, { stacks })}
+                  {interpolate(dict.perSize.materials.stacks, vars)}
                 </td>
                 <td className="font-terminal text-xl text-accent">{stacks}</td>
               </tr>
               <tr>
                 <td className="pr-4 font-terminal text-[10px] text-muted">
-                  {interpolate(dict.perSize.materials.time, { time })}
+                  {interpolate(dict.perSize.materials.time, vars)}
                 </td>
                 <td className="font-terminal text-xl text-accent">{time}</td>
               </tr>

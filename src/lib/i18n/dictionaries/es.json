@@ -148,7 +148,7 @@
     "usageTitle": "Qué construir con él",
     "usageIntro": "Un {shape} de {d} bloques funciona bien para:",
     "faqQ1": "¿Cuántos bloques tiene un {shape} de Minecraft de {d} bloques?",
-    "faqA1": "Un plano de {shape} Minecraft de {d} bloques usa {blocks} bloques. Son {stacks} pilas de 64 y colocarlos lleva unos {time} minutos en Java o Bedrock.",
+    "faqA1": "Un plano de {shape} Minecraft de {d} bloques usa {blocks} bloques. Son {stacksLabel} de 64 y colocarlos lleva unos {timeLabel} en Java o Bedrock.",
     "faqQ2": "¿Qué puedo construir con un {shape} de {d} bloques?",
     "faqA2": "Un {shape} de {d} bloques va bien para {use}. Compara los tamaños cercanos de la tabla de arriba antes de construir: un paso más añade un anillo completo de bloques.",
     "faqQ3": "¿Los planos funcionan en Java y Bedrock?",
@@ -206,8 +206,8 @@
       "title": "Materiales necesarios",
       "intro": "Para construir este {shape} necesitarás:",
       "blocks": "{blocks} bloques",
-      "stacks": "{stacks} pilas de 64",
-      "time": "unos {time} minutos",
+      "stacks": "{stacksLabel} de 64",
+      "time": "unos {timeLabel}",
       "note": {
         "circle": "Todos los bloques están a la misma altura, así que coloca primero el anillo del contorno y luego rellena el interior.",
         "sphere": "Una esfera usa la mayor cantidad de bloques para su tamaño: cada capa por encima del suelo necesita andamios o un pilar central temporal.",
@@ -216,9 +216,9 @@
         "torus": "El anillo interior usa menos bloques que el tubo exterior, así que planifica primero el tamaño del agujero.",
         "ellipsoid": "Los tres ejes son diferentes: el anillo más ancho es horizontal, mientras que los ejes de altura y profundidad dan forma al resto."
       },
-      "summary": "Un {shape} de Minecraft de {d} bloques es un proyecto de {blocks} bloques: necesitas {stacks} pilas de 64 y unos {time} minutos para colocarlos."
+      "summary": "Un {shape} de Minecraft de {d} bloques es un proyecto de {blocks} bloques: necesitas {stacksLabel} de 64 y unos {timeLabel} para colocarlos."
     },
-    "howToIntro": "Construir un {shape} de Minecraft de {d} bloques es un proceso de cinco pasos: {blocks} bloques en total y unos {time} minutos para colocarlos.",
+    "howToIntro": "Construir un {shape} de Minecraft de {d} bloques es un proceso de cinco pasos: {blocks} bloques en total y unos {timeLabel} para colocarlos.",
     "relatedGuides": "Guías relacionadas"
   },
   "faq": {

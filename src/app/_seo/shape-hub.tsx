@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import Link from "@/components/StaticLink";
 import { getDictionary, type Dictionary } from "@/lib/i18n/dictionaries";
 import { defaultLocale, type Locale } from "@/lib/i18n/locales";
-import { interpolate } from "@/lib/i18n/format";
+import { interpolate, minutesLabel, stacksLabel } from "@/lib/i18n/format";
 import { SITE_URL } from "@/lib/config";
 import { getShapeFacts, type ShapeFactInput } from "@/lib/shape-facts";
 import {
@@ -193,7 +193,9 @@ export default async function ShapeHub({
     dimensions: sample.dimensions.text,
     blocks: sample.blockCount,
     stacks: sampleStacks,
+    stacksLabel: stacksLabel(locale, sampleStacks),
     time: sampleTime,
+    timeLabel: minutesLabel(locale, sampleTime),
     use: dict.sizeGuide.entries[1]?.use ?? "",
   };
   const hubFaq = [

@@ -148,7 +148,7 @@
     "usageTitle": "What to build with it",
     "usageIntro": "A {d}-block {shape} works well for:",
     "faqQ1": "How many blocks are in a {d}-block Minecraft {shape}?",
-    "faqA1": "A {d} Minecraft {shape} blueprint is a block-by-block placement plan that uses {blocks} blocks — {stacks} stacks of 64 — and takes about {time} minutes to place in Java or Bedrock.",
+    "faqA1": "A {d} Minecraft {shape} blueprint is a block-by-block placement plan that uses {blocks} blocks — {stacksLabel} of 64 — and takes about {timeLabel} to place in Java or Bedrock.",
     "faqQ2": "What can I build with a {d}-block {shape}?",
     "faqA2": "A {d} {shape} is a good fit for {use}. For example, one size larger adds another full ring of blocks, so compare the nearby sizes in the table above before you build.",
     "faqQ3": "Do the blueprints work in Java and Bedrock?",
@@ -206,8 +206,8 @@
       "title": "Materials needed",
       "intro": "To build this {shape} you will need:",
       "blocks": "{blocks} blocks",
-      "stacks": "{stacks} stacks of 64",
-      "time": "about {time} minutes",
+      "stacks": "{stacksLabel} of 64",
+      "time": "about {timeLabel}",
       "note": {
         "circle": "All blocks sit at the same height, so lay the outline ring first, then fill the inside.",
         "sphere": "A sphere uses the most blocks for its size - every layer above ground needs scaffolding or a temporary center pillar.",
@@ -216,9 +216,9 @@
         "torus": "The inner ring uses fewer blocks than the outer tube, so plan the hole size first.",
         "ellipsoid": "All three axes are different - the widest ring is horizontal, while the height and depth axes shape the rest."
       },
-      "summary": "A {d} Minecraft {shape} build is a {blocks}-block project: you need {stacks} stacks of 64 and about {time} minutes to place them."
+      "summary": "A {d} Minecraft {shape} build is a {blocks}-block project: you need {stacksLabel} of 64 and about {timeLabel} to place them."
     },
-    "howToIntro": "Building a {d} Minecraft {shape} is a five-step process that uses {blocks} blocks and takes about {time} minutes to place.",
+    "howToIntro": "Building a {d} Minecraft {shape} is a five-step process that uses {blocks} blocks and takes about {timeLabel} to place.",
     "relatedGuides": "Related guides"
   },
   "faq": {

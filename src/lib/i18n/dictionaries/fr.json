@@ -148,7 +148,7 @@
     "usageTitle": "Que construire avec",
     "usageIntro": "{shape} de {d} blocs convient bien pour :",
     "faqQ1": "Combien de blocs compte {shape} Minecraft de {d} blocs ?",
-    "faqA1": "Un plan de {shape} Minecraft de {d} blocs utilise {blocks} blocs. Cela représente {stacks} piles de 64, et les poser prend environ {time} minutes en Java ou Bedrock.",
+    "faqA1": "Un plan de {shape} Minecraft de {d} blocs utilise {blocks} blocs. Cela représente {stacksLabel} de 64, et les poser prend environ {timeLabel} en Java ou Bedrock.",
     "faqQ2": "Que puis-je construire avec {shape} de {d} blocs ?",
     "faqA2": "{shape} de {d} blocs convient bien pour {use}. Comparez les tailles voisines dans le tableau ci-dessus avant de construire : un cran de plus ajoute un anneau complet de blocs.",
     "faqQ3": "Les plans fonctionnent-ils dans Java et Bedrock ?",
@@ -206,8 +206,8 @@
       "title": "Matériaux nécessaires",
       "intro": "Pour construire {shape}, vous aurez besoin de :",
       "blocks": "{blocks} blocs",
-      "stacks": "{stacks} piles de 64",
-      "time": "environ {time} minutes",
+      "stacks": "{stacksLabel} de 64",
+      "time": "environ {timeLabel}",
       "note": {
         "circle": "Tous les blocs sont à la même hauteur : posez d'abord l'anneau du contour, puis remplissez l'intérieur.",
         "sphere": "Une sphère utilise le plus de blocs pour sa taille - chaque couche au-dessus du sol nécessite un échafaudage ou un pilier central temporaire.",
@@ -216,9 +216,9 @@
         "torus": "L'anneau intérieur utilise moins de blocs que le tube extérieur, donc planifiez d'abord la taille du trou.",
         "ellipsoid": "Les trois axes sont différents - l'anneau le plus large est horizontal, tandis que les axes de hauteur et de profondeur façonnent le reste."
       },
-      "summary": "{shape} Minecraft de {d} blocs est un projet de {blocks} blocs : il faut {stacks} piles de 64 et environ {time} minutes pour les poser."
+      "summary": "{shape} Minecraft de {d} blocs est un projet de {blocks} blocs : il faut {stacksLabel} de 64 et environ {timeLabel} pour les poser."
     },
-    "howToIntro": "Construire {shape} Minecraft de {d} blocs est un processus en cinq étapes : {blocks} blocs au total et environ {time} minutes de pose.",
+    "howToIntro": "Construire {shape} Minecraft de {d} blocs est un processus en cinq étapes : {blocks} blocs au total et environ {timeLabel} de pose.",
     "relatedGuides": "Guides associés"
   },
   "faq": {

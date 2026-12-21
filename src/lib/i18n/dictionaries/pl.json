@@ -148,7 +148,7 @@
     "usageTitle": "Co z tym zbudować",
     "usageIntro": "{shape} z {d} bloków świetnie nadaje się do:",
     "faqQ1": "Ile bloków ma {shape} z {d} bloków w Minecraft?",
-    "faqA1": "Plan {shape} Minecraft z {d} bloków używa {blocks} bloków. To {stacks} stos(y) po 64, a ich ustawienie zajmuje około {time} minut w Java lub Bedrock.",
+    "faqA1": "Plan {shape} Minecraft z {d} bloków używa {blocks} bloków. To {stacksLabel} po 64, a ich ustawienie zajmuje około {timeLabel} w Java lub Bedrock.",
     "faqQ2": "Co mogę zbudować w kształcie „{shape}” z {d} bloków?",
     "faqA2": "Konstrukcja {shape} z {d} bloków pasuje do: {use}. Porównaj sąsiednie rozmiary w tabeli powyżej — o jeden rozmiar więcej to cały dodatkowy pierścień bloków.",
     "faqQ3": "Czy plany działają w Java i Bedrock?",
@@ -206,8 +206,8 @@
       "title": "Potrzebne materiały",
       "intro": "Do zbudowania kształtu „{shape}” będziesz potrzebować:",
       "blocks": "{blocks} bloków",
-      "stacks": "{stacks} stosów po 64",
-      "time": "około {time} minut",
+      "stacks": "{stacksLabel} po 64",
+      "time": "około {timeLabel}",
       "note": {
         "circle": "Wszystkie bloki są na tej samej wysokości, więc najpierw ułóż pierścień obrysu, a potem wypełnij wnętrze.",
         "sphere": "Sfera zużywa najwięcej bloków jak na swój rozmiar - każda warstwa nad ziemią wymaga rusztowania lub tymczasowego filara centralnego.",
@@ -216,9 +216,9 @@
         "torus": "Pierścień wewnętrzny zużywa mniej bloków niż zewnętrzna rura, więc najpierw zaplanuj rozmiar dziury.",
         "ellipsoid": "Wszystkie trzy osie są różne - najszerszy pierścień jest poziomy, a osie wysokości i głębokości nadają kształt reszcie."
       },
-      "summary": "Projekt {shape} Minecraft z {d} bloków to {blocks} bloków: potrzebujesz {stacks} stos(y) po 64 i około {time} minut na ustawienie."
+      "summary": "Projekt {shape} Minecraft z {d} bloków to {blocks} bloków: potrzebujesz {stacksLabel} po 64 i około {timeLabel} na ustawienie."
     },
-    "howToIntro": "Budowa kształtu „{shape}” Minecraft z {d} bloków to proces w pięciu krokach: łącznie {blocks} bloków i około {time} minut na ustawienie.",
+    "howToIntro": "Budowa kształtu „{shape}” Minecraft z {d} bloków to proces w pięciu krokach: łącznie {blocks} bloków i około {timeLabel} na ustawienie.",
     "relatedGuides": "Powiązane poradniki"
   },
   "faq": {

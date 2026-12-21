@@ -32,7 +32,7 @@ import IsoPreview from "./IsoPreview";
 import LayerStack from "./LayerStack";
 import ShapeControls from "./ShapeControls";
 import SizeGuideTable from "./SizeGuideTable";
-import { clamp, DEFAULT_STATE, toInt, type ToolState } from "./tool-state";
+import { clamp, DEFAULT_STATE, normalizeToolState, toInt, type ToolState } from "./tool-state";
 import { interpolate } from "@/lib/i18n/format";
 
 type Tab = "blueprint" | "preview" | "build";
@@ -76,7 +76,7 @@ function stateFromUrl(): ToolState {
   next.dp = clamp(toInt(params.get("dp"), next.dp), 5, 256);
   next.zoom = clamp(toInt(params.get("z"), next.zoom), 8, 48);
   next.layerIndex = clamp(toInt(params.get("ly"), next.layerIndex), 0, 127);
-  return next;
+  return normalizeToolState(next);
 }
 
 function mergeSaved(saved: Partial<ToolState> | null, next: ToolState): ToolState {
@@ -134,7 +134,7 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
       } catch {
         saved = null;
       }
-      setState(mergeSaved(saved, fromUrl));
+      setState(normalizeToolState(mergeSaved(saved, fromUrl)));
     }, 0);
     return () => window.clearTimeout(id);
   }, []);
@@ -697,7 +697,7 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
           </>
         )}
         <p className="font-terminal text-3xl text-accent">
-          {blockCount} {dict.tool.blocksCount}
+          {`${blockCount} ${dict.tool.blocksCount}`}
           {shape.layers.length > 0 && (
             <span className="ml-3 text-xl text-muted">
               {dict.tool.layer} {layerIndex + 1}/{shape.layers.length}

@@ -148,7 +148,7 @@
     "usageTitle": "可以用来建什么",
     "usageIntro": "{d} 格的 {shape}适合用于:",
     "faqQ1": "{d} 格的 Minecraft {shape}有多少个方块?",
-    "faqA1": "{d} 格的 Minecraft {shape}蓝图需要 {blocks} 个方块，即 {stacks} 组（每组 64 个），在 Java 或基岩版中放置约需 {time} 分钟。",
+    "faqA1": "{d} 格的 Minecraft {shape}蓝图需要 {blocks} 个方块，即 {stacksLabel}（每组 64 个），在 Java 或基岩版中放置约需 {timeLabel}。",
     "faqQ2": "{d} 格的 {shape}能用来建什么?",
     "faqA2": "{d} 格的 {shape}很适合用于{use}。动工前先对比上表中的相邻尺寸——再大一档就多出整整一圈方块。",
     "faqQ3": "蓝图适用于 Java 和 Bedrock 吗?",
@@ -206,8 +206,8 @@
       "title": "所需材料",
       "intro": "建造这个 {shape} 需要:",
       "blocks": "{blocks} 个方块",
-      "stacks": "{stacks} 组(每组 64 个)",
-      "time": "约 {time} 分钟",
+      "stacks": "{stacksLabel} (每组 64 个)",
+      "time": "约 {timeLabel}",
       "note": {
         "circle": "所有方块都在同一高度，先铺外圈轮廓，再填内部即可。",
         "sphere": "同尺寸下球体用块最多——地面以上的每一层都需要脚手架或临时中心柱支撑。",
@@ -216,9 +216,9 @@
         "torus": "内环比外管用块少，先定好洞的大小再动手。",
         "ellipsoid": "三条轴各不相同——最宽的一环是水平的，高度轴和深度轴决定整体形状。"
       },
-      "summary": "一个 {d} 格的 Minecraft {shape} 工程共需 {blocks} 个方块（{stacks} 组，每组 64 个），放置大约需要 {time} 分钟。"
+      "summary": "一个 {d} 格的 Minecraft {shape} 工程共需 {blocks} 个方块（{stacksLabel}，每组 64 个），放置大约需要 {timeLabel}。"
     },
-    "howToIntro": "建造一个 {d} 格的 Minecraft {shape} 分为五步：共需 {blocks} 个方块，放置约需 {time} 分钟。",
+    "howToIntro": "建造一个 {d} 格的 Minecraft {shape} 分为五步：共需 {blocks} 个方块，放置约需 {timeLabel}。",
     "relatedGuides": "相关指南"
   },
   "faq": {

@@ -148,7 +148,7 @@
     "usageTitle": "Ne inşa edebilirsiniz",
     "usageIntro": "{d} blokluk {shape} şunlar için uygundur:",
     "faqQ1": "{d} blokluk Minecraft {shape} kaç blok içerir?",
-    "faqA1": "{d} blokluk bir {shape} Minecraft planı {blocks} blok kullanır. Bu {stacks} adet 64'lük istif demektir ve Java ya da Bedrock'ta yerleştirmek yaklaşık {time} dakika sürer.",
+    "faqA1": "{d} blokluk bir {shape} Minecraft planı {blocks} blok kullanır. Bu {stacksLabel} demektir ve Java ya da Bedrock'ta yerleştirmek yaklaşık {timeLabel} sürer.",
     "faqQ2": "{d} blokluk {shape} ile ne inşa edebilirim?",
     "faqA2": "{d} blokluk bir {shape} {use} için iyi bir seçimdir. İnşa etmeden önce yukarıdaki tablodan yakın boyutları karşılaştırın; bir adım büyük boyut tam bir blok halkası ekler.",
     "faqQ3": "Planlar Java ve Bedrock'ta çalışıyor mu?",
@@ -206,8 +206,8 @@
       "title": "Gerekli malzemeler",
       "intro": "Bu {shape} şeklini inşa etmek için ihtiyacınız olacak:",
       "blocks": "{blocks} blok",
-      "stacks": "64'lük {stacks} istif",
-      "time": "yaklaşık {time} dakika",
+      "stacks": "{stacksLabel}",
+      "time": "yaklaşık {timeLabel}",
       "note": {
         "circle": "Tüm bloklar aynı yükseklikte durur, bu yüzden önce dış hat halkasını döşeyin, sonra içini doldurun.",
         "sphere": "Küre, boyutuna göre en çok bloğu kullanır - yer üstündeki her katman iskele veya geçici bir merkez sütunu gerektirir.",
@@ -216,9 +216,9 @@
         "torus": "İç halka, dış borudan daha az blok kullanır, bu yüzden önce delik boyutunu planlayın.",
         "ellipsoid": "Üç eksen de farklıdır - en geniş halka yataydır, yükseklik ve derinlik eksenleri ise geri kalanını şekillendirir."
       },
-      "summary": "{d} blokluk bir Minecraft {shape} projesi {blocks} blokluk bir çalışmadır: {stacks} adet 64'lük istif ve yerleştirmek için yaklaşık {time} dakika gerekir."
+      "summary": "{d} blokluk bir Minecraft {shape} projesi {blocks} blokluk bir çalışmadır: {stacksLabel} ve yerleştirmek için yaklaşık {timeLabel} gerekir."
     },
-    "howToIntro": "{d} blokluk bir Minecraft {shape} inşa etmek beş adımlı bir süreçtir: toplam {blocks} blok ve yerleştirmek için yaklaşık {time} dakika.",
+    "howToIntro": "{d} blokluk bir Minecraft {shape} inşa etmek beş adımlı bir süreçtir: toplam {blocks} blok ve yerleştirmek için yaklaşık {timeLabel}.",
     "relatedGuides": "İlgili kılavuzlar"
   },
   "faq": {
