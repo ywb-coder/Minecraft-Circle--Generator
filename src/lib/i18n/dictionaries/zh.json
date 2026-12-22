@@ -75,6 +75,8 @@
     "presets": "常用尺寸",
     "depth": "深度",
     "exportPng": "下载 PNG",
+    "exportSchem": "下载 .schem",
+    "exportLitematic": "下载 .litematic",
     "shareUrl": "分享",
     "sizeGuide": "尺寸指南",
     "generate": "生成",

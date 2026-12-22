@@ -7,6 +7,7 @@ import { trackEvent, type AnalyticsParams } from "@/lib/analytics";
 import {
   blocksText,
   buildShareUrl,
+  downloadBlob,
   downloadGridPng,
   downloadText,
   pointsToCSV,
@@ -15,6 +16,7 @@ import {
   shapeExportMeta,
   toSVG,
 } from "@/lib/export";
+import { buildLitematicNbt, buildSchemNbt, gzipBytes } from "@/lib/schematic";
 import type { Dictionary } from "@/lib/i18n/dictionaries";
 import { subpathLocales } from "@/lib/i18n/locales";
 import { staticShapePathFor } from "@/lib/seo";
@@ -455,6 +457,16 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
     );
     showDownloaded(`${filename}.json`);
   };
+  const handleSchem = async () => {
+    trackEvent("download_schem", { shape: state.type, blocks: shape.totalBlockCount });
+    downloadBlob(`${filename}.schem`, await gzipBytes(buildSchemNbt(shape, blockId, filename)));
+    showDownloaded(`${filename}.schem`);
+  };
+  const handleLitematic = async () => {
+    trackEvent("download_litematic", { shape: state.type, blocks: shape.totalBlockCount });
+    downloadBlob(`${filename}.litematic`, await gzipBytes(buildLitematicNbt(shape, blockId, filename)));
+    showDownloaded(`${filename}.litematic`);
+  };
   const handleCopyBlocks = () =>
     copyToClipboard(blocksText(points), "copy_blocks", {
       shape: state.type,
@@ -727,6 +739,12 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
         <button type="button" className="mc-btn px-2! py-1!" onClick={handleJson}>
           JSON
         </button>
+        <button type="button" className="mc-btn px-2! py-1!" onClick={handleSchem}>
+          {dict.tool.exportSchem}
+        </button>
+        <button type="button" className="mc-btn px-2! py-1!" onClick={handleLitematic}>
+          {dict.tool.exportLitematic}
+        </button>
         <button type="button" className="mc-btn px-2! py-1!" onClick={handleCopyBlocks}>
           {dict.tool.copyBlocks}
         </button>
@@ -767,6 +785,12 @@ export default function CircleTool({ dict }: { dict: Dictionary }) {
         </button>
         <button type="button" className="mc-btn px-2! py-1!" onClick={handleJson}>
           JSON
+        </button>
+        <button type="button" className="mc-btn px-2! py-1!" onClick={handleSchem}>
+          {dict.tool.exportSchem}
+        </button>
+        <button type="button" className="mc-btn px-2! py-1!" onClick={handleLitematic}>
+          {dict.tool.exportLitematic}
         </button>
         <button type="button" className="mc-btn px-2! py-1!" onClick={handleCopyBlocks}>
           {dict.tool.copyBlocks}

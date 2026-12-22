@@ -75,6 +75,8 @@
     "presets": "Quick sizes",
     "depth": "Depth",
     "exportPng": "Download PNG",
+    "exportSchem": "Download .schem",
+    "exportLitematic": "Download .litematic",
     "shareUrl": "Share",
     "sizeGuide": "Size guide",
     "generate": "Generate",

@@ -56,6 +56,8 @@ export interface Dictionary {
     copyLink: string;
     permLink: string;
     exportPng: string;
+    exportSchem: string;
+    exportLitematic: string;
     shareUrl: string;
     sizeGuide: string;
     generate: string;

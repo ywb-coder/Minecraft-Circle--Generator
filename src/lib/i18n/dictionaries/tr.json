@@ -75,6 +75,8 @@
     "presets": "Hızlı boyutlar",
     "depth": "Derinlik",
     "exportPng": "PNG indir",
+    "exportSchem": ".schem indir",
+    "exportLitematic": ".litematic indir",
     "shareUrl": "Paylaş",
     "sizeGuide": "Boyut rehberi",
     "generate": "Oluştur",

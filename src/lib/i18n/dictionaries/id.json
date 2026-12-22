@@ -75,6 +75,8 @@
     "presets": "Ukuran cepat",
     "depth": "Kedalaman",
     "exportPng": "Unduh PNG",
+    "exportSchem": "Unduh .schem",
+    "exportLitematic": "Unduh .litematic",
     "shareUrl": "Bagikan",
     "sizeGuide": "Panduan ukuran",
     "generate": "Buat",

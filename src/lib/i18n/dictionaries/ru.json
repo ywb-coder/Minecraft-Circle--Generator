@@ -75,6 +75,8 @@
     "presets": "Быстрые размеры",
     "depth": "Глубина",
     "exportPng": "Скачать PNG",
+    "exportSchem": "Скачать .schem",
+    "exportLitematic": "Скачать .litematic",
     "shareUrl": "Поделиться",
     "sizeGuide": "Справочник размеров",
     "generate": "Создать",
